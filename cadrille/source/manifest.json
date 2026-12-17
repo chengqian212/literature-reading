@@ -1,0 +1,439 @@
+{
+  "title": "cadrille: Multi-modal CAD Reconstruction with Reinforcement Learning",
+  "arxiv": "2505.22914v3",
+  "pages": 20,
+  "source_sha256": "861fe56b426aabd860fd307f01f2821a106b788c46b49f148bf7f4e5b89f5bc3",
+  "sections": 21,
+  "translated_paragraphs": 83,
+  "figures": 11,
+  "tables": 14,
+  "asset_base": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/",
+  "coverage": "All body and appendix prose; all captions and Figure 6 prompts. Bibliography preserved in its original language.",
+  "media": [
+    {
+      "kind": "figure",
+      "n": 1,
+      "section": "introduction",
+      "page": 2,
+      "rect": [
+        105,
+        78,
+        508,
+        241
+      ],
+      "caption": "与 CAD-Recode 对比：左边为两阶段与三阶段训练，右边为单模态与多模态模型。",
+      "read": "从左至右读：互联网预训练→程序化 CAD 监督微调→人工网格上的 RL；右侧看三种输入都汇入 Python 代码和 CAD。",
+      "focus": "新增的训练阶段按执行结果奖励程序，不要求人工网格有目标 CAD 操作序列；新增的输入能力是图像和文本。",
+      "limit": "这里三阶段包含已有的预训练。论文实际自行执行 SFT 和 RL 两阶段，也未主要验证三模态同时输入。",
+      "file": "figure-01.png"
+    },
+    {
+      "kind": "figure",
+      "n": 2,
+      "section": "problem",
+      "page": 4,
+      "rect": [
+        304,
+        123,
+        507,
+        242
+      ],
+      "caption": "多模态数据生成流程：由 CAD 模型获得文本、多视图图像与点云。",
+      "read": "沿箭头看信息流：Python 程序执行为 CAD；曲面采样得到点云，网格化与渲染得到图像，LLM/VLM 辅助生成详细文字。",
+      "focus": "三种模态共享同一个目标几何，训练对齐由此建立；输入数据并不是彼此独立的三套目标。",
+      "limit": "文字生成依赖 CAD 序列和图像，详细几何描述不等于真实用户随口表达的需求。",
+      "file": "figure-02.png"
+    },
+    {
+      "kind": "figure",
+      "n": 3,
+      "section": "architecture",
+      "page": 5,
+      "rect": [
+        105,
+        79,
+        508,
+        236
+      ],
+      "caption": "统一架构：点云经线性层，图像经视觉编码器，文本经分词与嵌入；LLM 输出可执行 Python。",
+      "read": "先看底部三个入口，再看共享 LLM，最后看解释器将代码转为 CAD；<s>/<e> 表示序列边界。",
+      "focus": "统一的是程序输出策略。RL 改善共享生成器后，图像训练信号可能惠及点云，而不是另外训练一个点云 RL 模型。",
+      "limit": "流程图说明接口和信息流，不能单凭此图证明跨模态迁移；需结合表 3 的控制比较。",
+      "file": "figure-03.png"
+    },
+    {
+      "kind": "figure",
+      "n": 4,
+      "section": "rl-results",
+      "page": 9,
+      "rect": [
+        105,
+        78,
+        508,
+        259
+      ],
+      "caption": "DeepCAD、Fusion360、CC3D 的点云重建对比。",
+      "read": "按列比较相同输入，按行看 Point Cloud、CAD-SIGNet、CAD-Recode、cadrille 与 GT（真实目标）；重点看孔洞、薄壁和轮廓。",
+      "focus": "cadrille 的结构更接近 GT；真实 CC3D 一列可直观看到带噪输入仍能得到合理实体。",
+      "limit": "这是选取的定性案例，不能代替表 3 的全测试集统计，也不能证明所有细节都恢复正确。",
+      "file": "figure-04.png"
+    },
+    {
+      "kind": "figure",
+      "n": 5,
+      "section": "rl-results",
+      "page": 9,
+      "rect": [
+        105,
+        265,
+        508,
+        439
+      ],
+      "caption": "三个数据集的多视图图像重建对比。",
+      "read": "顶部 Images 是输入视图；随后比较 LRM→CAD-Recode、cadrille 与 GT。看两阶段网格中转是否扭曲细节。",
+      "focus": "直接图像到 CAD 程序避免了组合基线的部分中间表示误差，孔洞与外形保留得更好。",
+      "limit": "组合基线质量同时受 LRM 和 CAD-Recode 影响，优于组合并不能隔离出所有架构因素。",
+      "file": "figure-05.png"
+    },
+    {
+      "kind": "figure",
+      "n": 6,
+      "section": "appendix-a",
+      "page": 15,
+      "rect": [
+        105,
+        79,
+        508,
+        423
+      ],
+      "caption": "DeepCAD 文本重建：完整提示、Text2CAD、cadrille 与 GT。",
+      "read": "每行先阅读左侧长提示，再向右对比三个形状；页面末的“图 6 文本提示逐例翻译”保留三例完整中文。",
+      "focus": "即使把坐标系、尺寸、草图和拉伸写进描述，语言仍可能含歧义；cadrille 也并未全部复原。",
+      "limit": "不应把本图结果外推为“简短自然语言能精确生成任意 CAD”。",
+      "file": "figure-06.png"
+    },
+    {
+      "kind": "figure",
+      "n": 7,
+      "section": "appendix-a",
+      "page": 14,
+      "rect": [
+        105,
+        467,
+        302,
+        641
+      ],
+      "caption": "真实照片经 InstantMesh→网格采点→cadrille，得到 CAD。",
+      "read": "按每一行的箭头读：Input image→InstantMesh mesh→Point cloud→cadrille CAD。",
+      "focus": "网格中转使只在合成数据上训练的 CAD 模型能够接入真实照片，但照片到几何的任务先由 InstantMesh 完成。",
+      "limit": "这是少量演示，缺少大规模真实照片定量评估；并不是直接输入照片的纯端到端结果。",
+      "file": "figure-07.png"
+    },
+    {
+      "kind": "figure",
+      "n": 8,
+      "section": "appendix-a",
+      "page": 14,
+      "rect": [
+        311,
+        467,
+        508,
+        641
+      ],
+      "caption": "真实照片经 InstantMesh→网格渲染四视图→cadrille，得到 CAD。",
+      "read": "与图 7 对照，唯一关键路径差别是中间网格变成四张渲染图，而不是点云。",
+      "focus": "同一 CAD 生成器可接入不同输入通路，说明多模态接口的实用性。",
+      "limit": "四视图来源仍是单图预测网格，并非四张独立实拍照片；遮挡部分可能已被前级模型猜测。",
+      "file": "figure-08.png"
+    },
+    {
+      "kind": "figure",
+      "n": 9,
+      "section": "appendix-a",
+      "page": 15,
+      "rect": [
+        105,
+        430,
+        508,
+        579
+      ],
+      "caption": "点云与多视图重建失败例：输入、cadrille、真实目标三行对照。",
+      "read": "逐列比较中间预测与底部 GT，留意细小重复结构、孔洞、内部结构及复杂表面。",
+      "focus": "“可运行的 CAD”与“正确的 CAD”是两个指标。复杂形状可能被模型简化，IR 很低也不能保证细节正确。",
+      "limit": "论文的“几何相关”是作者对这些案例的描述，不能视为所有失败样本的严格保证。",
+      "file": "figure-09.png"
+    },
+    {
+      "kind": "figure",
+      "n": 10,
+      "section": "appendix-e",
+      "page": 20,
+      "rect": [
+        105,
+        128,
+        508,
+        395
+      ],
+      "caption": "生成的 CadQuery Python 程序及执行所得 CAD。",
+      "read": "每一行左边为生成形状，右边为对应程序；依次识别 Workplane、sketch、extrude、union。",
+      "focus": "程序表示可保留可编辑构造过程，也能复用 CadQuery 已有几何 API；它把重建问题变成可执行程序生成。",
+      "limit": "论文排版中的换行不是独立脚本格式；本页未运行或验证这些例子，不能将展示视为复现。",
+      "file": "figure-10.png"
+    },
+    {
+      "kind": "figure",
+      "n": 11,
+      "section": "appendix-e",
+      "page": 20,
+      "rect": [
+        105,
+        493,
+        508,
+        682
+      ],
+      "caption": "CC3D 上排为真实 CAD，下排为真实带噪扫描。",
+      "read": "上下对应地观察：扫描边缘被抹平，局部表面有噪声，部分区域缺失。",
+      "focus": "CC3D 的输入来自带噪扫描，而非理想 CAD 表面；模型需要在有缺损的观测中推断规则 CAD。",
+      "limit": "CC3D 仍是特定扫描与零件分布，不代表所有真实环境、材质或复杂装配。",
+      "file": "figure-11.png"
+    },
+    {
+      "kind": "table",
+      "n": 1,
+      "section": "sft-results",
+      "page": 8,
+      "rect": [
+        105,
+        78,
+        508,
+        336
+      ],
+      "caption": "DeepCAD 测试集三模态结果；不使用 RL 或测试时采样。",
+      "read": "行按方法与训练数据读；列分点云、图像、文本，每组均为 CD↓、IoU↑、IR↓。空白表示原工作未报告。",
+      "focus": "D_pit 下点云/图像/文本 IoU 为 79.4/78.2/81.1；使用 R_pi+D_t 后为 87.1/86.1/82.1，说明合成规模与多模态统一可兼容。",
+      "limit": "CD 更低不一定意味着 IR 更低；文本与其他模态训练数据来源也不同。",
+      "file": "table-01.png"
+    },
+    {
+      "kind": "table",
+      "n": 2,
+      "section": "rl-results",
+      "page": 8,
+      "rect": [
+        105,
+        344,
+        508,
+        457
+      ],
+      "caption": "多视图图像重建；比较不同 SFT 数据、DPO 与 Dr. CPPO。",
+      "read": "先锁定相同 R_pi SFT 起点，再对比无 RL、DPO、Dr. CPPO；每个数据集的三列顺序一致。",
+      "focus": "Dr. CPPO 的 DeepCAD/Fusion360/CC3D IoU 为 92.2/84.6/65.0，IR 为 0.0/0.0/0.1；简单混合 SFT 的 CC3D IoU 反而从 56.1 降到 53.1。",
+      "limit": "RL 使用 DeepCAD 和 Fusion360 训练数据；CC3D 未参与这一微调，跨域意义更强。",
+      "file": "table-02.png"
+    },
+    {
+      "kind": "table",
+      "n": 3,
+      "section": "rl-results",
+      "page": 8,
+      "rect": [
+        105,
+        606,
+        508,
+        732
+      ],
+      "caption": "点云重建主结果；RL 仍只用图像。",
+      "read": "对比 cadrille 无 RL 与 Dr. CPPO 两行；再看它与 CAD-Recode 的差距，不能只比较不同 SFT 数据的方法。",
+      "focus": "CC3D 点云 IoU 61.8→67.9，IR 5.9→0.2，证明收益可迁移到未进行 RL 的点云通路。",
+      "limit": "0.2% 不是绝对零失败；这里并没有在点云上额外执行 RL。",
+      "file": "table-03.png"
+    },
+    {
+      "kind": "table",
+      "n": 4,
+      "section": "appendix-b",
+      "page": 15,
+      "rect": [
+        105,
+        599,
+        332,
+        722
+      ],
+      "caption": "Omni-CAD 点云与图像结果，报告均值 CD。",
+      "read": "注意 CD 与正文中位数不同；CAD-MLLM 的数值换算到 10³ 尺度后再比较。",
+      "focus": "RL 后点云 IoU 84.2、IR 0.6；图像 IoU 84.8、IR 0.0；cadrille 未在 Omni-CAD 上适配。",
+      "limit": "文本缺少标准定量协议，因此本表不验证 Omni-CAD 文本重建。",
+      "file": "table-04.png"
+    },
+    {
+      "kind": "table",
+      "n": 5,
+      "section": "appendix-b",
+      "page": 15,
+      "rect": [
+        299,
+        598,
+        508,
+        750
+      ],
+      "caption": "Fusion360 上更多点云基线，仅比较 SFT。",
+      "read": "按 D_p 与 R_p 的训练来源分别比较，避免把数据规模收益全部归为模型结构。",
+      "focus": "D_p 条件下 cadrille 的 CD=0.66、IoU=63.7、IR=0.6；R_p 下为 0.19/79.8/2.8。",
+      "limit": "D_p 的 IR 更低却 IoU 低很多，体现可靠执行和几何精度需要同时衡量。",
+      "file": "table-05.png"
+    },
+    {
+      "kind": "table",
+      "n": 6,
+      "section": "appendix-b",
+      "page": 16,
+      "rect": [
+        105,
+        521,
+        508,
+        733
+      ],
+      "caption": "三数据集各模态的均值 CD，RL 数据为 D⁻_i+F⁻_i。",
+      "read": "均值比中位数更易受少数大误差影响。空白为未报告，不作零值处理。",
+      "focus": "图像 DeepCAD 均值 CD 0.81→0.43，Fusion360 点云 1.10→0.58；文本 SFT 为 3.95，Text2CAD 为 26.4。",
+      "limit": "此表没有 RL 后文本结果，不能据此宣称 RL 对文本的改进也已被验证。",
+      "file": "table-06.png"
+    },
+    {
+      "kind": "table",
+      "n": 7,
+      "section": "appendix-b",
+      "page": 17,
+      "rect": [
+        105,
+        89,
+        313,
+        239
+      ],
+      "caption": "DeepCAD 单图结果，均使用 SFT、无 RL。",
+      "read": "在只有一幅图的设置中比较中位数 CD 和 IR；部分方法没有报告 IoU。",
+      "focus": "cadrille CD=0.21、IoU=81.7、IR=1.3，优于表列单图基线。",
+      "limit": "不要与表 2 的 RL 多视图结果混合解释；视图数与训练方法均不同。",
+      "file": "table-07.png"
+    },
+    {
+      "kind": "table",
+      "n": 8,
+      "section": "appendix-b",
+      "page": 17,
+      "rect": [
+        339,
+        89,
+        508,
+        178
+      ],
+      "caption": "DeepCAD 多视图：通用 GPT-o4-mini 与 cadrille 对比。",
+      "read": "两行分别为 GPT-o4-mini 和 cadrille；通用基线在算指标前进行 ICP 对齐。",
+      "focus": "IoU 60.4 对 92.2，IR 15.9 对 0.0，说明在此协议下任务适配仍很重要。",
+      "limit": "该结果绑定论文使用的提示、模型版本和协议，不代表其他提示或后续模型。",
+      "file": "table-08.png"
+    },
+    {
+      "kind": "table",
+      "n": 9,
+      "section": "appendix-b",
+      "page": 18,
+      "rect": [
+        105,
+        117,
+        337,
+        218
+      ],
+      "caption": "单 H100、batch=1 的推理时间，单位秒。",
+      "read": "点云、图像、文本分别读；空白为不适用。CAD-Recode 点云 1.8，cadrille 点云与图像均 2.0，文本 3.9。",
+      "focus": "多模态支持没有带来数量级延迟，图像直接生成比 LRM→CAD-Recode 的 4.4 秒更快。",
+      "limit": "没有给出所有硬件与生产负载下的延迟；表值也不等同于含服务排队和全部 CAD 内核开销的实际响应时间。",
+      "file": "table-09.png"
+    },
+    {
+      "kind": "table",
+      "n": 10,
+      "section": "appendix-c",
+      "page": 18,
+      "rect": [
+        357,
+        117,
+        508,
+        231
+      ],
+      "caption": "DPO 不同候选数 K 的图像 IoU。",
+      "read": "K=2/3/5 三行，对比三数据集；均在 20 epoch 后评估。",
+      "focus": "DeepCAD 为 77.3/86.2/86.9，Fusion360 为 70.0/77.8/78.5，CC3D 为 49.7/55.6/56.0。K=2 明显不足，3 到 5 收益变小。",
+      "limit": "只考察离线 DPO 的候选数，不能推断在线 Dr. CPPO 的最佳组大小也是 5。",
+      "file": "table-10.png"
+    },
+    {
+      "kind": "table",
+      "n": 11,
+      "section": "appendix-c",
+      "page": 18,
+      "rect": [
+        105,
+        239,
+        508,
+        309
+      ],
+      "caption": "点云测试时采样 1、2、10 次的 IoU 与 IR。",
+      "read": "按数据集横读采样数，再对照 CAD-Recode 与 cadrille 两行；这是测试时采样，与训练候选数不同。",
+      "focus": "CC3D 上 cadrille 单次 67.9/0.2，CAD-Recode 两次 64.5/1.7；但 CAD-Recode 十次 IoU 为 74.2，高于 cadrille 单次。",
+      "limit": "准确结论是单次胜过基线两次的 IoU 与 IR，并在 IR 上胜过基线十次；不要扩大为所有精度指标都胜过十次。",
+      "file": "table-11.png"
+    },
+    {
+      "kind": "table",
+      "n": 12,
+      "section": "appendix-c",
+      "page": 19,
+      "rect": [
+        105,
+        79,
+        508,
+        193
+      ],
+      "caption": "调整难例阈值与 RL 训练数据量的图像结果。",
+      "read": "R_th 从 1 增到 7.5，入选 DeepCAD 从 10k 到 50k、Fusion360 从 0.7k 到 3k。",
+      "focus": "CC3D IR 6.3→0.1，DeepCAD IoU 89.0→92.2；扩大样本覆盖总体更好。",
+      "limit": "数据规模和难度分布同时变化，不是只改变样本数量的严格隔离消融；CC3D IoU 中间也有小幅波动。",
+      "file": "table-12.png"
+    },
+    {
+      "kind": "table",
+      "n": 13,
+      "section": "appendix-d",
+      "page": 19,
+      "rect": [
+        120,
+        246,
+        286,
+        360
+      ],
+      "caption": "DPO 超参数。",
+      "read": "Adam；20 epoch；batch 160；学习率 10⁻⁵；β=0.3；K=5。",
+      "focus": "这与正文的 10+10 epoch 日程对应；β 为偏好目标中相对参考策略的系数。",
+      "limit": "需结合参考模型更新与候选构造，不能只复制学习率就认为实现一致。",
+      "file": "table-13.png"
+    },
+    {
+      "kind": "table",
+      "n": 14,
+      "section": "appendix-d",
+      "page": 19,
+      "rect": [
+        320,
+        246,
+        508,
+        382
+      ],
+      "caption": "Dr. CPPO 超参数。",
+      "read": "Adam；20 epoch；batch 128；学习率 3×10⁻⁵；每批更新 3 次；ε=0.1；G=16；N=4。",
+      "focus": "每组 16 个在线候选只选择 |优势| 最大的 4 个更新，降低无信息样本的计算负担。",
+      "limit": "仍要执行生成程序并计算几何奖励，整体 RL 成本高于仅看参与更新样本数的估计。",
+      "file": "table-14.png"
+    }
+  ]
+}

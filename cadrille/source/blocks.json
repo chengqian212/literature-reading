@@ -1,0 +1,4692 @@
+[
+  {
+    "page": 1,
+    "blocks": [
+      {
+        "id": "1-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "1-1",
+        "bbox": [
+          108.42999267578125,
+          80.49504852294922,
+          503.5782775878906,
+          117.63543701171875
+        ],
+        "text": "CA DRILLE: MULTIMODAL CAD RECONSTRUCTION\nWITH REINFORCEMENT LEARNING\n"
+      },
+      {
+        "id": "1-2",
+        "bbox": [
+          116.46798706054688,
+          135.5097198486328,
+          433.6997985839844,
+          146.89210510253906
+        ],
+        "text": "Maksim Kolodiazhnyi12⋆\nDenis Tarasov23⋆\nDmitrii Zhemchuzhnikov12\n"
+      },
+      {
+        "id": "1-3",
+        "bbox": [
+          113.97799682617188,
+          163.80140686035156,
+          447.3147888183594,
+          175.08607482910156
+        ],
+        "text": "Alexander Nikulin12\nIlya Zisman24\nAnna Vorontsova\nAnton Konushin12\n"
+      },
+      {
+        "id": "1-4",
+        "bbox": [
+          113.97796630859375,
+          191.9964141845703,
+          302.7087707519531,
+          203.28004455566406
+        ],
+        "text": "Vladislav Kurenkov24\nDanila Rukhovich5†\n"
+      },
+      {
+        "id": "1-5",
+        "bbox": [
+          113.9779052734375,
+          203.71908569335938,
+          436.9337463378906,
+          226.68899536132812
+        ],
+        "text": "1Lomonosov Moscow State University; 2AXXX, Moscow, Russia; 3ETH Zurich;\n4Innopolis University; 5Institute of Mechanics, Armenia\n"
+      },
+      {
+        "id": "1-6",
+        "bbox": [
+          278.28790283203125,
+          256.4622497558594,
+          333.7220458984375,
+          268.4174499511719
+        ],
+        "text": "ABSTRACT\n"
+      },
+      {
+        "id": "1-7",
+        "bbox": [
+          143.8649139404297,
+          282.473388671875,
+          468.13800048828125,
+          467.7778015136719
+        ],
+        "text": "Computer-Aided Design (CAD) plays a central role in engineering and manufac-\nturing, making it possible to create precise and editable 3D models. Using a vari-\nety of sensor or user-provided data as inputs for CAD reconstruction can democra-\ntize access to design applications. However, most existing methods focus on a sin-\ngle input modality: point clouds, images, or texts, which limits their generalizabil-\nity and robustness, while few multimodal approaches struggle to deliver competi-\ntive quality. Leveraging advances in vision-language models (VLM), we propose\ncadrille, a multimodal CAD reconstruction model that takes inputs of three\nmodalities and outputs executable Python code for CAD reconstruction. Inspired\nby large language model (LLM) training paradigm, we adopt a two-stage pipeline:\nsupervised fine-tuning (SFT) on large-scale procedurally generated data, followed\nby reinforcement learning (RL) fine-tuning using online feedback, obtained pro-\ngramatically. On the DeepCAD benchmark, our SFT model outperforms existing\nsingle-modal approaches in all three input modalities simultaneously. More im-\nportantly, after RL fine-tuning, cadrille sets new state-of-the-art on as many\nas 10 benchmarks across three modalities and four datasets, including a real-world\none. Code is avaliable at https://github.com/col14m/cadrille.\n"
+      },
+      {
+        "id": "1-8",
+        "bbox": [
+          108.2989501953125,
+          491.029052734375,
+          205.98876953125,
+          502.9842529296875
+        ],
+        "text": "1\nINTRODUCTION\n"
+      },
+      {
+        "id": "1-9",
+        "bbox": [
+          107.99993896484375,
+          516.5081787109375,
+          504.0032653808594,
+          570.3057250976562
+        ],
+        "text": "Computer-Aided Design (CAD) is the core of modern engineering and manufacturing, providing\nthe tools to create detailed and modifiable 3D models (Briere-Cote et al., 2012). Creating CAD\nmodels manually requires skills, time, and effort. To simplify this process, CAD reconstruction\naims at generating CAD models directly from scanned objects, making the process faster, cheaper,\nand overall more accessible (Rukhovich et al., 2024).\n"
+      },
+      {
+        "id": "1-10",
+        "bbox": [
+          107.99993896484375,
+          577.2801513671875,
+          504.0033264160156,
+          652.9957275390625
+        ],
+        "text": "Typically, CAD models are created with a sequence of 2D sketches and 3D operations (Willis et al.,\n2021; Wu et al., 2021). This representation allows CAD models to be easily edited, making it preva-\nlent in popular CAD tools like SolidWorks and AutoCAD and in CAD generation research. Most\nexisting CAD generation methods define CAD sequences using special command tokens (Khan\net al., 2024a; Wu et al., 2021). However, state-of-the-art results are obtained via mapping CAD se-\nquences to casual Python code (Rukhovich et al., 2024). Following the same paradigm, we generate\nCAD models as executable Python scripts.\n"
+      },
+      {
+        "id": "1-11",
+        "bbox": [
+          107.99993896484375,
+          659.9701538085938,
+          504.00335693359375,
+          702.8087158203125
+        ],
+        "text": "The most well-studied input modality in CAD reconstruction is naturally a point cloud (Rukhovich\net al., 2024). However, point clouds can only be obtained when a physical 3D object is available,\nwhile scanning usually requires special equipment, making the process complicated for non-experts.\nImages capture finer details and can be sourced using customer low-end devices (e.g., smartphone\n"
+      },
+      {
+        "id": "1-12",
+        "bbox": [
+          124.13899993896484,
+          710.5783081054688,
+          311.11431884765625,
+          732.0283813476562
+        ],
+        "text": "⋆Equal contribution\n†Corresponding author: rukhovich@mechins.sci.am\n"
+      },
+      {
+        "id": "1-13",
+        "bbox": [
+          303.5090026855469,
+          752.1944580078125,
+          308.49029541015625,
+          762.1570434570312
+        ],
+        "text": "1\n"
+      },
+      {
+        "id": "1-14",
+        "bbox": [
+          10.940000534057617,
+          221.57000732421875,
+          37.619998931884766,
+          570.4299926757812
+        ],
+        "text": "arXiv:2505.22914v3  [cs.CV]  17 Feb 2026\n"
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "blocks": [
+      {
+        "id": "2-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "2-1",
+        "bbox": [
+          347.7364501953125,
+          108.5782470703125,
+          381.47845458984375,
+          114.94879913330078
+        ],
+        "text": "Multi-view\n"
+      },
+      {
+        "id": "2-2",
+        "bbox": [
+          354.48779296875,
+          115.60781860351562,
+          374.73297119140625,
+          121.9783706665039
+        ],
+        "text": "images\n"
+      },
+      {
+        "id": "2-3",
+        "bbox": [
+          355.468994140625,
+          150.75572204589844,
+          372.3399963378906,
+          164.15585327148438
+        ],
+        "text": "Point\ncloud\n"
+      },
+      {
+        "id": "2-4",
+        "bbox": [
+          346.52093505859375,
+          127.32379150390625,
+          383.6371154785156,
+          140.7239227294922
+        ],
+        "text": "Textual\ndescription\n"
+      },
+      {
+        "id": "2-5",
+        "bbox": [
+          422.6746826171875,
+          150.75572204589844,
+          474.645263671875,
+          160.40673828125
+        ],
+        "text": "CAD\nPython\n"
+      },
+      {
+        "id": "2-6",
+        "bbox": [
+          426.05035400390625,
+          157.78529357910156,
+          439.5471496582031,
+          164.15585327148438
+        ],
+        "text": "code\n"
+      },
+      {
+        "id": "2-7",
+        "bbox": [
+          194.03033447265625,
+          107.95491790771484,
+          239.01954650878906,
+          116.44898986816406
+        ],
+        "text": "CAD-Recode\n"
+      },
+      {
+        "id": "2-8",
+        "bbox": [
+          200.30569458007812,
+          127.32379150390625,
+          237.42193603515625,
+          140.7239227294922
+        ],
+        "text": "Supervised\nFine-tuning\n"
+      },
+      {
+        "id": "2-9",
+        "bbox": [
+          270.97491455078125,
+          127.32379150390625,
+          297.96856689453125,
+          133.69435119628906
+        ],
+        "text": "RL Fine-\n"
+      },
+      {
+        "id": "2-10",
+        "bbox": [
+          274.3505859375,
+          134.35336303710938,
+          294.5958251953125,
+          140.7239227294922
+        ],
+        "text": "tuning\n"
+      },
+      {
+        "id": "2-11",
+        "bbox": [
+          265.44647216796875,
+          143.2574920654297,
+          302.56268310546875,
+          149.6280517578125
+        ],
+        "text": "Handcrafted\n"
+      },
+      {
+        "id": "2-12",
+        "bbox": [
+          257.010986328125,
+          149.8184356689453,
+          310.99822998046875,
+          163.2185821533203
+        ],
+        "text": "meshes\n(CAD not needed)\n"
+      },
+      {
+        "id": "2-13",
+        "bbox": [
+          196.9300537109375,
+          144.66342163085938,
+          240.794677734375,
+          157.59490966796875
+        ],
+        "text": "Procedurally\ngenerated CAD\n"
+      },
+      {
+        "id": "2-14",
+        "bbox": [
+          208.7412109375,
+          158.25393676757812,
+          228.9864044189453,
+          164.62449645996094
+        ],
+        "text": "models\n"
+      },
+      {
+        "id": "2-15",
+        "bbox": [
+          154.93563842773438,
+          84.52299499511719,
+          280.9054870605469,
+          93.0170669555664
+        ],
+        "text": "Training: 2-stage vs 3-stage\n"
+      },
+      {
+        "id": "2-16",
+        "bbox": [
+          433.9732666015625,
+          137.010498046875,
+          478.96258544921875,
+          145.50457763671875
+        ],
+        "text": "CAD-Recode\n"
+      },
+      {
+        "id": "2-17",
+        "bbox": [
+          346.8065185546875,
+          95.30168151855469,
+          382.7979736328125,
+          103.7957534790039
+        ],
+        "text": "cadrille\n"
+      },
+      {
+        "id": "2-18",
+        "bbox": [
+          130.42730712890625,
+          127.32379150390625,
+          170.91773986816406,
+          133.69435119628906
+        ],
+        "text": "Unsupervised\n"
+      },
+      {
+        "id": "2-19",
+        "bbox": [
+          132.11880493164062,
+          134.35336303710938,
+          169.2350311279297,
+          140.7239227294922
+        ],
+        "text": "pretraining\n"
+      },
+      {
+        "id": "2-20",
+        "bbox": [
+          127.0516357421875,
+          147.94387817382812,
+          174.2904815673828,
+          154.31443786621094
+        ],
+        "text": "Internet-scale\n"
+      },
+      {
+        "id": "2-21",
+        "bbox": [
+          143.92996215820312,
+          154.9734649658203,
+          157.42674255371094,
+          161.34402465820312
+        ],
+        "text": "data\n"
+      },
+      {
+        "id": "2-22",
+        "bbox": [
+          158.8824462890625,
+          117.79633331298828,
+          172.37921142578125,
+          126.2904052734375
+        ],
+        "text": "LLM\n"
+      },
+      {
+        "id": "2-23",
+        "bbox": [
+          339.33758544921875,
+          84.52299499511719,
+          487.80230712890625,
+          93.0170669555664
+        ],
+        "text": "Model: single-modal vs multimodal\n"
+      },
+      {
+        "id": "2-24",
+        "bbox": [
+          107.99996948242188,
+          185.05445861816406,
+          504.0033264160156,
+          238.85299682617188
+        ],
+        "text": "Figure 1: Compared to state-of-the-art CAD-Recode, the only existing method that converts point\nclouds into Python code, cadrille has two key novelties. First, it goes beyond the standard train-\ning scheme and adapts LLM RL fine-tuning for CAD reconstruction (left). Moreover, besides point\nclouds only accepted by single-modal CAD-Recode, cadrille extends to images and textual de-\nscriptions, making it the first multimodal approach delivering state-of-art results (right).\n"
+      },
+      {
+        "id": "2-25",
+        "bbox": [
+          107.99996948242188,
+          261.74737548828125,
+          504.00335693359375,
+          348.4219055175781
+        ],
+        "text": "cameras), hence relaxing the hardware requirements (Chen et al., 2025; 2024). In the meantime,\ntextual descriptions can enrich the object representation with semantic context (Khan et al., 2024b).\nUsing various input modalities, such as multi-view images, or natural language descriptions, would\nmake design assistance applications simple even for non-experienced users. Recent emergence of\nvision-language models provides a solid ground for multimodal CAD reconstruction. However,\nthe first multimodal methods in that vein (Xu et al., 2024b; Wang et al., 2025b) are dramatically\ninferior to single-modal approaches, so the full potential of VLMs for CAD reconstruction is yet to\nbe unleashed.\n"
+      },
+      {
+        "id": "2-26",
+        "bbox": [
+          107.99996948242188,
+          355.39630126953125,
+          504.0033264160156,
+          474.9477844238281
+        ],
+        "text": "Existing CAD reconstruction methods face generalization issues due to how they are trained. Specif-\nically, handcrafted CAD datasets are small and limited in diversity (Khan et al., 2024a), while mod-\nels trained with procedurally generated data struggle to transfer to the real-world domain (Rukhovich\net al., 2024). In the vein of the standard LLM training pipelines (Shao et al., 2024), Chen et al.\n(2025); Wang et al. (2025a); Guan et al. (2025) bring RL fine-tuning into the CAD reconstruction\ncontext. However, all of them perform both supervised and RL fine-tuning on the same dataset,\nwhich does not help bridging the gap between training and testing data. In contrast, we use volu-\nminous procedurally generated data for supervised training, while valuable but scarcer handcrafted\ndata is reserved for RL fine-tuning. This scheme eliminates the need for large-scale handcrafted\ndata and allows the model to first generalize across the CAD domain and then specialize using\npreference-based objectives.\n"
+      },
+      {
+        "id": "2-27",
+        "bbox": [
+          107.99996948242188,
+          481.4111328125,
+          504.0033264160156,
+          535.7197265625
+        ],
+        "text": "Our experiments show that cadrille outperforms existing modality-specific baselines in accu-\nracy. Moreover, RL fine-tuning ensures validity of generated Python code, which posed a challenge\nfor prior works. As a result, the proposed approach demonstrates impressive robustness and sets\na new state-of-the-art on several CAD datasets, including a real-world CC3D (Mallis et al., 2023).\nEssentially, this opens up new possibilities for generalization in open-world scenarios.\n"
+      },
+      {
+        "id": "2-28",
+        "bbox": [
+          107.99996948242188,
+          542.693115234375,
+          288.7015686035156,
+          552.6557006835938
+        ],
+        "text": "In summary, our contributions are as follows:\n"
+      },
+      {
+        "id": "2-29",
+        "bbox": [
+          135.39697265625,
+          562.9451293945312,
+          504.0039367675781,
+          646.9827270507812
+        ],
+        "text": "• We present cadrille, an LLM-based model able to process point clouds, images, and\ntextual inputs, and generate Python scripts for CAD reconstruction;\n• We are the first to prove that RL fine-tuning improves multimodal CAD reconstruction;\n• With a single model, we simultaneously achieve state-of-the-art results across three input\nmodalities (point clouds, images, texts) and four datasets (DeepCAD, Fusion360, CC3D,\nOmni-CAD), a total of 10 benchmarks, making it the most comprehensive evaluation of\nCAD reconstruction methods up-to-date.\n"
+      },
+      {
+        "id": "2-30",
+        "bbox": [
+          108.29896545410156,
+          664.3279418945312,
+          211.19573974609375,
+          676.2831420898438
+        ],
+        "text": "2\nRELATED WORK\n"
+      },
+      {
+        "id": "2-31",
+        "bbox": [
+          107.9999771118164,
+          689.3381958007812,
+          504.00323486328125,
+          732.2687377929688
+        ],
+        "text": "CAD Generation\nExisting CAD generation methods can be classified into three categories based\non CAD model representations: constructive solid geometry (CSG) (Du et al., 2018; Sharma et al.,\n2018; Nandi et al., 2018; Ellis et al., 2019; Tian et al., 2019; Friedrich et al., 2019; Kania et al., 2020;\nRen et al., 2021; Yu et al., 2022; 2023), boundary representation (B-rep) (Wang et al., 2020; Sharma\n"
+      },
+      {
+        "id": "2-32",
+        "bbox": [
+          303.50897216796875,
+          752.1941528320312,
+          308.4902648925781,
+          762.15673828125
+        ],
+        "text": "2\n"
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "blocks": [
+      {
+        "id": "3-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "3-1",
+        "bbox": [
+          108.0,
+          84.26844787597656,
+          504.0033874511719,
+          214.77890014648438
+        ],
+        "text": "et al., 2020; Lambourne et al., 2021; Wang et al., 2022; Guo et al., 2022; Jayaraman et al., 2023;\nLiu et al., 2024a;b; Xu et al., 2024c; Li et al., 2025b) and CAD sequence (Wu et al., 2021; Lam-\nbourne et al., 2022; Ren et al., 2022; Xu et al., 2022; 2023; Zhang et al., 2025b; Badagabettu et al.,\n2024; Chen et al., 2024; Khan et al., 2024a;b; Ma et al., 2024; Mallis et al., 2024; Li et al., 2025a;\nDoris et al., 2025; He et al., 2025; Yuan et al., 2025; Wang et al., 2025b). In the CSG (Foley, 1996)\nparadigm, CAD is represented as a CSG tree constructed using boolean operations (union, subtrac-\ntion, difference) of geometric primitives (e.g., cubes, cylinders, or spheres). This approach fails to\nexpress intricate shapes and is generally not well-aligned with how engineers and designers actually\nbuild CAD models. B-rep (Ansaldi et al., 1985) is a graph that describes connections between faces,\nedges, and vertices of a 3D model. Creating a B-Rep requires enforcing topological consistency on\nedges, which introduces additional complexity to the generation procedure and complicates editing\nof generated models.\n"
+      },
+      {
+        "id": "3-2",
+        "bbox": [
+          108.0,
+          229.8203125,
+          504.0032958984375,
+          261.7918395996094
+        ],
+        "text": "CAD Sequence Reconstruction\nUnlike general CAD generation, which may prioritize plausibil-\nity, diversity, or creativity in design, CAD reconstruction aims at faithfulness to the given inputs,\nrequiring the output model to match the original shape.\n"
+      },
+      {
+        "id": "3-3",
+        "bbox": [
+          108.0,
+          268.76519775390625,
+          504.00335693359375,
+          355.4407043457031
+        ],
+        "text": "Point clouds are the most well-studied input modality in CAD reconstruction. The seminal work\non point cloud-based CAD reconstruction by Wu et al. (2021) proposed encoding CAD sketch-and-\nextrude sequences as special tokens. Beyond that, DeepCAD, a large-scale dataset of 180k hand-\ncrafted CAD models, was presented. Subsequent works (Dupont et al., 2024; Khan et al., 2024a;\nXu et al., 2023) adopted the same CAD representation and trained on the same DeepCAD dataset.\nMore recently, CAD-Recode (Rukhovich et al., 2024) introduced a paradigm shift by representing\nCAD models as Python code, providing greater expressiveness and flexibility, and released a new\ndataset of approx. 1 million procedurally generated CAD models.\n"
+      },
+      {
+        "id": "3-4",
+        "bbox": [
+          108.0,
+          362.4140930175781,
+          504.00335693359375,
+          471.0066223144531
+        ],
+        "text": "Only few recent works (Chen et al., 2024; Khan et al., 2024b; Wang et al., 2025c; Chen et al.,\n2025) have explored CAD reconstruction from alternative input modalities, such as single- or multi-\nview images and natural language descriptions. These approaches extend the DeepCAD dataset by\nrendering synthetic views or generating textual captions for existing CAD models. Among them,\nCADCrafter (Chen et al., 2025) stands out for its unified framework that handles both single- and\nmulti-view inputs, whether rendered or real. The seminal Text2CAD (Khan et al., 2024b) uses a\nvision-language model (VLM) to generate detailed captions for DeepCAD shapes and then trains\na model to predict CAD sequences from those textual descriptions. Its recent follow-ups (Xie &\nJu, 2025; Govindarajan et al., 2025; Guan et al., 2025; Wang et al., 2025a) adapted large language\nmodels for text-based CAD reconstruction.\n"
+      },
+      {
+        "id": "3-5",
+        "bbox": [
+          108.0,
+          477.98101806640625,
+          504.0033264160156,
+          564.6555786132812
+        ],
+        "text": "Generally, state-of-the-art CAD reconstruction approaches are tailored to process specific input\nmodalities with distinct architectures, while multimodal CAD reconstruction remains relatively un-\nderexplored. Recent CAD-GPT (Wang et al., 2025b) predicts a CAD model given a single image\nand textual description, while CAD-MLLM (Xu et al., 2024b) pioneers three-modal CAD recon-\nstruction, yet both these methods fall behind single-modal state-of-the-art results (Rukhovich et al.,\n2024; Khan et al., 2024b; Chen et al., 2025) by a large margin. This makes our cadrille the first\nmultimodal CAD reconstruction approach handling point clouds, images, and texts within a unified\nframework, that outperforms single-modal top-performing methods.\n"
+      },
+      {
+        "id": "3-6",
+        "bbox": [
+          108.0,
+          579.697021484375,
+          504.0032653808594,
+          644.5445556640625
+        ],
+        "text": "RL for CAD Reconstruction\nReinforcement learning is used for CAD reconstruction from im-\nages (Sharma et al., 2018; Chen et al., 2025; Zhang et al., 2025a), and from B-Rep (Yin et al., 2025).\nRecent LLM-based CADFusion (Wang et al., 2025a) and CAD-Coder (Guan et al., 2025) address\nCAD reconstruction from texts, both performing supervised and RL fine-tuning on the same Deep-\nCAD dataset. On the contrary, we investigate RL fine-tuning for multimodal CAD reconstruction\nand improve the reconstruction quality by using large-scale procedurally generated data for SFT.\n"
+      },
+      {
+        "id": "3-7",
+        "bbox": [
+          108.29900360107422,
+          663.3967895507812,
+          310.7034912109375,
+          675.3519897460938
+        ],
+        "text": "3\nCAD SEQUENCE RECONSTRUCTION\n"
+      },
+      {
+        "id": "3-8",
+        "bbox": [
+          108.0,
+          689.3380126953125,
+          504.0032653808594,
+          732.2685546875
+        ],
+        "text": "Problem Formulation\nThe task of CAD reconstruction implies recovering a CAD model given a\nmultimodal input q, which can be a 3D point cloud, a set of images, or a textual description. We\nrepresent CAD models as Python scripts (Rukhovich et al., 2024) that, when executed, generate a\nparametric Boundary Representation (B-Rep) of a 3D shape. Respectively, given an input q, we\n"
+      },
+      {
+        "id": "3-9",
+        "bbox": [
+          303.5090026855469,
+          752.1939697265625,
+          308.49029541015625,
+          762.1565551757812
+        ],
+        "text": "3\n"
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "blocks": [
+      {
+        "id": "4-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "4-1",
+        "bbox": [
+          107.99996948242188,
+          84.03788757324219,
+          504.0010681152344,
+          105.19003295898438
+        ],
+        "text": "search for a trainable policy πθ, s. t. πθ(q) produces a token sequence τ, which is essentially a text\nof a Python program generating a CAD model.\n"
+      },
+      {
+        "id": "4-2",
+        "bbox": [
+          356.7066650390625,
+          158.66734313964844,
+          380.9377746582031,
+          166.29212951660156
+        ],
+        "text": "prompt\n"
+      },
+      {
+        "id": "4-3",
+        "bbox": [
+          380.20330810546875,
+          186.3395233154297,
+          408.47283935546875,
+          195.235107421875
+        ],
+        "text": "Images\n"
+      },
+      {
+        "id": "4-4",
+        "bbox": [
+          379.9316101074219,
+          130.0612335205078,
+          408.20123291015625,
+          137.68601989746094
+        ],
+        "text": "execute\n"
+      },
+      {
+        "id": "4-5",
+        "bbox": [
+          322.4915466308594,
+          142.40113830566406,
+          346.72265625,
+          150.0259246826172
+        ],
+        "text": "prompt\n"
+      },
+      {
+        "id": "4-6",
+        "bbox": [
+          308.4075927734375,
+          129.12730407714844,
+          360.235107421875,
+          138.02288818359375
+        ],
+        "text": "Python code\n"
+      },
+      {
+        "id": "4-7",
+        "bbox": [
+          441.0701599121094,
+          155.3019256591797,
+          469.3397521972656,
+          162.9267120361328
+        ],
+        "text": "surface\n"
+      },
+      {
+        "id": "4-8",
+        "bbox": [
+          402.139892578125,
+          158.66734313964844,
+          467.3169860839844,
+          169.6575469970703
+        ],
+        "text": "sample\nrender\n"
+      },
+      {
+        "id": "4-9",
+        "bbox": [
+          426.8196716308594,
+          129.12730407714844,
+          440.9544677734375,
+          138.02288818359375
+        ],
+        "text": "CAD\n"
+      },
+      {
+        "id": "4-10",
+        "bbox": [
+          324.6212158203125,
+          186.3395233154297,
+          500.1807861328125,
+          195.235107421875
+        ],
+        "text": "Text\nPoint cloud\n"
+      },
+      {
+        "id": "4-11",
+        "bbox": [
+          323.05242919921875,
+          171.00723266601562,
+          347.2835388183594,
+          178.63201904296875
+        ],
+        "text": "sample\n"
+      },
+      {
+        "id": "4-12",
+        "bbox": [
+          327.25921630859375,
+          157.73341369628906,
+          341.39398193359375,
+          166.62899780273438
+        ],
+        "text": "LLM\n"
+      },
+      {
+        "id": "4-13",
+        "bbox": [
+          306.0,
+          207.6034698486328,
+          503.9965515136719,
+          239.48403930664062
+        ],
+        "text": "Figure 2: Overview of multimodal data generation\npipeline producing textual descriptions, multi-\nview images and point clouds.\n"
+      },
+      {
+        "id": "4-14",
+        "bbox": [
+          108.0,
+          124.72948455810547,
+          296.0365905761719,
+          200.53695678710938
+        ],
+        "text": "Multimodal Data\nFor training a model, we\nderive all input modalities from ground-truth\nCAD models (Fig. 2).\nBelow, we describe\nhow each modality is constructed according to\nthe established data generation protocols (Chen\net al., 2025; Khan et al., 2024b; Wu et al.,\n2021).\n"
+      },
+      {
+        "id": "4-15",
+        "bbox": [
+          108.0,
+          207.5103302001953,
+          299.6703796386719,
+          261.3088684082031
+        ],
+        "text": "Given a CAD model as a parametric 3D shape\n(B-Rep), we sample points directly from the\nparametric surfaces of the model. Modern CAD\nengines provide built-in routines for surface\nsampling, making it simple and straightforward.\n"
+      },
+      {
+        "id": "4-16",
+        "bbox": [
+          108.0,
+          268.2822265625,
+          504.0032653808594,
+          300.1628112792969
+        ],
+        "text": "To generate images, the B-Rep is first tessellated, i.e., converted into a triangle mesh that approxi-\nmates the surface geometry. Then, this mesh can be rendered from multiple viewpoints to produce\nmulti-view image inputs.\n"
+      },
+      {
+        "id": "4-17",
+        "bbox": [
+          108.0,
+          307.13720703125,
+          504.0032653808594,
+          371.8937683105469
+        ],
+        "text": "Generating textual data is notably more challenging. Since our goal is accurate geometry recon-\nstruction rather than generating a semantically relevant sample, inputs should provide detailed and\ncomprehensive geometric information. Consequently, loose textual descriptions are generally in-\nsufficient. The necessary level of granularity is investigated in Text2CAD (Khan et al., 2024b),\nwhere LLMs and VLMs are combined in a multi-stage sophisticated pipeline that generates textual\ndescriptions from both the CAD sequence and rendered images.\n"
+      },
+      {
+        "id": "4-18",
+        "bbox": [
+          108.29900360107422,
+          395.2430114746094,
+          230.3629150390625,
+          407.1982116699219
+        ],
+        "text": "4\nPROPOSED METHOD\n"
+      },
+      {
+        "id": "4-19",
+        "bbox": [
+          108.24900817871094,
+          423.97515869140625,
+          249.98553466796875,
+          433.9377746582031
+        ],
+        "text": "4.1\nCADRILLE ARCHITECTURE\n"
+      },
+      {
+        "id": "4-20",
+        "bbox": [
+          108.0,
+          446.360107421875,
+          504.0033264160156,
+          522.586669921875
+        ],
+        "text": "The cadrille architecture is depicted in Fig. 3. The model accepts inputs in the form of a point\ncloud, a set of images, or a text prompt, and outputs a Python code, that, when executed, produces a\nCAD model. cadrille is build on top of a VLM that natively supports text and image inputs and is\nalready capable of generating Python code. Textual input is passed through the original embedding\nlayer, and images are processed with an original visual encoder. The point cloud processing logic\nis the same as in CAD-Recode. Specifically, we use a single projection layer to embed 3D points,\nsample points from the surface via furthest point sampling, and do not use normals.\n"
+      },
+      {
+        "id": "4-21",
+        "bbox": [
+          108.24901580810547,
+          543.5620727539062,
+          245.91917419433594,
+          553.524658203125
+        ],
+        "text": "4.2\nSUPERVISED FINE-TUNING\n"
+      },
+      {
+        "id": "4-22",
+        "bbox": [
+          108.0000228881836,
+          565.9470825195312,
+          504.00341796875,
+          620.2556762695312
+        ],
+        "text": "As shown on Fig. 1, cadrille benefits from three stages of training. First, we use VLM which is\npre-trained on the internet-scale data in the unsupervised manner. After this stage, VLM is able to\nprocess textual and visual inputs and generate Python code, but lacks mechanisms to handle point\nclouds. In this work, we do not perform any unsupervised VLM training, but enjoy the capabilities\nof an already trained model.\n"
+      },
+      {
+        "id": "4-23",
+        "bbox": [
+          108.0,
+          627.2291259765625,
+          504.0033874511719,
+          681.0276489257812
+        ],
+        "text": "The second stage is supervised fine-tuning for a specific task. During SFT, a model develops the\nability to process point clouds and learns a policy πθ to map multimodal inputs q to Python codes τ,\nmaking SFT an essential part of cadrille pipeline. We construct a training dataset D of samples\n(q, τ), where q is a multimodal input. The training procedure aims to minimize cross-entropy\nbetween ground truth and predicted Python code tokens:\n"
+      },
+      {
+        "id": "4-24",
+        "bbox": [
+          258.49603271484375,
+          704.4620361328125,
+          353.5070495605469,
+          718.400146484375
+        ],
+        "text": "E(q,τ)∼D [log πθ(τ | q)]\n"
+      },
+      {
+        "id": "4-25",
+        "bbox": [
+          303.5090026855469,
+          752.194091796875,
+          308.49029541015625,
+          762.1566772460938
+        ],
+        "text": "4\n"
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "blocks": [
+      {
+        "id": "5-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "5-1",
+        "bbox": [
+          232.96084594726562,
+          106.92186737060547,
+          323.1585693359375,
+          115.43663787841797
+        ],
+        "text": "Large Language Model\n"
+      },
+      {
+        "id": "5-2",
+        "bbox": [
+          133.28912353515625,
+          149.6531219482422,
+          326.8411865234375,
+          156.6932830810547
+        ],
+        "text": "Images\nPoint cloud\nText\n"
+      },
+      {
+        "id": "5-3",
+        "bbox": [
+          131.95156860351562,
+          135.45530700683594,
+          344.379638671875,
+          142.07789611816406
+        ],
+        "text": "Linear Layer\nVisual Encoder\nText Tokenizer\n"
+      },
+      {
+        "id": "5-4",
+        "bbox": [
+          364.09478759765625,
+          83.25749206542969,
+          430.7461853027344,
+          89.88008880615234
+        ],
+        "text": "import cadquery ...\n"
+      },
+      {
+        "id": "5-5",
+        "bbox": [
+          431.4886779785156,
+          92.86189270019531,
+          442.01177978515625,
+          99.48448944091797
+        ],
+        "text": "<e>\n"
+      },
+      {
+        "id": "5-6",
+        "bbox": [
+          453.78369140625,
+          104.55421447753906,
+          492.3682861328125,
+          118.69329071044922
+        ],
+        "text": "Python\ninterpreter\n"
+      },
+      {
+        "id": "5-7",
+        "bbox": [
+          364.67547607421875,
+          123.34541320800781,
+          375.1985778808594,
+          129.96800231933594
+        ],
+        "text": "<s>\n"
+      },
+      {
+        "id": "5-8",
+        "bbox": [
+          281.4134521484375,
+          150.07069396972656,
+          478.13262939453125,
+          188.1787567138672
+        ],
+        "text": "CAD\n... interconnected series\nof circles ... six arcs,\none circle, and three\nadditional circles ...\nheight ... 0.03 units\n"
+      },
+      {
+        "id": "5-9",
+        "bbox": [
+          108.0,
+          201.07339477539062,
+          504.00347900390625,
+          233.46401977539062
+        ],
+        "text": "Figure 3: Overview of cadrille. It can handle three input modalities within a unified framework.\nPoint clouds are processed with a trainable projection layer, while images and texts are passed to a\nVLM directly. The output of the model is an executable Python script for CAD generation.\n"
+      },
+      {
+        "id": "5-10",
+        "bbox": [
+          108.2490005493164,
+          261.74542236328125,
+          222.83778381347656,
+          271.7080383300781
+        ],
+        "text": "4.3\nLIMITATIONS OF SFT\n"
+      },
+      {
+        "id": "5-11",
+        "bbox": [
+          107.99999237060547,
+          284.5494384765625,
+          504.00335693359375,
+          382.1829528808594
+        ],
+        "text": "Two-stage training has already been adopted in CAD-Recode, which employs supervised fine-tuning\n(SFT) to adapt a pretrained language model for point cloud-based CAD reconstruction. However,\nthis strategy reveals its limitations in a cross-domain scenario: CC3D IoU is as low as 60% and the\ninvalidity ratio (IR) almost reaches 10%, which means that every tenth prediction fails to produce\na valid output (Tab. 3, row 2). To mitigate this issue, CAD-Recode uses a test-time sampling tech-\nnique. For each input query, 10 candidate Python programs are generated, and the candidate with the\nhighest IoU is selected. After that, IoU increases to 74%, while IR drops below 0.5%. However, this\nimprovement comes at the cost of a 10x increase in inference time. Can similar gains be achieved\nwithout sacrificing test-time efficiency?\n"
+      },
+      {
+        "id": "5-12",
+        "bbox": [
+          107.99999237060547,
+          389.1563415527344,
+          504.00335693359375,
+          431.9959411621094
+        ],
+        "text": "To maintain fast and simple inference, we shift our focus to improving the training process. Training\nsolely on procedurally generated CAD data might limit performance in real-world applications.\nNevertheless, training on handcrafted models also presents challenges, e.g., Rukhovich et al. (2024)\nshows that SFT directly on the DeepCAD dataset harms performance, leading to a 10% drop in IoU.\n"
+      },
+      {
+        "id": "5-13",
+        "bbox": [
+          107.99999237060547,
+          438.9693298339844,
+          504.0033874511719,
+          492.7679138183594
+        ],
+        "text": "Our experiments confirm that simply mixing procedurally generated and handcrafted data for train-\ning fails to improve results and can even degrade performance (Tab. 3, row 4). We attribute this to\ninconsistency in CAD sequences across datasets: for instance, DeepCAD models are constructed us-\ning commands like extruded cuts and symmetric extrusions, which are not present in the generation\nprocedure of the CAD-Recode dataset.\n"
+      },
+      {
+        "id": "5-14",
+        "bbox": [
+          107.99999237060547,
+          499.7413024902344,
+          504.0032653808594,
+          531.6218872070312
+        ],
+        "text": "To address this limitation, we introduce a novel third stage in the training pipeline, namely, reinforce-\nment learning fine-tuning on handcrafted data not annotated with CAD sequences. This approach\nresolves inconsistency issues while still allowing the model to adapt to real-world domain.\n"
+      },
+      {
+        "id": "5-15",
+        "bbox": [
+          108.24899291992188,
+          552.3673095703125,
+          205.99012756347656,
+          562.3298950195312
+        ],
+        "text": "4.4\nRL FINE-TUNING\n"
+      },
+      {
+        "id": "5-16",
+        "bbox": [
+          107.9999771118164,
+          575.1713256835938,
+          504.0032043457031,
+          596.7034301757812
+        ],
+        "text": "We formulate RL fine-tuning as follows. Given a dataset of inputs (either images or point clouds)\nD = {qi}N\n"
+      },
+      {
+        "id": "5-17",
+        "bbox": [
+          107.99990844726562,
+          585.7706298828125,
+          504.0047607421875,
+          608.620361328125
+        ],
+        "text": "i=1, and reward function R(τ), we learn LLM policy πθ(τ | q) that generates a Python\ncode τ for an input q, s.t. it maximizes the expected reward Eqi∼D,τi∼πθ(·|qi) [R(τi)].\n"
+      },
+      {
+        "id": "5-18",
+        "bbox": [
+          107.99989318847656,
+          614.8468017578125,
+          504.00390625,
+          679.8339233398438
+        ],
+        "text": "Note that at this stage annotated pairs of (q, τ) are not needed for supervision, since Python codes\nτ are being sampled from the trained SFT model. In fact, CAD sequences are not needed for\nRL fine-tuning, and the data requirements can be relaxed to 3D meshes instead. This is especially\nbeneficial from the practical perspective, as RL fine-tuning can be performed using generally more\naccessible mesh datasets, which opens new possibilities for training models accommodated to arti-\nfacts present in real-world data.\n"
+      },
+      {
+        "id": "5-19",
+        "bbox": [
+          107.99989318847656,
+          686.5778198242188,
+          468.9359436035156,
+          696.7709350585938
+        ],
+        "text": "The reward function R(τ) is a combination of terms that address precision and robustness:\n"
+      },
+      {
+        "id": "5-20",
+        "bbox": [
+          248.3428955078125,
+          722.0758056640625,
+          363.6584167480469,
+          733.040771484375
+        ],
+        "text": "R(τ) = rIoU(τ) + rinvalid(τ),\n"
+      },
+      {
+        "id": "5-21",
+        "bbox": [
+          303.5088195800781,
+          752.1943359375,
+          308.4901123046875,
+          762.1569213867188
+        ],
+        "text": "5\n"
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "blocks": [
+      {
+        "id": "6-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "6-1",
+        "bbox": [
+          107.99996948242188,
+          84.03788757324219,
+          504.0009765625,
+          116.14901733398438
+        ],
+        "text": "where rIoU is an IoU between the CAD model produced by τ and ground truth 3D mesh, additionally\nmultiplied by a factor of 10 to enforce precise reconstruction. rinvalid penalizes invalid predictions:\nit is set to -10 for invalid τ and 0 otherwise.\n"
+      },
+      {
+        "id": "6-2",
+        "bbox": [
+          107.99996948242188,
+          123.12342834472656,
+          504.00323486328125,
+          156.2674560546875
+        ],
+        "text": "Empirically, we found that hard example mining leads to a faster convergence of RL fine-tuning.\nConsequently, we only use examples q where the reward R(τ) averaged over three samples produced\nby the SFT model is less than Rth, where Rth = 7.5.\n"
+      },
+      {
+        "id": "6-3",
+        "bbox": [
+          107.99995422363281,
+          170.06744384765625,
+          504.00360107421875,
+          191.07998657226562
+        ],
+        "text": "DPO\nDirect Preference Optimization (DPO) Rafailov et al. (2023) learns from pairwise preference\ndata, approximating an implicit reward via a reparameterized Bradley-Terry model.\n"
+      },
+      {
+        "id": "6-4",
+        "bbox": [
+          107.99995422363281,
+          197.82383728027344,
+          503.99981689453125,
+          241.50445556640625
+        ],
+        "text": "We construct the training dataset by sampling K = 5 Python codes τ for each input q from the SFT\nmodel πθr. At each training step for the given sample, we randomly select two outputs. The output\nwith a larger reward R(τ) is considered to be a preferred prediction τw, and another is non-preferred\nτl. The optimization objective is formulated as:\n"
+      },
+      {
+        "id": "6-5",
+        "bbox": [
+          181.406982421875,
+          262.84527587890625,
+          231.2402801513672,
+          276.7520751953125
+        ],
+        "text": "E(q,τw,τl)∼D\n"
+      },
+      {
+        "id": "6-6",
+        "bbox": [
+          233.60899353027344,
+          258.1371765136719,
+          238.86924743652344,
+          268.0997619628906
+        ],
+        "text": "\u0014\n"
+      },
+      {
+        "id": "6-7",
+        "bbox": [
+          238.8669891357422,
+          265.021728515625,
+          259.08465576171875,
+          274.98431396484375
+        ],
+        "text": "log σ\n"
+      },
+      {
+        "id": "6-8",
+        "bbox": [
+          261.1059875488281,
+          258.1371765136719,
+          268.4384765625,
+          268.0997619628906
+        ],
+        "text": "\u0012\n"
+      },
+      {
+        "id": "6-9",
+        "bbox": [
+          268.44000244140625,
+          258.1526184082031,
+          337.2794494628906,
+          274.98431396484375
+        ],
+        "text": "β log πθt(τw | q)\n"
+      },
+      {
+        "id": "6-10",
+        "bbox": [
+          291.9859924316406,
+          258.1528625488281,
+          416.45245361328125,
+          283.22027587890625
+        ],
+        "text": "πθr(τw | q) −β log πθt(τl | q)\n"
+      },
+      {
+        "id": "6-11",
+        "bbox": [
+          374.54998779296875,
+          271.7268371582031,
+          416.8074645996094,
+          283.22027587890625
+        ],
+        "text": "πθr(τl | q)\n"
+      },
+      {
+        "id": "6-12",
+        "bbox": [
+          418.00201416015625,
+          258.1373596191406,
+          430.5947570800781,
+          268.0999450683594
+        ],
+        "text": "\u0013\u0015\n"
+      },
+      {
+        "id": "6-13",
+        "bbox": [
+          108.0,
+          294.18194580078125,
+          504.0036315917969,
+          326.2930603027344
+        ],
+        "text": "DPO training starts with πθr and proceeds for 10 epochs. After that, the SFT model is replaced with\nthe latest πθt, and trained for another 10 epochs. In this way, the model gradually diverges from the\noriginal SFT model. In our experiments, we found it to be beneficial for performance.\n"
+      },
+      {
+        "id": "6-14",
+        "bbox": [
+          108.0,
+          333.2664489746094,
+          504.0032653808594,
+          365.1470642089844
+        ],
+        "text": "However, DPO performance is upper-bounded by the quality of the best generated sample for a\ngiven example. This limitation cannot be overcome without generating additional samples, so we\nadapt an online RL approach that can benefit from newly generated samples.\n"
+      },
+      {
+        "id": "6-15",
+        "bbox": [
+          108.0,
+          380.2115173339844,
+          504.00445556640625,
+          423.1420593261719
+        ],
+        "text": "Dr. CPPO\nWe combine two recent modifications of the GRPO: Dr. GRPO Liu et al. (2025b)\nwhich eliminates the need for a reference model and modifies the objective, and CPPO Lin et al.\n(2025) which uses samples with the strongest signal. The hybrid approach ensures both computa-\ntional efficiency and accuracy; hereinafter, it is referred to as Dr. CPPO.\n"
+      },
+      {
+        "id": "6-16",
+        "bbox": [
+          108.0,
+          428.6057434082031,
+          186.5736846923828,
+          440.6895446777344
+        ],
+        "text": "G sequences {τg}G\n"
+      },
+      {
+        "id": "6-17",
+        "bbox": [
+          107.99996948242188,
+          429.7558288574219,
+          504.0001220703125,
+          454.7790832519531
+        ],
+        "text": "g=1 are sampled from the current policy πθold(τ | q) for a given input q with tem-\nperature T = 1.0. For each output g, the advantage Ag is estimated as Ag = rg −mean({ri}G\n"
+      },
+      {
+        "id": "6-18",
+        "bbox": [
+          107.99989318847656,
+          443.0909729003906,
+          504.0039367675781,
+          475.2021179199219
+        ],
+        "text": "i=1).\nN samples with the highest |Ag| are used to form a batch B and perform policy update by maximiz-\ning PPO Schulman et al. (2017) objective:\n"
+      },
+      {
+        "id": "6-19",
+        "bbox": [
+          156.8218994140625,
+          488.7004699707031,
+          190.94442749023438,
+          502.54632568359375
+        ],
+        "text": "E{τg}∼B\n"
+      },
+      {
+        "id": "6-20",
+        "bbox": [
+          193.27890014648438,
+          483.9924011230469,
+          198.53915405273438,
+          493.9549865722656
+        ],
+        "text": "\u0014\n"
+      },
+      {
+        "id": "6-21",
+        "bbox": [
+          198.53689575195312,
+          490.8769836425781,
+          215.14454650878906,
+          500.8395690917969
+        ],
+        "text": "min\n"
+      },
+      {
+        "id": "6-22",
+        "bbox": [
+          216.80189514160156,
+          476.8289794921875,
+          270.2353515625,
+          495.5023193359375
+        ],
+        "text": "\u0012 πθt(τg | q)\n"
+      },
+      {
+        "id": "6-23",
+        "bbox": [
+          225.33099365234375,
+          490.8769226074219,
+          307.1778564453125,
+          509.1905212402344
+        ],
+        "text": "πθold(τg | q)Ag, clip\n"
+      },
+      {
+        "id": "6-24",
+        "bbox": [
+          308.8379821777344,
+          476.82891845703125,
+          362.2714538574219,
+          495.50225830078125
+        ],
+        "text": "\u0012 πθt(τg | q)\n"
+      },
+      {
+        "id": "6-25",
+        "bbox": [
+          317.36700439453125,
+          490.747802734375,
+          421.4858703613281,
+          509.1905212402344
+        ],
+        "text": "πθold(τg | q), 1 −ϵ, 1 + ϵ\n"
+      },
+      {
+        "id": "6-26",
+        "bbox": [
+          421.48504638671875,
+          483.9923400878906,
+          428.8175354003906,
+          493.9549255371094
+        ],
+        "text": "\u0013\n"
+      },
+      {
+        "id": "6-27",
+        "bbox": [
+          430.4790344238281,
+          490.8769226074219,
+          441.83544921875,
+          501.6805419921875
+        ],
+        "text": "Ag\n"
+      },
+      {
+        "id": "6-28",
+        "bbox": [
+          442.5860595703125,
+          483.9923400878906,
+          455.1788024902344,
+          493.9549255371094
+        ],
+        "text": "\u0013\u0015\n"
+      },
+      {
+        "id": "6-29",
+        "bbox": [
+          108.299072265625,
+          524.9022827148438,
+          200.08352661132812,
+          536.8574829101562
+        ],
+        "text": "5\nEXPERIMENTS\n"
+      },
+      {
+        "id": "6-30",
+        "bbox": [
+          108.00006103515625,
+          550.8575439453125,
+          504.0032043457031,
+          582.8290405273438
+        ],
+        "text": "Datasets\nDeepCAD (Wu et al., 2021) (denoted as D in Tables) serves as our primary benchmark\nfor supervised training. We adopt the Text2CAD version of DeepCAD, which enriches it with textual\ndescriptions. The train set comprises approximately 160k samples, while 8046 are left for testing.\n"
+      },
+      {
+        "id": "6-31",
+        "bbox": [
+          108.00006103515625,
+          589.803466796875,
+          504.0033264160156,
+          632.6420288085938
+        ],
+        "text": "For SFT, we also use the procedurally generated CAD-Recode (Rukhovich et al., 2024) dataset\n(denoted as R in the tables). It is an order of magnitude larger than DeepCAD, consisting of approx-\nimately 1 million CAD programs written in CadQuery (Authors, 2024), a parametric Python-based\nCAD language.\n"
+      },
+      {
+        "id": "6-32",
+        "bbox": [
+          108.00006103515625,
+          639.616455078125,
+          504.0032958984375,
+          682.4560546875
+        ],
+        "text": "Fusion360 (Willis et al., 2021) (denoted as F) is a small CAD reconstruction benchmark with com-\nplex and realistic CAD models. In the standard evaluation protocol, only the test split (1725 sam-\nples) is used, as absence of Python CAD sequences makes it unsuitable for conventional supervised\ntraining. Still, we can use its train set (6900 samples) for our annotation-free RL fine-tuning.\n"
+      },
+      {
+        "id": "6-33",
+        "bbox": [
+          108.00006103515625,
+          689.429443359375,
+          504.0033874511719,
+          732.26904296875
+        ],
+        "text": "To show the versatility and applicability of our approach, in addition to handcrafted and procedurally\ngenerated meshes, we report metrics on the real-world CC3D dataset (Mallis et al., 2023) (denoted\nas C). It contains 2973 point clouds sampled from scans of CAD models with noisy values, missing\nparts, and smoothed edges.\n"
+      },
+      {
+        "id": "6-34",
+        "bbox": [
+          303.5090637207031,
+          752.1944580078125,
+          308.4903564453125,
+          762.1570434570312
+        ],
+        "text": "6\n"
+      }
+    ]
+  },
+  {
+    "page": 7,
+    "blocks": [
+      {
+        "id": "7-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "7-1",
+        "bbox": [
+          108.0,
+          84.26844787597656,
+          504.00335693359375,
+          116.14901733398438
+        ],
+        "text": "Omni-CAD (denoted as O) presented in the CAD-MLLM paper (Xu et al., 2024b) is a large-scale\ndataset of handcrafted CAD models, sourced from the web. We evaluate on its test split composed\nof over 27K samples, and report results in Appendix B.\n"
+      },
+      {
+        "id": "7-2",
+        "bbox": [
+          107.99996948242188,
+          130.69744873046875,
+          504.0033874511719,
+          195.54495239257812
+        ],
+        "text": "Metrics\nFollowing CAD-Recode, we normalize ground truth CAD models so that they fit into\n[−0.5, 0.5]3 and report three metrics: Chamfer Distance (CD), Intersection over Union (IoU), and\nInvalidity Ratio (IR). Since invalid CAD models introduce a notable bias into mean estimates, we\nreport median CD computed using 8192 points. CD values are multiplied by 103. The divergence\nbetween ground truth and reconstructed meshes is measured using IoU (in %). The IR indicates the\npercentage of generated sequences that do not produce a valid CAD model.\n"
+      },
+      {
+        "id": "7-3",
+        "bbox": [
+          108.24897003173828,
+          211.5293731689453,
+          247.14126586914062,
+          221.49197387695312
+        ],
+        "text": "5.1\nSUPERVISED FINE-TUNING\n"
+      },
+      {
+        "id": "7-4",
+        "bbox": [
+          107.99998474121094,
+          231.91830444335938,
+          504.0047912597656,
+          286.2259216308594
+        ],
+        "text": "Results on DeepCAD\nIn Tab. 1, we compare cadrille with single-modal CAD reconstruction\nmethods on DeepCAD. Here, input modalities are denoted with subscripts: p stands for point clouds,\ni for images, and t for texts. cadrille trained jointly on point clouds, multi-view images, and texts\nfrom the DeepCAD training set (Dpit) outperforms the modality-specific baselines. Noticeably, IR\nis reduced almost twice for point clouds (from 1.1 to 0.4) and 7x for images (3.6 to 0.5).\n"
+      },
+      {
+        "id": "7-5",
+        "bbox": [
+          107.99998474121094,
+          293.2003173828125,
+          504.00335693359375,
+          379.8748474121094
+        ],
+        "text": "Training using the large-scale procedurally generated CAD-Recode dataset (R) consistently im-\nproves accuracy over training on the DeepCAD dataset. Since we also use a Qwen LLM model\nas in CAD-Recode (Qwen2-VL-2B against Qwen2-1.5B), comparable quality of point cloud-based\nreconstruction is expected. When training cadrille on point clouds and images (Rpi), it main-\ntains the same accuracy on point clouds but additionally extends to images. After training with\npoint clouds, images, and texts (Spi + Di), cadrille generalizes across modalities without loss of\nquality on each modality. For fair comparison, we do not apply any RL techniques in this series of\nexperiments, and mix up training datasets trivially for SFT.\n"
+      },
+      {
+        "id": "7-6",
+        "bbox": [
+          108.00001525878906,
+          394.42327880859375,
+          504.00335693359375,
+          448.3117980957031
+        ],
+        "text": "Results on Fusion360 and CC3D\nBoth Fusion360 and CC3D datasets do not provide annotations\nin a compatible format, and are only used for testing in the standard evaluation protocol (Khan et al.,\n2024a). Accordingly, testing on these datasets is performed in a zero-shot scenario, which allows\nassessing the generalization ability of CAD reconstruction approaches. Furthermore, since CC3D\ncontains real scans of objects, this experiment emulates real-world application.\n"
+      },
+      {
+        "id": "7-7",
+        "bbox": [
+          108.00001525878906,
+          455.28619384765625,
+          504.00341796875,
+          552.9197387695312
+        ],
+        "text": "We report CAD reconstruction quality from images and point clouds in Tab. 2 and 3, respectively.\nCADCrafter is the only method performing CAD reconstruction based on multi-view images. How-\never, the authors of CADCrafter only report metrics on the DeepCAD dataset, and benchmarking\nit on other datasets is problematic since the code has not been released. To establish a baseline in\nimage-based CAD reconstruction, we combine two off-the-shelf state-of-the-art methods, namely,\nmulti-view reconstruction method LRM Hong et al. (2024); Xu et al. (2024a) and CAD-Recode.\nLRM takes multi-view images as inputs and produces a mesh, which is turned into a point cloud via\nsurface sampling, and this point cloud is then passed to CAD-Recode to create a CAD model. As\ncan be seen in Tab. 2, cadrille trained on CAD-Recode outperforms both baselines.\n"
+      },
+      {
+        "id": "7-8",
+        "bbox": [
+          108.00001525878906,
+          559.3831176757812,
+          503.9995422363281,
+          591.7737426757812
+        ],
+        "text": "In Tab. 3, we compare cadrille against the state-of-the-art approaches originally trained on the\nDeepCAD (CAD-SIGNet) and CAD-Recode datasets. As could be expected, cadrille is on par\nwith CAD-Recode, while delivering substantially better quality w.r.t. CAD-SIGNet.\n"
+      },
+      {
+        "id": "7-9",
+        "bbox": [
+          108.24903106689453,
+          607.7581176757812,
+          254.63043212890625,
+          617.720703125
+        ],
+        "text": "5.2\nREINFORCEMENT LEARNING\n"
+      },
+      {
+        "id": "7-10",
+        "bbox": [
+          108.00005340576172,
+          628.566162109375,
+          504.00341796875,
+          693.4136962890625
+        ],
+        "text": "RL on single modality boosts other modalities\nIn Tab. 2, we report accuracy of image-based\nCAD reconstruction on three benchmarks. Respectively, we fine-tune cadrille with images\nfrom DeepCAD and Fusion360 datasets. It is worth noticing that while Fusion360 cannot be used\nfor direct supervised training, it can still contribute to RL fine-tuning where CAD sequences are\nnot required, so we can benefit from adding it to the mixture. We denote DeepCAD and Fusion360\ndatasets without CAD sequence annotations as D– and F–.\n"
+      },
+      {
+        "id": "7-11",
+        "bbox": [
+          108.00009155273438,
+          700.3881225585938,
+          504.0032958984375,
+          721.3097534179688
+        ],
+        "text": "Surprisingly, RL fine-tuning on images appears to be beneficial for other modalities: as reported in\nTab. 3, the model tuned on D–\n"
+      },
+      {
+        "id": "7-12",
+        "bbox": [
+          228.03709411621094,
+          709.4218139648438,
+          246.6669921875,
+          723.772705078125
+        ],
+        "text": "i +F–\n"
+      },
+      {
+        "id": "7-13",
+        "bbox": [
+          108.00010681152344,
+          711.34716796875,
+          503.9976806640625,
+          732.2687377929688
+        ],
+        "text": "i (row 6) delivers state-of-the-art quality of CAD reconstruction\nfrom point clouds as well.\n"
+      },
+      {
+        "id": "7-14",
+        "bbox": [
+          303.50909423828125,
+          752.1941528320312,
+          308.4903869628906,
+          762.15673828125
+        ],
+        "text": "7\n"
+      }
+    ]
+  },
+  {
+    "page": 8,
+    "blocks": [
+      {
+        "id": "8-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "8-1",
+        "bbox": [
+          132.66123962402344,
+          84.87588500976562,
+          478.3248291015625,
+          101.91358947753906
+        ],
+        "text": "Method\nTrain\nPoint Cloud\nMulti-view Images\nText\nData\nCD↓\nIoU↑\nIR↓\nCD↓\nIoU↑\nIR↓\nCD↓\nIoU↑\nIR↓\n"
+      },
+      {
+        "id": "8-2",
+        "bbox": [
+          132.66122436523438,
+          106.4608383178711,
+          479.3390197753906,
+          258.3324890136719
+        ],
+        "text": "PointNet→DeepCAD\nDp\n9.64\n46.7\n7.1\nPoint-BERT→HNC-CAD\nDp\n8.64\n65.3\n5.6\nMultiCAD\nDp\n8.09\n11.5\nTransCAD\nDp\n4.51\n65.5\n1.1\nPrismCAD\nDp\n4.28\n72.1\n16.2\nPoint2Cyl\nDp\n4.27\n73.8\n3.9\nCAD-Diffuser\nDp\n3.02\n74.3\n1.5\nCAD-SIGNet\nDp\n0.29\n77.3\n5.0\nDINOv2→HNC-CAD\nDi\n2.08\n10.1\nDINOv2→DeepCAD\nDi\n1.13\n10.6\nCADCrafter\nDi\n0.26\n3.6\nBERT→DeepCAD\nDt\n32.82\n10.0\nCADmium\nDt\n0.38\n4.3\nText2CAD\nDt\n0.37\n71.5\n3.7\nCAD-Coder\nDt\n0.33\n5.3\nText-to-CadQuery\nDt\n0.22\n1.3\ncadrille\nDpit\n0.25\n79.4\n0.4\n0.25\n78.2\n0.5\n0.21\n81.1\n1.4\n"
+      },
+      {
+        "id": "8-3",
+        "bbox": [
+          132.66123962402344,
+          262.58795166015625,
+          477.3103332519531,
+          289.1788330078125
+        ],
+        "text": "CAD-Recode\nRp\n0.18\n87.1\n3.1\ncadrille\nRpi\n0.18\n87.1\n2.1\n0.18\n86.1\n1.5\ncadrille\nRpi+Dt\n0.18\n87.1\n2.1\n0.18\n86.1\n1.5\n0.20\n82.1\n1.4\n"
+      },
+      {
+        "id": "8-4",
+        "bbox": [
+          107.99999237060547,
+          301.301513671875,
+          504.004150390625,
+          333.2720642089844
+        ],
+        "text": "Table 1: Results on DeepCAD test set. The best results are bold, the second best are underlined. Our\ncadrille trained jointly on three modalities outperforms all existing modality-specific methods.\nHere, we report metrics obtained without RL fine-tuning or test-time sampling for fair comparison.\n"
+      },
+      {
+        "id": "8-5",
+        "bbox": [
+          122.30877685546875,
+          349.3133850097656,
+          488.7698669433594,
+          364.7631530761719
+        ],
+        "text": "Method\nRL\nTrain Data\nDeepCAD\nFusion360\nCC3D\nSFT\nRL\nCD↓\nIoU↑\nIR↓\nCD↓\nIoU↑\nIR↓\nCD↓\nIoU↑\nIR↓\n"
+      },
+      {
+        "id": "8-6",
+        "bbox": [
+          122.30876159667969,
+          367.41522216796875,
+          489.6896057128906,
+          393.3053283691406
+        ],
+        "text": "LRM→CAD-Recode\n✗\nRp\n✗\n0.53\n69.8\n14.3\n0.62\n62.5\n18.7\n1.19\n50.1\n20.1\nCADCrafter\nDPO\nDi\nDi\n0.26\n3.6\ncadrille\n✗\nRpi\n✗\n0.18\n86.1\n1.5\n0.20\n77.6\n3.2\n0.81\n56.1\n7.7\n"
+      },
+      {
+        "id": "8-7",
+        "bbox": [
+          122.30876159667969,
+          395.3865966796875,
+          487.850341796875,
+          413.1846618652344
+        ],
+        "text": "cadrille\n✗\nRpi+Dpi\n✗\n0.19\n85.6\n0.6\n0.23\n75.2\n2.6\n1.17\n53.1\n6.0\ncadrille\nDPO\nRpi\nD–\n"
+      },
+      {
+        "id": "8-8",
+        "bbox": [
+          270.4408874511719,
+          403.8351745605469,
+          284.19830322265625,
+          414.4327697753906
+        ],
+        "text": "i +F–\n"
+      },
+      {
+        "id": "8-9",
+        "bbox": [
+          122.3087387084961,
+          405.2569274902344,
+          487.8503112792969,
+          421.27667236328125
+        ],
+        "text": "i\n0.18\n86.9\n1.8\n0.20\n78.5\n1.7\n0.89\n56.0\n3.9\ncadrille\nDr. CPPO\nRpi\nD–\n"
+      },
+      {
+        "id": "8-10",
+        "bbox": [
+          270.44085693359375,
+          411.9279479980469,
+          284.19830322265625,
+          422.5255432128906
+        ],
+        "text": "i +F–\n"
+      },
+      {
+        "id": "8-11",
+        "bbox": [
+          281.62335205078125,
+          413.28253173828125,
+          487.8503112792969,
+          421.9922790527344
+        ],
+        "text": "i\n0.17\n92.2\n0.0\n0.17\n84.6\n0.0\n0.57\n65.0\n0.1\n"
+      },
+      {
+        "id": "8-12",
+        "bbox": [
+          108.0,
+          433.29144287109375,
+          504.0032958984375,
+          454.2130432128906
+        ],
+        "text": "Table 2:\nResults of CAD reconstruction from multi-view images.\nWith RL fine-tuning,\ncadrille achieves best results across three benchmarks.\n"
+      },
+      {
+        "id": "8-13",
+        "bbox": [
+          108.0,
+          477.8064880371094,
+          504.0034484863281,
+          542.6539916992188
+        ],
+        "text": "RL improves metrics in cross-dataset scenario\nRL fine-tuning with DeepCAD and Fusion360\nboosts accuracy on the test splits of the respective datasets. Yet, the performance gain is not limited\nto the domains seen by a model during SFT and RL fine-tuning. In image-based CAD reconstruction,\nCD is reduced from 0.81 to 0.57, while IR dropped dramatically from 7.7 to 0.1 (rows 3 and 6,\nrespectively). When testing on point clouds, RL also improves all scores on CC3D, making IR less\nthan 0.2%, which is negligible.\n"
+      },
+      {
+        "id": "8-14",
+        "bbox": [
+          108.0,
+          556.3734130859375,
+          504.0033874511719,
+          588.7639770507812
+        ],
+        "text": "Online RL outperforms offline RL\nFine-tuning cadrille using offline DPO reduces IR twice\nin most cases, while accuracy scores are not affected (rows 3 and 5 in both Tables). In the meantime,\nDr. CPPO beats SFT in terms of all metrics, adding 3-9% to IoU scores and bringing IR under 0.2%\n"
+      },
+      {
+        "id": "8-15",
+        "bbox": [
+          132.3037567138672,
+          611.6957397460938,
+          478.761474609375,
+          627.44384765625
+        ],
+        "text": "Method\nRL\nTrain Data\nDeepCAD\nFusion360\nReal-world CC3D\nSFT\nRL\nCD↓\nIoU↑\nIR↓\nCD↓\nIoU↑\nIR↓\nCD↓\nIoU↑\nIR↓\n"
+      },
+      {
+        "id": "8-16",
+        "bbox": [
+          132.3037567138672,
+          630.1471557617188,
+          479.70098876953125,
+          656.5371704101562
+        ],
+        "text": "CAD-SIGNet\n✗\nDp\n✗\n0.29\n77.3\n5.0\n0.70\n58.4\n9.3\n4.42\n39.1\n15.5\nCAD-Recode\n✗\nRp\n✗\n0.18\n87.1\n3.1\n0.19\n79.1\n5.0\n0.54\n60.5\n9.8\ncadrille\n✗\nRpi\n✗\n0.18\n87.1\n2.1\n0.19\n79.8\n2.8\n0.54\n61.8\n5.9\n"
+      },
+      {
+        "id": "8-17",
+        "bbox": [
+          132.3037567138672,
+          658.659423828125,
+          477.8262023925781,
+          676.8004150390625
+        ],
+        "text": "cadrille\n✗\nRpi+Dpi\n✗\n0.19\n86.6\n0.9\n0.22\n76.5\n2.0\n0.79\n58.7\n4.1\ncadrille\nDPO\nRpi\nD–\n"
+      },
+      {
+        "id": "8-18",
+        "bbox": [
+          259.96807861328125,
+          667.2711181640625,
+          273.9911804199219,
+          678.0733032226562
+        ],
+        "text": "i +F–\n"
+      },
+      {
+        "id": "8-19",
+        "bbox": [
+          132.30374145507812,
+          668.7203369140625,
+          477.826171875,
+          685.0494384765625
+        ],
+        "text": "i\n0.18\n88.1\n0.7\n0.19\n80.9\n1.3\n0.54\n61.3\n2.6\ncadrille\nDr. CPPO\nRpi\nD–\n"
+      },
+      {
+        "id": "8-20",
+        "bbox": [
+          259.96807861328125,
+          675.5201416015625,
+          273.99114990234375,
+          686.3223266601562
+        ],
+        "text": "i +F–\n"
+      },
+      {
+        "id": "8-21",
+        "bbox": [
+          271.3664855957031,
+          676.90087890625,
+          477.826171875,
+          685.77880859375
+        ],
+        "text": "i\n0.17\n90.2\n0.0\n0.17\n85.0\n0.2\n0.47\n67.9\n0.2\n"
+      },
+      {
+        "id": "8-22",
+        "bbox": [
+          108.0,
+          696.5904541015625,
+          504.0003662109375,
+          728.9810180664062
+        ],
+        "text": "Table 3: Results of CAD reconstruction from point clouds. cadrille performs on par with CAD-\nRecode when trained on the CAD-Recode dataset (R). With RL, cadrille establishes state-of-\nthe-art on DeepCAD, Fusion360 and real-world CC3D.\n"
+      },
+      {
+        "id": "8-23",
+        "bbox": [
+          303.5090026855469,
+          752.1944580078125,
+          308.49029541015625,
+          762.1570434570312
+        ],
+        "text": "8\n"
+      }
+    ]
+  },
+  {
+    "page": 9,
+    "blocks": [
+      {
+        "id": "9-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "9-1",
+        "bbox": [
+          191.01499938964844,
+          82.1521224975586,
+          470.05084228515625,
+          89.12592315673828
+        ],
+        "text": "DeepCAD Dataset\nFusion360 Dataset\nReal-world CC3D Dataset\n"
+      },
+      {
+        "id": "9-2",
+        "bbox": [
+          129.48300170898438,
+          99.80013275146484,
+          163.0060272216797,
+          106.77393341064453
+        ],
+        "text": "Point Cloud\n"
+      },
+      {
+        "id": "9-3",
+        "bbox": [
+          124.65693664550781,
+          126.8260726928711,
+          163.005859375,
+          133.7998809814453
+        ],
+        "text": "CAD-SIGNet\n"
+      },
+      {
+        "id": "9-4",
+        "bbox": [
+          125.0478744506836,
+          153.85208129882812,
+          163.0062713623047,
+          160.8258819580078
+        ],
+        "text": "CAD-Recode\n"
+      },
+      {
+        "id": "9-5",
+        "bbox": [
+          129.5318145751953,
+          180.52098083496094,
+          163.0060577392578,
+          187.49478149414062
+        ],
+        "text": "cadrille\n"
+      },
+      {
+        "id": "9-6",
+        "bbox": [
+          153.7097625732422,
+          207.90499877929688,
+          163.00582885742188,
+          214.87879943847656
+        ],
+        "text": "GT\n"
+      },
+      {
+        "id": "9-7",
+        "bbox": [
+          107.99969482421875,
+          235.04139709472656,
+          504.0029296875,
+          255.96298217773438
+        ],
+        "text": "Figure 4: CAD models reconstructed from point clouds from the DeepCAD, Fusion360, and CC3D\ndatasets.\n"
+      },
+      {
+        "id": "9-8",
+        "bbox": [
+          190.8197021484375,
+          268.6070861816406,
+          453.3345947265625,
+          275.58087158203125
+        ],
+        "text": "DeepCAD Dataset\nFusion360 Dataset\nCC3D Dataset\n"
+      },
+      {
+        "id": "9-9",
+        "bbox": [
+          142.6707000732422,
+          288.580078125,
+          162.81105041503906,
+          295.5538635253906
+        ],
+        "text": "Images\n"
+      },
+      {
+        "id": "9-10",
+        "bbox": [
+          124.85262298583984,
+          313.5008850097656,
+          162.81101989746094,
+          328.5098571777344
+        ],
+        "text": "LRM→\nCAD-Recode\n"
+      },
+      {
+        "id": "9-11",
+        "bbox": [
+          129.33560180664062,
+          353.4140625,
+          162.80984497070312,
+          360.3878479003906
+        ],
+        "text": "cadrille\n"
+      },
+      {
+        "id": "9-12",
+        "bbox": [
+          153.5145721435547,
+          386.0050964355469,
+          162.81063842773438,
+          392.9788818359375
+        ],
+        "text": "GT\n"
+      },
+      {
+        "id": "9-13",
+        "bbox": [
+          107.99954223632812,
+          415.74639892578125,
+          504.0028991699219,
+          436.6679992675781
+        ],
+        "text": "Figure 5: CAD models reconstructed from multi-view images on the DeepCAD, Fusion360, and\nCC3D datasets.\n"
+      },
+      {
+        "id": "9-14",
+        "bbox": [
+          107.99954223632812,
+          458.9153747558594,
+          504.0028076171875,
+          490.7959899902344
+        ],
+        "text": "on all benchmarks (row 6). The observed improvement of CAD reconstruction accuracy aligns\nwell with the experimental results obtained in other tasks where feedback can be programmatically\ncomputed Shao et al. (2024).\n"
+      },
+      {
+        "id": "9-15",
+        "bbox": [
+          107.99954223632812,
+          504.1864318847656,
+          504.0028991699219,
+          569.0349731445312
+        ],
+        "text": "RL fine-tuning beats SFT on a mixture\nA common assumption is that mixing datasets improves\ngeneralization by increasing data diversity and volume. However, our experiments show that SFT\nwith a plain mixture of CAD-Recode and DeepCAD datasets (Rpi+Dpi, row 4) does not lead to\nperformance gains, and can even degrade results w.r.t. SFT with Rpi (row 3). We attribute this effect\nto the domain gap between datasets, specifically, some CAD operations present in DeepCAD (e.g.,\nsymmetric extrusion, extruded cut) are lacking from CAD-Recode.\n"
+      },
+      {
+        "id": "9-16",
+        "bbox": [
+          107.99954223632812,
+          582.4254150390625,
+          504.00140380859375,
+          614.39697265625
+        ],
+        "text": "Qualitative results\nCAD models obtained with RL fine-tuning are depicted in Fig. 4 (from point\nclouds) and Fig. 5 (from multi-view images). Compared to predecessors, cadrille produces\nmore geometrically plausible reconstructions and better restores fine details.\n"
+      },
+      {
+        "id": "9-17",
+        "bbox": [
+          108.29854583740234,
+          631.5972290039062,
+          195.37701416015625,
+          643.5524291992188
+        ],
+        "text": "6\nCONCLUSION\n"
+      },
+      {
+        "id": "9-18",
+        "bbox": [
+          107.99954223632812,
+          656.0423583984375,
+          504.0028381347656,
+          732.2689819335938
+        ],
+        "text": "We introduced cadrille, a multimodal CAD reconstruction model that is capable of process-\ning point clouds, multi-view images, and text inputs within a unified VLM-based framework. By\nadopting a two-stage training paradigm, namely, supervised fine-tuning on synthetic data followed\nby reinforcement learning fine-tuning with programmatic feedback, we improved both reconstruc-\ntion quality and validity ratio. Our empirical study demonstrated that online RL approaches are\nespecially beneficial in the CAD reconstruction scenario. cadrille achieves new state-of-the-\nart results in 10 CAD reconstruction benchmarks, including a real-world dataset, highlighting its\n"
+      },
+      {
+        "id": "9-19",
+        "bbox": [
+          303.508544921875,
+          752.1943359375,
+          308.4898376464844,
+          762.1569213867188
+        ],
+        "text": "9\n"
+      }
+    ]
+  },
+  {
+    "page": 10,
+    "blocks": [
+      {
+        "id": "10-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "10-1",
+        "bbox": [
+          108.0,
+          84.26844787597656,
+          504.00323486328125,
+          138.06698608398438
+        ],
+        "text": "robustness, generalizability, and potential for further use in applications. Based on our study, we\nidentify the following promising research directions for the future work: 1) combine modalities in\none prompt to compensate for low-quality or missing inputs 2) perform RL fine-tuning on point\nclouds, and 3) increase complexity of procedurally generated data and volume of RL fine-tuning\ndata to better adapt to real-world scans.\n"
+      },
+      {
+        "id": "10-2",
+        "bbox": [
+          108.0,
+          145.0403594970703,
+          504.00323486328125,
+          176.92092895507812
+        ],
+        "text": "This work was supported by the The Ministry of Economic Development of the Russian Federation\nin accordance with the subsidy agreement (agreement identifier 000000C313925P4H0002; grant No\n139-15-2025-012).\n"
+      },
+      {
+        "id": "10-3",
+        "bbox": [
+          108.29900360107422,
+          193.97413635253906,
+          175.25979614257812,
+          205.92933654785156
+        ],
+        "text": "REFERENCES\n"
+      },
+      {
+        "id": "10-4",
+        "bbox": [
+          108.0,
+          212.8032989501953,
+          504.0033264160156,
+          222.76589965820312
+        ],
+        "text": "Silvia Ansaldi, Leila De Floriani, and Bianca Falcidieno. Geometric modeling of solid objects by\n"
+      },
+      {
+        "id": "10-5",
+        "bbox": [
+          117.96299743652344,
+          223.5858154296875,
+          504.00457763671875,
+          244.68386840820312
+        ],
+        "text": "using a face adjacency graph representation. ACM SIGGRAPH Computer Graphics, 19(3):131–\n139, 1985.\n"
+      },
+      {
+        "id": "10-6",
+        "bbox": [
+          108.00001525878906,
+          252.32919311523438,
+          503.9998779296875,
+          262.8018493652344
+        ],
+        "text": "CadQuery Authors. Cadquery/cadquery: Cadquery 2.4.0, January 2024. URL https://doi.\n"
+      },
+      {
+        "id": "10-7",
+        "bbox": [
+          117.96304321289062,
+          263.2881774902344,
+          281.84771728515625,
+          273.7608337402344
+        ],
+        "text": "org/10.5281/zenodo.10513848.\n"
+      },
+      {
+        "id": "10-8",
+        "bbox": [
+          108.00006103515625,
+          281.91522216796875,
+          504.00335693359375,
+          291.8778381347656
+        ],
+        "text": "Akshay Badagabettu, Sai Sravan Yarlagadda, and Amir Barati Farimani. Query2cad: Generating\n"
+      },
+      {
+        "id": "10-9",
+        "bbox": [
+          117.96305847167969,
+          292.69775390625,
+          452.6741943359375,
+          302.8368225097656
+        ],
+        "text": "cad models using natural language queries. arXiv preprint arXiv:2406.00144, 2024.\n"
+      },
+      {
+        "id": "10-10",
+        "bbox": [
+          108.00003051757812,
+          310.9922180175781,
+          504.0033874511719,
+          320.954833984375
+        ],
+        "text": "Antoine Briere-Cote, Louis Rivest, and Roland Maranzana. Comparing 3d cad models: uses, meth-\n"
+      },
+      {
+        "id": "10-11",
+        "bbox": [
+          117.96302795410156,
+          321.7747802734375,
+          484.2857971191406,
+          331.9138488769531
+        ],
+        "text": "ods, tools and perspectives. Computer-Aided Design and Applications, 9(6):771–794, 2012.\n"
+      },
+      {
+        "id": "10-12",
+        "bbox": [
+          108.00003051757812,
+          340.0692443847656,
+          504.0032958984375,
+          350.0318603515625
+        ],
+        "text": "Cheng Chen, Jiacheng Wei, Tianrun Chen, Chi Zhang, Xiaofeng Yang, Shangzhan Zhang, Bingchen\n"
+      },
+      {
+        "id": "10-13",
+        "bbox": [
+          117.9630126953125,
+          351.0272521972656,
+          504.003662109375,
+          382.9078674316406
+        ],
+        "text": "Yang, Chuan-Sheng Foo, Guosheng Lin, Qixing Huang, et al. Cadcrafter: Generating computer-\naided design models from unconstrained images. In Proceedings of the IEEE/CVF Conference on\nComputer Vision and Pattern Recognition, 2025.\n"
+      },
+      {
+        "id": "10-14",
+        "bbox": [
+          108.0,
+          391.0632629394531,
+          504.00323486328125,
+          401.02587890625
+        ],
+        "text": "Tianrun Chen, Chunan Yu, Yuanqi Hu, Jing Li, Tao Xu, Runlong Cao, Lanyun Zhu, Ying Zang,\n"
+      },
+      {
+        "id": "10-15",
+        "bbox": [
+          117.96299743652344,
+          402.02227783203125,
+          504.00360107421875,
+          422.9438781738281
+        ],
+        "text": "Yong Zhang, Zejian Li, et al. Img2cad: Conditioned 3d cad model generation from single image\nwith structured visual geometry. arXiv preprint arXiv:2410.03417, 2024.\n"
+      },
+      {
+        "id": "10-16",
+        "bbox": [
+          108.0,
+          431.0982666015625,
+          504.0032958984375,
+          462.9788513183594
+        ],
+        "text": "Anna C Doris, Md Ferdous Alam, Amin Heyrani Nobari, and Faez Ahmed.\nCad-coder: An\nopen-source vision-language model for computer-aided design code generation. arXiv preprint\narXiv:2505.14646, 2025.\n"
+      },
+      {
+        "id": "10-17",
+        "bbox": [
+          107.99998474121094,
+          471.1342468261719,
+          504.0032653808594,
+          481.09686279296875
+        ],
+        "text": "Tao Du, Jeevana Priya Inala, Yewen Pu, Andrew Spielberg, Adriana Schulz, Daniela Rus, Armando\n"
+      },
+      {
+        "id": "10-18",
+        "bbox": [
+          117.96298217773438,
+          482.09326171875,
+          504.0036926269531,
+          503.0148620605469
+        ],
+        "text": "Solar-Lezama, and Wojciech Matusik. Inversecsg: Automatic conversion of 3d models to csg\ntrees. ACM Transactions on Graphics (TOG), 37(6):1–16, 2018.\n"
+      },
+      {
+        "id": "10-19",
+        "bbox": [
+          108.0,
+          511.16925048828125,
+          504.0033264160156,
+          521.1318359375
+        ],
+        "text": "Elona Dupont, Kseniya Cherenkova, Dimitrios Mallis, Gleb Gusev, Anis Kacem, and Djamila\n"
+      },
+      {
+        "id": "10-20",
+        "bbox": [
+          117.96299743652344,
+          522.1282348632812,
+          504.003662109375,
+          543.0498046875
+        ],
+        "text": "Aouada. Transcad: A hierarchical transformer for cad sequence inference from point clouds.\nIn European Conference on Computer Vision, pp. 19–36. Springer, 2024.\n"
+      },
+      {
+        "id": "10-21",
+        "bbox": [
+          107.99998474121094,
+          551.2052001953125,
+          504.00341796875,
+          561.1677856445312
+        ],
+        "text": "Kevin Ellis, Maxwell Nye, Yewen Pu, Felix Sosa, Josh Tenenbaum, and Armando Solar-Lezama.\n"
+      },
+      {
+        "id": "10-22",
+        "bbox": [
+          117.96298217773438,
+          561.98779296875,
+          504.0022277832031,
+          583.0858154296875
+        ],
+        "text": "Write, execute, assess: Program synthesis with a repl. Advances in Neural Information Processing\nSystems, 32, 2019.\n"
+      },
+      {
+        "id": "10-23",
+        "bbox": [
+          108.0,
+          591.0637817382812,
+          504.00482177734375,
+          612.1618041992188
+        ],
+        "text": "James D Foley.\nComputer graphics: principles and practice, volume 12110.\nAddison-Wesley\nProfessional, 1996.\n"
+      },
+      {
+        "id": "10-24",
+        "bbox": [
+          107.99996948242188,
+          620.3172607421875,
+          504.0032043457031,
+          630.2798461914062
+        ],
+        "text": "Markus Friedrich, Pierre-Alain Fayolle, Thomas Gabor, and Claudia Linnhoff-Popien. Optimizing\n"
+      },
+      {
+        "id": "10-25",
+        "bbox": [
+          117.96296691894531,
+          631.0997924804688,
+          503.9980773925781,
+          652.1978149414062
+        ],
+        "text": "evolutionary csg tree extraction. In Proceedings of the Genetic and Evolutionary Computation\nConference, pp. 1183–1191, 2019.\n"
+      },
+      {
+        "id": "10-26",
+        "bbox": [
+          107.99998474121094,
+          660.3522338867188,
+          504.0032653808594,
+          670.3148193359375
+        ],
+        "text": "Prashant Govindarajan, Davide Baldelli, Jay Pathak, Quentin Fournier, and Sarath Chandar. Cad-\n"
+      },
+      {
+        "id": "10-27",
+        "bbox": [
+          117.96298217773438,
+          671.134765625,
+          503.9989318847656,
+          692.2328491210938
+        ],
+        "text": "mium: Fine-tuning code language models for text-driven sequential cad design. arXiv preprint\narXiv:2507.09792, 2025.\n"
+      },
+      {
+        "id": "10-28",
+        "bbox": [
+          107.99998474121094,
+          700.3882446289062,
+          504.0032958984375,
+          710.350830078125
+        ],
+        "text": "Yandong Guan, Xilin Wang, Xingxi Ming, Jing Zhang, Dong Xu, and Qian Yu. Cad-coder: Text-\n"
+      },
+      {
+        "id": "10-29",
+        "bbox": [
+          117.96298217773438,
+          711.1707763671875,
+          503.9996337890625,
+          732.268798828125
+        ],
+        "text": "to-cad generation with chain-of-thought and geometric reward. arXiv preprint arXiv:2505.19713,\n2025.\n"
+      },
+      {
+        "id": "10-30",
+        "bbox": [
+          301.01898193359375,
+          752.1942138671875,
+          310.9815673828125,
+          762.1567993164062
+        ],
+        "text": "10\n"
+      }
+    ]
+  },
+  {
+    "page": 11,
+    "blocks": [
+      {
+        "id": "11-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "11-1",
+        "bbox": [
+          108.0,
+          84.26844787597656,
+          504.003173828125,
+          94.23104858398438
+        ],
+        "text": "Haoxiang Guo, Shilin Liu, Hao Pan, Yang Liu, Xin Tong, and Baining Guo. Complexgen: Cad\n"
+      },
+      {
+        "id": "11-2",
+        "bbox": [
+          117.96298217773438,
+          95.05096435546875,
+          503.999755859375,
+          116.14901733398438
+        ],
+        "text": "reconstruction by b-rep chain complex generation. ACM Transactions on Graphics (TOG), 41(4):\n1–18, 2022.\n"
+      },
+      {
+        "id": "11-3",
+        "bbox": [
+          107.99998474121094,
+          124.61244201660156,
+          504.0032043457031,
+          134.57504272460938
+        ],
+        "text": "Changqi He, Shuhan Zhang, Liguo Zhang, and Jiajun Miao. Cad-coder: Text-guided cad files code\n"
+      },
+      {
+        "id": "11-4",
+        "bbox": [
+          117.96298217773438,
+          135.39495849609375,
+          325.672119140625,
+          145.53402709960938
+        ],
+        "text": "generation. arXiv preprint arXiv:2505.08686, 2025.\n"
+      },
+      {
+        "id": "11-5",
+        "bbox": [
+          107.99996948242188,
+          153.99842834472656,
+          504.00323486328125,
+          163.96102905273438
+        ],
+        "text": "Yicong Hong, Kai Zhang, Jiuxiang Gu, Sai Bi, Yang Zhou, Difan Liu, Feng Liu, Kalyan Sunkavalli,\n"
+      },
+      {
+        "id": "11-6",
+        "bbox": [
+          117.96296691894531,
+          164.77996826171875,
+          504.00048828125,
+          185.87802124023438
+        ],
+        "text": "Trung Bui, and Hao Tan. Lrm: Large reconstruction model for single image to 3d. In International\nConference on Learning Representations, 2024.\n"
+      },
+      {
+        "id": "11-7",
+        "bbox": [
+          108.0,
+          194.34242248535156,
+          504.0032653808594,
+          204.30502319335938
+        ],
+        "text": "Pradeep Kumar Jayaraman, Joseph G Lambourne, Nishkrit Desai, Karl DD Willis, Aditya Sanghi,\n"
+      },
+      {
+        "id": "11-8",
+        "bbox": [
+          117.96299743652344,
+          205.12396240234375,
+          504.0002746582031,
+          226.22201538085938
+        ],
+        "text": "and Nigel JW Morris. Solidgen: An autoregressive model for direct b-rep synthesis. Transactions\non Machine Learning Research, 2023.\n"
+      },
+      {
+        "id": "11-9",
+        "bbox": [
+          108.00001525878906,
+          234.68641662597656,
+          504.0032958984375,
+          244.64901733398438
+        ],
+        "text": "Kacper Kania, Maciej Zieba, and Tomasz Kajdanowicz. Ucsg-net-unsupervised discovering of con-\n"
+      },
+      {
+        "id": "11-10",
+        "bbox": [
+          117.96298217773438,
+          245.46893310546875,
+          503.9985656738281,
+          266.5660095214844
+        ],
+        "text": "structive solid geometry tree. Advances in neural information processing systems, 33:8776–8786,\n2020.\n"
+      },
+      {
+        "id": "11-11",
+        "bbox": [
+          107.99998474121094,
+          275.0303955078125,
+          504.0032958984375,
+          284.9930114746094
+        ],
+        "text": "Mohammad Sadil Khan, Elona Dupont, Sk Aziz Ali, Kseniya Cherenkova, Anis Kacem, and\n"
+      },
+      {
+        "id": "11-12",
+        "bbox": [
+          117.96298217773438,
+          285.9893798828125,
+          504.0036315917969,
+          317.8689880371094
+        ],
+        "text": "Djamila Aouada. Cad-signet: Cad language inference from point clouds using layer-wise sketch\ninstance guided attention. In Proceedings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pp. 4713–4722, 2024a.\n"
+      },
+      {
+        "id": "11-13",
+        "bbox": [
+          107.99998474121094,
+          326.3333740234375,
+          504.0032653808594,
+          336.2959899902344
+        ],
+        "text": "Mohammad Sadil Khan, Sankalp Sinha, Talha Uddin, Didier Stricker, Sk Aziz Ali, and Muham-\n"
+      },
+      {
+        "id": "11-14",
+        "bbox": [
+          117.96298217773438,
+          337.2923583984375,
+          504.00360107421875,
+          358.2129821777344
+        ],
+        "text": "mad Zeshan Afzal. Text2cad: Generating sequential cad designs from beginner-to-expert level\ntext prompts. Advances in Neural Information Processing Systems, 37:7552–7579, 2024b.\n"
+      },
+      {
+        "id": "11-15",
+        "bbox": [
+          108.0,
+          366.6773681640625,
+          504.0033874511719,
+          376.6399841308594
+        ],
+        "text": "Joseph G Lambourne, Karl DD Willis, Pradeep Kumar Jayaraman, Aditya Sanghi, Peter Meltzer,\n"
+      },
+      {
+        "id": "11-16",
+        "bbox": [
+          117.96299743652344,
+          377.6363525390625,
+          504.00384521484375,
+          409.5159606933594
+        ],
+        "text": "and Hooman Shayani. Brepnet: A topological message passing system for solid models. In\nProceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 12773–\n12782, 2021.\n"
+      },
+      {
+        "id": "11-17",
+        "bbox": [
+          108.00001525878906,
+          417.9803466796875,
+          504.0033264160156,
+          427.9429626464844
+        ],
+        "text": "Joseph George Lambourne, Karl Willis, Pradeep Kumar Jayaraman, Longfei Zhang, Aditya Sanghi,\n"
+      },
+      {
+        "id": "11-18",
+        "bbox": [
+          117.9630126953125,
+          428.9383544921875,
+          504.0035705566406,
+          449.8599548339844
+        ],
+        "text": "and Kamal Rahimi Malekshan. Reconstructing editable prismatic cad from rounded voxel models.\nIn SIGGRAPH Asia 2022 Conference Papers, pp. 1–9, 2022.\n"
+      },
+      {
+        "id": "11-19",
+        "bbox": [
+          108.00003051757812,
+          458.3243408203125,
+          504.0032653808594,
+          468.2869567871094
+        ],
+        "text": "Jiahao Li, Weijian Ma, Xueyang Li, Yunzhong Lou, Guichun Zhou, and Xiangdong Zhou. Cad-\n"
+      },
+      {
+        "id": "11-20",
+        "bbox": [
+          117.96302795410156,
+          469.2833251953125,
+          504.003662109375,
+          501.1629333496094
+        ],
+        "text": "llama: leveraging large language models for computer-aided design parametric 3d model gener-\nation. In Proceedings of the Computer Vision and Pattern Recognition Conference, pp. 18563–\n18573, 2025a.\n"
+      },
+      {
+        "id": "11-21",
+        "bbox": [
+          108.00004577636719,
+          509.6273193359375,
+          504.00323486328125,
+          519.5899047851562
+        ],
+        "text": "Yuan Li, Cheng Lin, Yuan Liu, Xiaoxiao Long, Chenxu Zhang, Ningna Wang, Xin Li, Wenping\n"
+      },
+      {
+        "id": "11-22",
+        "bbox": [
+          117.96304321289062,
+          520.4088745117188,
+          504.00018310546875,
+          541.5068969726562
+        ],
+        "text": "Wang, and Xiaohu Guo. Caddreamer: Cad object generation from single-view images. In Pro-\nceedings of the IEEE/CVF International Conference on Computer Vision, 2025b.\n"
+      },
+      {
+        "id": "11-23",
+        "bbox": [
+          108.00006103515625,
+          549.9713134765625,
+          504.00311279296875,
+          559.9338989257812
+        ],
+        "text": "Zhihang Lin, Mingbao Lin, Yuan Xie, and Rongrong Ji. Cppo: Accelerating the training of group\n"
+      },
+      {
+        "id": "11-24",
+        "bbox": [
+          117.96305847167969,
+          560.7528686523438,
+          491.70721435546875,
+          570.8919067382812
+        ],
+        "text": "relative policy optimization-based reasoning models. arXiv preprint arXiv:2503.22342, 2025.\n"
+      },
+      {
+        "id": "11-25",
+        "bbox": [
+          108.00006103515625,
+          579.3563232421875,
+          504.0034484863281,
+          589.3189086914062
+        ],
+        "text": "Mingjie Liu, Shizhe Diao, Ximing Lu, Jian Hu, Xin Dong, Yejin Choi, Jan Kautz, and Yi Dong.\n"
+      },
+      {
+        "id": "11-26",
+        "bbox": [
+          117.96305847167969,
+          590.3153076171875,
+          504.003662109375,
+          611.2368774414062
+        ],
+        "text": "Prorl: Prolonged reinforcement learning expands reasoning boundaries in large language models.\narXiv preprint arXiv:2505.24864, 2025a.\n"
+      },
+      {
+        "id": "11-27",
+        "bbox": [
+          108.00006103515625,
+          619.7003173828125,
+          504.0032653808594,
+          629.6629028320312
+        ],
+        "text": "Yilin Liu, Jiale Chen, Shanshan Pan, Daniel Cohen-Or, Hao Zhang, and Hui Huang. Split-and-fit:\n"
+      },
+      {
+        "id": "11-28",
+        "bbox": [
+          117.96305847167969,
+          630.4828491210938,
+          503.9997253417969,
+          651.5808715820312
+        ],
+        "text": "Learning b-reps via structure-aware voronoi partitioning. ACM Transactions on Graphics (TOG),\n43(4):1–13, 2024a.\n"
+      },
+      {
+        "id": "11-29",
+        "bbox": [
+          108.00007629394531,
+          660.0443115234375,
+          504.0032958984375,
+          670.0068969726562
+        ],
+        "text": "Yujia Liu, Anton Obukhov, Jan Dirk Wegner, and Konrad Schindler. Point2cad: Reverse engineering\n"
+      },
+      {
+        "id": "11-30",
+        "bbox": [
+          117.96305847167969,
+          670.8268432617188,
+          504.0027160644531,
+          691.9249267578125
+        ],
+        "text": "cad models from 3d point clouds. In Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pp. 3763–3772, 2024b.\n"
+      },
+      {
+        "id": "11-31",
+        "bbox": [
+          108.00006103515625,
+          700.3883056640625,
+          504.00341796875,
+          710.3508911132812
+        ],
+        "text": "Zichen Liu, Changyu Chen, Wenjun Li, Penghui Qi, Tianyu Pang, Chao Du, Wee Sun Lee,\n"
+      },
+      {
+        "id": "11-32",
+        "bbox": [
+          117.96304321289062,
+          711.1708374023438,
+          504.0038146972656,
+          732.2689208984375
+        ],
+        "text": "and Min Lin.\nUnderstanding r1-zero-like training: A critical perspective.\narXiv preprint\narXiv:2503.20783, 2025b.\n"
+      },
+      {
+        "id": "11-33",
+        "bbox": [
+          301.01904296875,
+          752.1943359375,
+          310.98162841796875,
+          762.1569213867188
+        ],
+        "text": "11\n"
+      }
+    ]
+  },
+  {
+    "page": 12,
+    "blocks": [
+      {
+        "id": "12-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "12-1",
+        "bbox": [
+          108.0,
+          84.26844787597656,
+          504.00311279296875,
+          94.23104858398438
+        ],
+        "text": "Weijian Ma, Shuaiqi Chen, Yunzhong Lou, Xueyang Li, and Xiangdong Zhou. Draw step by step:\n"
+      },
+      {
+        "id": "12-2",
+        "bbox": [
+          117.96299743652344,
+          95.05096435546875,
+          504.00115966796875,
+          127.10800170898438
+        ],
+        "text": "Reconstructing cad construction sequences from point clouds via multimodal diffusion. In Pro-\nceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 27154–\n27163, 2024.\n"
+      },
+      {
+        "id": "12-3",
+        "bbox": [
+          108.00001525878906,
+          136.1054229736328,
+          504.0033264160156,
+          146.06802368164062
+        ],
+        "text": "Dimitrios Mallis, Ali Sk Aziz, Elona Dupont, Kseniya Cherenkova, Ahmet Serdar Karadeniz, Mo-\n"
+      },
+      {
+        "id": "12-4",
+        "bbox": [
+          117.9630126953125,
+          147.0644073486328,
+          504.00372314453125,
+          189.90298461914062
+        ],
+        "text": "hammad Sadil Khan, Anis Kacem, Gleb Gusev, and Djamila Aouada. Sharp challenge 2023:\nSolving cad history and parameters recovery from point clouds and 3d scans. overview, datasets,\nmetrics, and baselines. In Proceedings of the IEEE/CVF International Conference on Computer\nVision, pp. 1786–1795, 2023.\n"
+      },
+      {
+        "id": "12-5",
+        "bbox": [
+          108.00001525878906,
+          198.90040588378906,
+          504.00372314453125,
+          230.78097534179688
+        ],
+        "text": "Dimitrios Mallis,\nAhmet Serdar Karadeniz,\nSebastian Cavada,\nDanila Rukhovich,\nNiki\nFoteinopoulou, Kseniya Cherenkova, Anis Kacem, and Djamila Aouada. Cad-assistant: Tool-\naugmented vllms as generic cad task solvers? arXiv preprint arXiv:2412.13810, 2024.\n"
+      },
+      {
+        "id": "12-6",
+        "bbox": [
+          108.0,
+          239.77735900878906,
+          504.0034484863281,
+          249.73995971679688
+        ],
+        "text": "Chandrakana Nandi, James R Wilcox, Pavel Panchekha, Taylor Blau, Dan Grossman, and Zachary\n"
+      },
+      {
+        "id": "12-7",
+        "bbox": [
+          117.96299743652344,
+          250.55987548828125,
+          504.0001525878906,
+          271.6579284667969
+        ],
+        "text": "Tatlock. Functional programming for compiling and decompiling computer-aided design. Pro-\nceedings of the ACM on Programming Languages, 2(ICFP):1–31, 2018.\n"
+      },
+      {
+        "id": "12-8",
+        "bbox": [
+          107.99998474121094,
+          280.6553039550781,
+          504.00323486328125,
+          290.617919921875
+        ],
+        "text": "Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D Manning, Stefano Ermon, and Chelsea\n"
+      },
+      {
+        "id": "12-9",
+        "bbox": [
+          117.96298217773438,
+          291.4378662109375,
+          504.00067138671875,
+          312.5359191894531
+        ],
+        "text": "Finn. Direct preference optimization: Your language model is secretly a reward model. Advances\nin Neural Information Processing Systems, 36:53728–53741, 2023.\n"
+      },
+      {
+        "id": "12-10",
+        "bbox": [
+          107.99998474121094,
+          321.53228759765625,
+          504.0033264160156,
+          331.4949035644531
+        ],
+        "text": "Daxuan Ren, Jianmin Zheng, Jianfei Cai, Jiatong Li, Haiyong Jiang, Zhongang Cai, Junzhe Zhang,\n"
+      },
+      {
+        "id": "12-11",
+        "bbox": [
+          117.96298217773438,
+          332.49127197265625,
+          504.0035095214844,
+          364.3718566894531
+        ],
+        "text": "Liang Pan, Mingyuan Zhang, Haiyu Zhao, et al. Csg-stump: A learning friendly csg-like represen-\ntation for interpretable shape parsing. In Proceedings of the IEEE/CVF international conference\non computer vision, pp. 12478–12487, 2021.\n"
+      },
+      {
+        "id": "12-12",
+        "bbox": [
+          107.99998474121094,
+          373.36822509765625,
+          504.0033264160156,
+          383.3308410644531
+        ],
+        "text": "Daxuan Ren, Jianmin Zheng, Jianfei Cai, Jiatong Li, and Junzhe Zhang. Extrudenet: Unsupervised\n"
+      },
+      {
+        "id": "12-13",
+        "bbox": [
+          117.96298217773438,
+          384.1507568359375,
+          504.0018615722656,
+          405.2488098144531
+        ],
+        "text": "inverse sketch-and-extrude for shape parsing. In European Conference on Computer Vision, pp.\n482–498. Springer, 2022.\n"
+      },
+      {
+        "id": "12-14",
+        "bbox": [
+          108.00001525878906,
+          414.2461853027344,
+          504.00323486328125,
+          424.20880126953125
+        ],
+        "text": "Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, Anis Kacem, and\n"
+      },
+      {
+        "id": "12-15",
+        "bbox": [
+          117.9630126953125,
+          425.02874755859375,
+          504.0046081542969,
+          446.1268005371094
+        ],
+        "text": "Djamila Aouada. Cad-recode: Reverse engineering cad code from point clouds. arXiv preprint\narXiv:2412.14042, 2024.\n"
+      },
+      {
+        "id": "12-16",
+        "bbox": [
+          108.0000228881836,
+          455.1231689453125,
+          504.003173828125,
+          465.0857849121094
+        ],
+        "text": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal policy\n"
+      },
+      {
+        "id": "12-17",
+        "bbox": [
+          117.96302032470703,
+          465.90570068359375,
+          379.1011962890625,
+          476.0447692871094
+        ],
+        "text": "optimization algorithms. arXiv preprint arXiv:1707.06347, 2017.\n"
+      },
+      {
+        "id": "12-18",
+        "bbox": [
+          108.00004577636719,
+          485.0421447753906,
+          504.0032653808594,
+          495.0047607421875
+        ],
+        "text": "Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang,\n"
+      },
+      {
+        "id": "12-19",
+        "bbox": [
+          117.96304321289062,
+          496.00115966796875,
+          504.00372314453125,
+          516.9227294921875
+        ],
+        "text": "Mingchuan Zhang, YK Li, Y Wu, et al. Deepseekmath: Pushing the limits of mathematical\nreasoning in open language models. arXiv preprint arXiv:2402.03300, 2024.\n"
+      },
+      {
+        "id": "12-20",
+        "bbox": [
+          108.00003051757812,
+          525.9191284179688,
+          504.0033264160156,
+          535.8817138671875
+        ],
+        "text": "Gopal Sharma, Rishabh Goyal, Difan Liu, Evangelos Kalogerakis, and Subhransu Maji. Csgnet:\n"
+      },
+      {
+        "id": "12-21",
+        "bbox": [
+          117.96302795410156,
+          536.70166015625,
+          504.0036315917969,
+          557.7997436523438
+        ],
+        "text": "Neural shape parser for constructive solid geometry. In Proceedings of the IEEE Conference on\nComputer Vision and Pattern Recognition, pp. 5515–5523, 2018.\n"
+      },
+      {
+        "id": "12-22",
+        "bbox": [
+          108.00003051757812,
+          566.797119140625,
+          504.0032958984375,
+          576.7597045898438
+        ],
+        "text": "Gopal Sharma, Difan Liu, Subhransu Maji, Evangelos Kalogerakis, Siddhartha Chaudhuri, and\n"
+      },
+      {
+        "id": "12-23",
+        "bbox": [
+          117.9630126953125,
+          577.5796508789062,
+          504.0036926269531,
+          609.6356811523438
+        ],
+        "text": "Radom´ır Mˇech. Parsenet: A parametric surface fitting network for 3d point clouds. In Computer\nVision–ECCV 2020: 16th European Conference, Glasgow, UK, August 23–28, 2020, Proceed-\nings, Part VII 16, pp. 261–276. Springer, 2020.\n"
+      },
+      {
+        "id": "12-24",
+        "bbox": [
+          108.0,
+          618.6331176757812,
+          504.0033264160156,
+          628.595703125
+        ],
+        "text": "Yonglong Tian, Andrew Luo, Xingyuan Sun, Kevin Ellis, William T. Freeman, Joshua B. Tenen-\n"
+      },
+      {
+        "id": "12-25",
+        "bbox": [
+          117.96298217773438,
+          629.4156494140625,
+          503.9959411621094,
+          650.5137329101562
+        ],
+        "text": "baum, and Jiajun Wu. Learning to infer and execute 3d shape programs. In International Confer-\nence on Learning Representations, 2019.\n"
+      },
+      {
+        "id": "12-26",
+        "bbox": [
+          107.99998474121094,
+          659.5101318359375,
+          504.0031433105469,
+          669.4727172851562
+        ],
+        "text": "Kehan Wang, Jia Zheng, and Zihan Zhou. Neural face identification in a 2d wireframe projection of\n"
+      },
+      {
+        "id": "12-27",
+        "bbox": [
+          117.96298217773438,
+          670.2926635742188,
+          503.9964599609375,
+          691.3906860351562
+        ],
+        "text": "a manifold object. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pp. 1622–1631, 2022.\n"
+      },
+      {
+        "id": "12-28",
+        "bbox": [
+          107.99999237060547,
+          700.3881225585938,
+          504.0032653808594,
+          710.3507080078125
+        ],
+        "text": "Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu,\n"
+      },
+      {
+        "id": "12-29",
+        "bbox": [
+          117.9629898071289,
+          711.3471069335938,
+          504.0035400390625,
+          732.2686767578125
+        ],
+        "text": "Jialin Wang, Wenbin Ge, et al. Qwen2-vl: Enhancing vision-language model’s perception of the\nworld at any resolution. arXiv preprint arXiv:2409.12191, 2024.\n"
+      },
+      {
+        "id": "12-30",
+        "bbox": [
+          301.01898193359375,
+          752.194091796875,
+          310.9815673828125,
+          762.1566772460938
+        ],
+        "text": "12\n"
+      }
+    ]
+  },
+  {
+    "page": 13,
+    "blocks": [
+      {
+        "id": "13-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "13-1",
+        "bbox": [
+          108.0,
+          84.26844787597656,
+          504.0030517578125,
+          94.23104858398438
+        ],
+        "text": "Ruiyu Wang, Yu Yuan, Shizhao Sun, and Jiang Bian. Text-to-cad generation through infusing visual\n"
+      },
+      {
+        "id": "13-2",
+        "bbox": [
+          117.96299743652344,
+          95.05096435546875,
+          426.19451904296875,
+          105.19003295898438
+        ],
+        "text": "feedback in large language models. arXiv preprint arXiv:2501.19054, 2025a.\n"
+      },
+      {
+        "id": "13-3",
+        "bbox": [
+          107.99996948242188,
+          114.38441467285156,
+          504.0036315917969,
+          157.22396850585938
+        ],
+        "text": "Siyu Wang, Cailian Chen, Xinyi Le, Qimin Xu, Lei Xu, Yanzhou Zhang, and Jie Yang.\nCad-\ngpt: Synthesising cad construction sequence with spatial reasoning-enhanced multimodal llms.\nIn Proceedings of the AAAI Conference on Artificial Intelligence, volume 39, pp. 7880–7888,\n2025b.\n"
+      },
+      {
+        "id": "13-4",
+        "bbox": [
+          107.99998474121094,
+          166.41835021972656,
+          504.00323486328125,
+          176.38095092773438
+        ],
+        "text": "Xiaogang Wang, Yuelang Xu, Kai Xu, Andrea Tagliasacchi, Bin Zhou, Ali Mahdavi-Amiri, and\n"
+      },
+      {
+        "id": "13-5",
+        "bbox": [
+          117.96298217773438,
+          177.20086669921875,
+          504.0028381347656,
+          198.29794311523438
+        ],
+        "text": "Hao Zhang. Pie-net: Parametric inference of point cloud edges. Advances in neural information\nprocessing systems, 33:20167–20178, 2020.\n"
+      },
+      {
+        "id": "13-6",
+        "bbox": [
+          107.99996948242188,
+          207.49232482910156,
+          504.00323486328125,
+          217.45492553710938
+        ],
+        "text": "Xilin Wang, Jia Zheng, Yuanchao Hu, Hao Zhu, Qian Yu, and Zihan Zhou. From 2d cad drawings\n"
+      },
+      {
+        "id": "13-7",
+        "bbox": [
+          117.96296691894531,
+          218.27484130859375,
+          503.99755859375,
+          239.37289428710938
+        ],
+        "text": "to 3d parametric models: A vision-language approach. In Proceedings of the AAAI Conference\non Artificial Intelligence, volume 39, pp. 7961–7969, 2025c.\n"
+      },
+      {
+        "id": "13-8",
+        "bbox": [
+          107.99996185302734,
+          248.56727600097656,
+          504.0032653808594,
+          258.5298767089844
+        ],
+        "text": "Karl DD Willis, Yewen Pu, Jieliang Luo, Hang Chu, Tao Du, Joseph G Lambourne, Armando Solar-\n"
+      },
+      {
+        "id": "13-9",
+        "bbox": [
+          117.96295928955078,
+          259.5262451171875,
+          504.0048522949219,
+          291.4068298339844
+        ],
+        "text": "Lezama, and Wojciech Matusik. Fusion 360 gallery: A dataset and environment for programmatic\ncad construction from human design sequences. ACM Transactions on Graphics (TOG), 40(4):\n1–24, 2021.\n"
+      },
+      {
+        "id": "13-10",
+        "bbox": [
+          107.99998474121094,
+          300.6002197265625,
+          504.00323486328125,
+          310.5628356933594
+        ],
+        "text": "Rundi Wu, Chang Xiao, and Changxi Zheng. Deepcad: A deep generative network for computer-\n"
+      },
+      {
+        "id": "13-11",
+        "bbox": [
+          117.96298217773438,
+          311.38275146484375,
+          503.9989318847656,
+          332.4808044433594
+        ],
+        "text": "aided design models. In Proceedings of the IEEE/CVF International Conference on Computer\nVision, pp. 6772–6782, 2021.\n"
+      },
+      {
+        "id": "13-12",
+        "bbox": [
+          107.99998474121094,
+          341.6752014160156,
+          504.0032043457031,
+          351.6378173828125
+        ],
+        "text": "Haoyang Xie and Feng Ju. Text-to-cadquery: A new paradigm for cad generation with scalable large\n"
+      },
+      {
+        "id": "13-13",
+        "bbox": [
+          117.96298217773438,
+          352.457763671875,
+          356.3961181640625,
+          362.5968322753906
+        ],
+        "text": "model capabilities. arXiv preprint arXiv:2505.06507, 2025.\n"
+      },
+      {
+        "id": "13-14",
+        "bbox": [
+          107.99996948242188,
+          371.7912292480469,
+          504.0032958984375,
+          381.75384521484375
+        ],
+        "text": "Jiale Xu, Weihao Cheng, Yiming Gao, Xintao Wang, Shenghua Gao, and Ying Shan. Instantmesh:\n"
+      },
+      {
+        "id": "13-15",
+        "bbox": [
+          117.96296691894531,
+          382.750244140625,
+          504.0036315917969,
+          403.6718444824219
+        ],
+        "text": "Efficient 3d mesh generation from a single image with sparse-view large reconstruction models.\narXiv preprint arXiv:2404.07191, 2024a.\n"
+      },
+      {
+        "id": "13-16",
+        "bbox": [
+          107.99996948242188,
+          412.865234375,
+          504.003173828125,
+          422.8278503417969
+        ],
+        "text": "Jingwei Xu, Chenyu Wang, Zibo Zhao, Wen Liu, Yi Ma, and Shenghua Gao. Cad-mllm: Unifying\n"
+      },
+      {
+        "id": "13-17",
+        "bbox": [
+          117.96296691894531,
+          423.64776611328125,
+          500.0264587402344,
+          433.7868347167969
+        ],
+        "text": "multimodality-conditioned cad generation with mllm. arXiv preprint arXiv:2411.04954, 2024b.\n"
+      },
+      {
+        "id": "13-18",
+        "bbox": [
+          108.0,
+          442.9812316894531,
+          504.0033264160156,
+          452.94384765625
+        ],
+        "text": "Xiang Xu, Karl DD Willis, Joseph G Lambourne, Chin-Yi Cheng, Pradeep Kumar Jayaraman, and\n"
+      },
+      {
+        "id": "13-19",
+        "bbox": [
+          117.96299743652344,
+          453.94024658203125,
+          504.0035705566406,
+          485.8208312988281
+        ],
+        "text": "Yasutaka Furukawa. Skexgen: Autoregressive generation of cad construction sequences with\ndisentangled codebooks. In International Conference on Machine Learning, pp. 24698–24724.\nPMLR, 2022.\n"
+      },
+      {
+        "id": "13-20",
+        "bbox": [
+          108.00001525878906,
+          495.0152282714844,
+          504.0032958984375,
+          504.97784423828125
+        ],
+        "text": "Xiang Xu, Pradeep Kumar Jayaraman, Joseph G Lambourne, Karl DD Willis, and Yasutaka Fu-\n"
+      },
+      {
+        "id": "13-21",
+        "bbox": [
+          117.9630126953125,
+          505.79779052734375,
+          503.998291015625,
+          526.8948364257812
+        ],
+        "text": "rukawa. Hierarchical neural coding for controllable cad model generation. In International Con-\nference on Machine Learning, pp. 38443–38461, 2023.\n"
+      },
+      {
+        "id": "13-22",
+        "bbox": [
+          108.0,
+          536.0892333984375,
+          504.0033264160156,
+          546.0518188476562
+        ],
+        "text": "Xiang Xu, Joseph Lambourne, Pradeep Jayaraman, Zhengqing Wang, Karl Willis, and Yasutaka\n"
+      },
+      {
+        "id": "13-23",
+        "bbox": [
+          117.96299743652344,
+          546.8717651367188,
+          504.00018310546875,
+          567.9698486328125
+        ],
+        "text": "Furukawa. Brepgen: A b-rep generative diffusion model with structured latent geometry. ACM\nTransactions on Graphics (TOG), 43(4):1–14, 2024c.\n"
+      },
+      {
+        "id": "13-24",
+        "bbox": [
+          108.00001525878906,
+          577.1642456054688,
+          504.0032653808594,
+          587.1268310546875
+        ],
+        "text": "Xiaolong Yin, Xingyu Lu, Jiahang Shen, Jingzhe Ni, Hailong Li, Ruofeng Tong, Min Tang, and\n"
+      },
+      {
+        "id": "13-25",
+        "bbox": [
+          117.9630126953125,
+          588.1232299804688,
+          504.0035400390625,
+          609.0448608398438
+        ],
+        "text": "Peng Du. Rlcad: Reinforcement learning training gym for revolution involved cad command\nsequence generation. arXiv preprint arXiv:2503.18549, 2025.\n"
+      },
+      {
+        "id": "13-26",
+        "bbox": [
+          108.00001525878906,
+          618.2392578125,
+          504.00323486328125,
+          628.2018432617188
+        ],
+        "text": "Fenggen Yu, Zhiqin Chen, Manyi Li, Aditya Sanghi, Hooman Shayani, Ali Mahdavi-Amiri, and Hao\n"
+      },
+      {
+        "id": "13-27",
+        "bbox": [
+          117.9630126953125,
+          629.0208129882812,
+          504.0007629394531,
+          650.1188354492188
+        ],
+        "text": "Zhang. Capri-net: Learning compact cad shapes with adaptive primitive assembly. In Proceedings\nof the IEEE/CVF conference on computer vision and pattern recognition, pp. 11768–11778, 2022.\n"
+      },
+      {
+        "id": "13-28",
+        "bbox": [
+          108.0,
+          659.313232421875,
+          504.00323486328125,
+          669.2758178710938
+        ],
+        "text": "Fenggen Yu, Qimin Chen, Maham Tanveer, Ali Mahdavi Amiri, and Hao Zhang. D2csg: Unsuper-\n"
+      },
+      {
+        "id": "13-29",
+        "bbox": [
+          117.96299743652344,
+          670.0957641601562,
+          503.995849609375,
+          691.1937866210938
+        ],
+        "text": "vised learning of compact csg trees with dual complements and dropouts. Advances in Neural\nInformation Processing Systems, 36:22807–22819, 2023.\n"
+      },
+      {
+        "id": "13-30",
+        "bbox": [
+          108.00001525878906,
+          700.3882446289062,
+          504.00311279296875,
+          710.350830078125
+        ],
+        "text": "Yu Yuan, Shizhao Sun, Qi Liu, and Jiang Bian. Cad-editor: A locate-then-infill framework with\n"
+      },
+      {
+        "id": "13-31",
+        "bbox": [
+          117.9630126953125,
+          711.1707763671875,
+          504.00067138671875,
+          732.268798828125
+        ],
+        "text": "automated training data synthesis for text-based cad editing. arXiv preprint arXiv:2502.03997,\n2025.\n"
+      },
+      {
+        "id": "13-32",
+        "bbox": [
+          301.0190124511719,
+          752.1942138671875,
+          310.9815979003906,
+          762.1567993164062
+        ],
+        "text": "13\n"
+      }
+    ]
+  },
+  {
+    "page": 14,
+    "blocks": [
+      {
+        "id": "14-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "14-1",
+        "bbox": [
+          108.0,
+          84.26844787597656,
+          504.00323486328125,
+          94.23104858398438
+        ],
+        "text": "Yang Yue, Zhiqi Chen, Rui Lu, Andrew Zhao, Zhaokai Wang, Shiji Song, and Gao Huang. Does re-\n"
+      },
+      {
+        "id": "14-2",
+        "bbox": [
+          117.96298217773438,
+          95.05096435546875,
+          503.9998779296875,
+          116.14901733398438
+        ],
+        "text": "inforcement learning really incentivize reasoning capacity in llms beyond the base model? arXiv\npreprint arXiv:2504.13837, 2025.\n"
+      },
+      {
+        "id": "14-3",
+        "bbox": [
+          107.9999771118164,
+          122.32740783691406,
+          503.9993591308594,
+          134.46200561523438
+        ],
+        "text": "Chao Zhang, Arnaud Polette, Romain PINQUI´E, Mirai Iida, Henri De Charnace, and Jean-Philippe\n"
+      },
+      {
+        "id": "14-4",
+        "bbox": [
+          117.96296691894531,
+          135.45838928222656,
+          504.0035705566406,
+          156.37997436523438
+        ],
+        "text": "Pernot.\nReinforcement learning-based parametric cad models reconstruction from 2d ortho-\ngraphic drawings. Available at SSRN 5174280, 2025a.\n"
+      },
+      {
+        "id": "14-5",
+        "bbox": [
+          107.99996948242188,
+          163.66835021972656,
+          504.0032958984375,
+          173.63095092773438
+        ],
+        "text": "Zhanwei Zhang, Shizhao Sun, Wenxiao Wang, Deng Cai, and Jiang Bian. Flexcad: Unified and\n"
+      },
+      {
+        "id": "14-6",
+        "bbox": [
+          117.96295166015625,
+          174.45086669921875,
+          503.9986572265625,
+          195.54891967773438
+        ],
+        "text": "versatile controllable cad generation with fine-tuned large language models. International Con-\nference on Learning Representations, 2025b.\n"
+      },
+      {
+        "id": "14-7",
+        "bbox": [
+          108.29893493652344,
+          215.0961456298828,
+          248.2373046875,
+          227.0513458251953
+        ],
+        "text": "A\nQUALITATIVE RESULTS\n"
+      },
+      {
+        "id": "14-8",
+        "bbox": [
+          107.99993896484375,
+          239.42333984375,
+          504.0032958984375,
+          293.3128356933594
+        ],
+        "text": "Text-based CAD reconstruction\nFig. 6 shows results of text-based CAD reconstruction on the\nDeepCAD dataset. Long textual descriptions still cannot define even simple 3D shapes comprehen-\nsively and unambiguously, making CAD reconstruction from textual inputs the most challenging.\nBoth Text2CAD and cadrille struggle to recover correct geometry, yet our approach yields more\naccurate predictions, which is also reflected in the quantitative metrics.\n"
+      },
+      {
+        "id": "14-9",
+        "bbox": [
+          107.99993896484375,
+          305.7461853027344,
+          504.00347900390625,
+          349.0957946777344
+        ],
+        "text": "Real-world single-image experiment\nSince our cadrille is trained only on synthetic ren-\nders, sim-to-real transfer can be eligibly questioned. To address the potential concerns about the\napplicability of our approach, apart from validating on real scans from the CC3D dataset, we also\nexperiment with CAD reconstruction from a single real-world image.\n"
+      },
+      {
+        "id": "14-10",
+        "bbox": [
+          107.99993896484375,
+          356.0691833496094,
+          504.00335693359375,
+          409.8677673339844
+        ],
+        "text": "The pipeline consists of three steps. First, an input image is processed using the recent image-to-\nmesh InstantMesh Xu et al. (2024a) method, that produces a mesh. Second, we follow the same\nprotocol as in other experiments to convert this mesh to a point cloud 7 or four multi-view im-\nages 8. We claim that the obtained results look promising, and this practical pipeline opens new\nopportunities of in-the-wild CAD reconstruction.\n"
+      },
+      {
+        "id": "14-11",
+        "bbox": [
+          107.99992370605469,
+          422.3011169433594,
+          504.0016784667969,
+          443.7327575683594
+        ],
+        "text": "Failure cases\nare depicted in Fig. 9. cadrille always predicts a geometrically relevant shape,\nbut still might miss details, especially for objects with complex and granular surfaces.\n"
+      },
+      {
+        "id": "14-12",
+        "bbox": [
+          121.7939224243164,
+          467.684326171875,
+          136.40316772460938,
+          482.02191162109375
+        ],
+        "text": "Input\nimage\n"
+      },
+      {
+        "id": "14-13",
+        "bbox": [
+          163.65792846679688,
+          468.9103088378906,
+          193.211181640625,
+          474.8879089355469
+        ],
+        "text": "InstantMesh\n"
+      },
+      {
+        "id": "14-14",
+        "bbox": [
+          170.1349334716797,
+          476.0443115234375,
+          186.73472595214844,
+          482.02191162109375
+        ],
+        "text": "(mesh)\n"
+      },
+      {
+        "id": "14-15",
+        "bbox": [
+          221.12893676757812,
+          468.9103088378906,
+          234.41116333007812,
+          482.02191162109375
+        ],
+        "text": "Point\ncloud\n"
+      },
+      {
+        "id": "14-16",
+        "bbox": [
+          262.7589416503906,
+          468.5982666015625,
+          291.4513244628906,
+          474.57586669921875
+        ],
+        "text": "cadrille\n"
+      },
+      {
+        "id": "14-17",
+        "bbox": [
+          268.8059387207031,
+          476.0443115234375,
+          285.4057312011719,
+          482.02191162109375
+        ],
+        "text": "(CAD)\n"
+      },
+      {
+        "id": "14-18",
+        "bbox": [
+          150.19700622558594,
+          495.534912109375,
+          256.0062561035156,
+          501.51251220703125
+        ],
+        "text": "→\n→\n→\n"
+      },
+      {
+        "id": "14-19",
+        "bbox": [
+          150.19699096679688,
+          526.0278930664062,
+          256.0062561035156,
+          532.0054931640625
+        ],
+        "text": "→\n→\n→\n"
+      },
+      {
+        "id": "14-20",
+        "bbox": [
+          150.19696044921875,
+          561.5488891601562,
+          256.0062255859375,
+          567.5264892578125
+        ],
+        "text": "→\n→\n→\n"
+      },
+      {
+        "id": "14-21",
+        "bbox": [
+          107.99995422363281,
+          596.096435546875,
+          298.0784606933594,
+          638.93603515625
+        ],
+        "text": "Figure 7: Results of CAD reconstruction from\na single real-world image. cadrille takes\npoint clouds sampled from mesh reconstructed\nby InstantMesh as input.\n"
+      },
+      {
+        "id": "14-22",
+        "bbox": [
+          333.5449523925781,
+          467.68463134765625,
+          348.1542053222656,
+          482.022216796875
+        ],
+        "text": "Input\nimage\n"
+      },
+      {
+        "id": "14-23",
+        "bbox": [
+          373.3179626464844,
+          468.9106140136719,
+          402.8712158203125,
+          474.8882141113281
+        ],
+        "text": "InstantMesh\n"
+      },
+      {
+        "id": "14-24",
+        "bbox": [
+          379.7939758300781,
+          476.04461669921875,
+          396.3937683105469,
+          482.022216796875
+        ],
+        "text": "(mesh)\n"
+      },
+      {
+        "id": "14-25",
+        "bbox": [
+          423.0699768066406,
+          468.8956298828125,
+          440.0045166015625,
+          482.022216796875
+        ],
+        "text": "4-view\nimages\n"
+      },
+      {
+        "id": "14-26",
+        "bbox": [
+          460.6349792480469,
+          468.59857177734375,
+          489.3273620605469,
+          474.576171875
+        ],
+        "text": "cadrille\n"
+      },
+      {
+        "id": "14-27",
+        "bbox": [
+          466.68096923828125,
+          476.04461669921875,
+          483.28076171875,
+          482.022216796875
+        ],
+        "text": "(CAD)\n"
+      },
+      {
+        "id": "14-28",
+        "bbox": [
+          359.8569641113281,
+          498.387939453125,
+          453.8812255859375,
+          504.36553955078125
+        ],
+        "text": "→\n→\n→\n"
+      },
+      {
+        "id": "14-29",
+        "bbox": [
+          359.8569641113281,
+          533.62890625,
+          453.8812255859375,
+          539.6065063476562
+        ],
+        "text": "→\n→\n→\n"
+      },
+      {
+        "id": "14-30",
+        "bbox": [
+          359.8569641113281,
+          565.0698852539062,
+          453.8812255859375,
+          571.0474853515625
+        ],
+        "text": "→\n→\n→\n"
+      },
+      {
+        "id": "14-31",
+        "bbox": [
+          313.9219665527344,
+          593.6404418945312,
+          504.0004577636719,
+          636.4800415039062
+        ],
+        "text": "Figure 8: Results of CAD reconstruction from\na single real-world image. cadrille takes\nmulti-view images rendered from mesh recon-\nstructed by InstantMesh as input.\n"
+      },
+      {
+        "id": "14-32",
+        "bbox": [
+          108.29896545410156,
+          654.0532836914062,
+          255.07534790039062,
+          666.0084838867188
+        ],
+        "text": "B\nQUANTITATIVE RESULTS\n"
+      },
+      {
+        "id": "14-33",
+        "bbox": [
+          107.99996185302734,
+          678.3795166015625,
+          504.00323486328125,
+          732.26904296875
+        ],
+        "text": "Results on Omni-CAD\nOmni-CAD is claimed to be the first multimodal dataset featuring point\nclouds, multi-view images, and textual descriptions of CAD models. However, texts are not fully uti-\nlized for CAD reconstruction, since generated models are only assessed in a user study and no stan-\ndard quantitative metrics are provided (Xu et al., 2024b). Accordingly, we validate cadrille only\nin point cloud-based and image-based scenarios, and report the evaluation results in Tab. 4.\n"
+      },
+      {
+        "id": "14-34",
+        "bbox": [
+          301.0189514160156,
+          752.1944580078125,
+          310.9815368652344,
+          762.1570434570312
+        ],
+        "text": "14\n"
+      }
+    ]
+  },
+  {
+    "page": 15,
+    "blocks": [
+      {
+        "id": "15-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "15-1",
+        "bbox": [
+          233.58200073242188,
+          81.79508972167969,
+          471.0770568847656,
+          89.12592315673828
+        ],
+        "text": "Text\nText2CAD\ncadrille\nGT\n"
+      },
+      {
+        "id": "15-2",
+        "bbox": [
+          112.3290023803711,
+          92.61675262451172,
+          367.02862548828125,
+          168.3333740234375
+        ],
+        "text": "Create a new coordinate system with Euler angles set to 0 degrees for the first 2 angles and -90 degrees\nfor the third angle. Set the translation vector to 0.2766, 0.1476, and 0.2766. On the first face, draw a 2-\ndimensional sketch consisting of 2 loops. For the first loop, draw a circle with its center at 0.0984, 0.0984,\nand a radius of 0.0984. For the second loop, draw another circle with the same center but a smaller radius\nof 0.048. Scale the entire 2-dimensional sketch by a factor of 0.1969. Rotate and translate the scaled\n2-dimensional sketch using the previously defined coordinate system settings. Extrude the outer loop (the\nlarger circle) by 0.1476 units in the direction opposite to the normal. Similarly, extrude the inner loop\n(the smaller circle) by the same distance in the same direction. Ensure that the extrusion results in a new\nsolid body. The final dimensions of the cylindrical object with a hole should be a length of 0.1969 units, a\nwidth of 0.1969 units, and a height of 0.1476 units. The object resembles a doughnut shape, with a smooth\nsurface and a uniform diameter.\n"
+      },
+      {
+        "id": "15-3",
+        "bbox": [
+          112.3290023803711,
+          182.3167724609375,
+          367.0285949707031,
+          306.85040283203125
+        ],
+        "text": "Create a new coordinate system with Euler Angles set to [0, 0, 0] and a Translation Vector of [0, 0, 0].\nDraw a 2D sketch on the XY plane and define the first face using a loop of 4 lines. The first line starts at\n(0, 0) and ends at (0.5, 0). The second line starts at (0.5, 0) and ends at (0.5, 0.75). The third line starts\nat (0.5, 0.75) and ends at (0, 0.75). The fourth line starts at (0, 0.75) and ends at (0, 0). Scale the 2D\nsketch using a scale factor of 0.75. Transform the scaled 2D sketch into 3D using the same Euler Angles\nand Translation Vector. Extrude the 2D sketch to create a 3D model with an extrusion depth of 0.5 units\ntowards the normal. Create a new solid body with this extrusion and verify the dimensions: length of 0.5\nunits, width of 0.75 units, and height of 0.5 units.\nNext, create a new coordinate system with Euler Angles set to [0, 0, 0] and a Translation Vector of [0.1,\n0, 0.5]. Draw a 2D sketch on the XY plane and define the first face using a loop of 4 lines. The first line\nstarts at (0, 0) and ends at (0.3, 0). The second line starts at (0.3, 0) and ends at (0.3, 0.75). The third line\nstarts at (0.3, 0.75) and ends at (0, 0.75). The fourth line starts at (0, 0.75) and ends at (0, 0). Scale the 2D\nsketch using a scale factor of 0.75. Transform the scaled 2D sketch into 3D using the same Euler Angles\nand Translation Vector. Extrude the 2D sketch to create a 3D model with an extrusion depth of 0.4 units\nin the opposite direction of the normal. Remove material from the existing body using this extrusion and\nverify the dimensions: length of 0.3 units, width of 0.75 units, and height of 0.4 units.\nThe final shape is a U-shaped bracket with a rectangular cross-section. It has 2 parallel sides and an open\nspace in the middle. The dimensions are: length of 0.5 units, width of 0.75 units, and height of 0.5 units.\n"
+      },
+      {
+        "id": "15-4",
+        "bbox": [
+          112.3290023803711,
+          320.8337707519531,
+          367.028564453125,
+          396.55035400390625
+        ],
+        "text": "Create a new coordinate system with Euler angles set to 0, 0, and -90 degrees, and a translation vector of 0,\n0.2812, and 0.1406. On the first face, draw the first loop as a rectangle with the following lines: the first line\nstarts at (0, 0) and ends at (0.3398, 0); the second line starts at (0.3398, 0) and ends at (0.3398, 0.4687);\nthe third line starts at (0.3398, 0.4687) and ends at (0, 0.4687); the fourth line starts at (0, 0.4687) and ends\nat (0, 0). In the second loop, draw a circle with a center at (0.2344, 0.2344) and a radius of 0.0937. In the\nthird loop, draw a circle with a center at (0.2344, 0.082) and a radius of 0.0176. In the fourth loop, draw a\ncircle with a center at (0.2344, 0.3867) and a radius of 0.0176. Apply a scale factor of 0.4687 to the entire\nsketch. Rotate the scaled sketch using the Euler angles set in the coordinate system and translate it using\nthe translation vector. Extrude the sketch 0.2812 units along the normal direction without extruding in the\nopposite direction to create a new solid body. The final dimensions of the rectangular box with circular\ncutouts are a length of 0.3398 units, a width of 0.4687 units, and a height of 0.2812 units.\n"
+      },
+      {
+        "id": "15-5",
+        "bbox": [
+          150.96299743652344,
+          409.8574523925781,
+          461.0389404296875,
+          419.820068359375
+        ],
+        "text": "Figure 6: Results of text-based CAD reconstruction on the DeepCAD dataset.\n"
+      },
+      {
+        "id": "15-6",
+        "bbox": [
+          133.80471801757812,
+          445.5959777832031,
+          151.68772888183594,
+          454.0673522949219
+        ],
+        "text": "Input\n"
+      },
+      {
+        "id": "15-7",
+        "bbox": [
+          111.02587890625,
+          483.3829040527344,
+          151.68838500976562,
+          491.854248046875
+        ],
+        "text": "cadrille\n"
+      },
+      {
+        "id": "15-8",
+        "bbox": [
+          140.39584350585938,
+          521.7759399414062,
+          151.6881561279297,
+          530.2472534179688
+        ],
+        "text": "GT\n"
+      },
+      {
+        "id": "15-9",
+        "bbox": [
+          108.0,
+          555.1404418945312,
+          504.00323486328125,
+          576.0620727539062
+        ],
+        "text": "Figure 9: Failure cases of CAD reconstruction from point clouds and multi-view images on Deep-\nCAD, Fusion360, and CC3D datasets.\n"
+      },
+      {
+        "id": "15-10",
+        "bbox": [
+          114.86458587646484,
+          605.845458984375,
+          324.9212951660156,
+          622.8055419921875
+        ],
+        "text": "Method\nRL\nPoint Cloud\nMulti-view Images\nCD↓\nIoU↑\nIR↓\nCD↓\nIoU↑\nIR↓\n"
+      },
+      {
+        "id": "15-11",
+        "bbox": [
+          114.86458587646484,
+          625.716796875,
+          323.9122619628906,
+          662.3223266601562
+        ],
+        "text": "DeepCAD\n✗\n45.1\n5.7\nCAD-MLLM\n✗\n18.5\n1.3\n37.7\ncadrille\n✗\n1.00\n79.1\n3.7\n1.22\n77.0\n6.2\ncadrille\n✓\n0.77\n84.2\n0.6\n0.60\n84.8\n0.0\n"
+      },
+      {
+        "id": "15-12",
+        "bbox": [
+          107.99998474121094,
+          675.2254638671875,
+          329.7586364746094,
+          718.0640258789062
+        ],
+        "text": "Table 4: Results of CAD reconstruction from point\nclouds and multi-view images from the Omni-CAD\ndataset. We specify mean CD since it is the only CD\nmetric reported by CAD-MLLM.\n"
+      },
+      {
+        "id": "15-13",
+        "bbox": [
+          352.3939208984375,
+          605.4806518554688,
+          498.21234130859375,
+          613.8028564453125
+        ],
+        "text": "Method\nTrain\nCD↓\nIoU↑\nIR↓\n"
+      },
+      {
+        "id": "15-14",
+        "bbox": [
+          352.3930969238281,
+          618.6133422851562,
+          499.207275390625,
+          679.9547729492188
+        ],
+        "text": "DeepCAD\nDp\n89.2\n39.9\n25.2\nMultiCAD\nDp\n42.2\n16.5\nHNC-CAD\nDp\n36.8\n63.5\n7.3\nTransCAD\nDp\n33.4\n60.2\n2.4\nCAD-Diffuser\nDp\n3.85\n63.2\n1.7\nCAD-SIGNet\nDp\n0.70\n58.3\n9.3\ncadrille\nDp\n0.66\n63.7\n0.6\n"
+      },
+      {
+        "id": "15-15",
+        "bbox": [
+          352.3939208984375,
+          684.1463012695312,
+          497.2098388671875,
+          701.5438232421875
+        ],
+        "text": "CAD-Recode\nRp\n0.19\n79.1\n5.0\ncadrille\nRp\n0.19\n79.8\n2.8\n"
+      },
+      {
+        "id": "15-16",
+        "bbox": [
+          301.01898193359375,
+          713.7244873046875,
+          503.997314453125,
+          762.1570434570312
+        ],
+        "text": "Table 5: Results of point-based CAD re-\nconstruction on the Fusion360 test set.\nAll reported metrics are obtained using\nan SFT model without RL.\n15\n"
+      }
+    ]
+  },
+  {
+    "page": 16,
+    "blocks": [
+      {
+        "id": "16-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "16-1",
+        "bbox": [
+          107.99996948242188,
+          84.26844787597656,
+          504.00335693359375,
+          159.98495483398438
+        ],
+        "text": "The metrics of prior works are cited in accordance to CAD-MLLM; we multiply their values by 10\nfor consistency, since they report all scores at 102 scale, while we use 103 scale in all tables. Here,\nCAD-MLLM results are obtained through training on the Omni-CAD dataset, while cadrille is\nevaluated in a pure cross-dataset scenario without any adaptation. In general, the results on Omni-\nCAD are similar to the ones obtained on other benchmarks, namely, cadrille achieves the highest\nIoU score among all tested approaches, while IR is the lowest with the large margin, reaching 0.0\non image-based benchmark due to RL fine-tuning.\n"
+      },
+      {
+        "id": "16-2",
+        "bbox": [
+          107.99993896484375,
+          217.59628295898438,
+          504.0032043457031,
+          282.8628845214844
+        ],
+        "text": "More baselines on Fusion360\nIn Tab. 5, we compare cadrille to more point cloud-based\nCAD reconstruction baselines on the Fusion360 dataset. As can be observed, cadrille outper-\nforms competitors trained either on DeepCAD or CAD-Recode datasets. The only existing three-\nmodal approach CAD-MLLM reports only mean CD for the Fusion360 dataset, so we list it among\nother approaches in another Tab. 6. As can be observed, CAD-MLLM far behind our method, with\nmean CD value being two orders of magnitude larger than of cadrille.\n"
+      },
+      {
+        "id": "16-3",
+        "bbox": [
+          107.99996948242188,
+          340.80780029296875,
+          504.00335693359375,
+          471.4947204589844
+        ],
+        "text": "Mean CD\nMean CD is sometimes reported alongside median CD. In the main paper, we only\nprovided median CD as the most common CAD reconstruction metric. Nevertheless, the evaluation\nprotocol might be considered incomplete without mean CD. In Tab. 6, we report mean CD metric for\nall scenarios on all three datasets. Due to randomized point sampling, mean CD is not 0 even for per-\nfectly accurate predictions: i.e., evaluation of ground truth CAD models from the DeepCAD dataset\ngives 0.16, Fusion360 – 0.13 and CC3D – 0.15; as can be observed, while cadrille delivers\nthe lowest CD scores, there is room for improvement. Our SFT model outperforms all competitors.\nThe gain is especially tangible in text-based CAD reconstruction, where Text2CAD mean CD is\nreduced 6x from 26.4 to 3.95. With RL fine-tuning (Dr. CPPO) the new state-of-the-art is set in both\nimage-based and point cloud-based CAD reconstruction on all three datasets. The most dramatic\nimprovement is demonstrated on the Fusion360 dataset, where the relative increase exceeds 40%\n(Tab. 5).\n"
+      },
+      {
+        "id": "16-4",
+        "bbox": [
+          115.35005950927734,
+          525.5112915039062,
+          498.8318176269531,
+          543.6708374023438
+        ],
+        "text": "Method\nTrain\nRL\nDeepCAD\nFusion360\nCC3D\nData\nPoints\nImages\nText\nPoints\nImages\nPoints\nImages\n"
+      },
+      {
+        "id": "16-5",
+        "bbox": [
+          115.35005950927734,
+          546.7880859375,
+          493.91241455078125,
+          653.3157348632812
+        ],
+        "text": "PointNet→DeepCAD\nDp\n✗\n42.5\n76.1\nCAD-MLLM\nOpit\n✗\n33.9\nCAD-SIGNet\nDp\n✗\n6.81\n14.5\n32.6\nCAD-Recode\nRp\n✗\n0.83\n1.21\n3.21\nLRM→CAD-Recode\nRp\n✗\n3.36\n4.33\n4.75\nBERT→DeepCAD\nDt\n✗\n97.9\nCAD-Coder\nDt\n✗\n74.6\nText2CAD\nDt\n✗\n26.4\nText-to-CadQuery\nDt\n✗\n11.8\ncadrille\nDpit\n✗\n3.43\n3.57\n4.24\n7.61\n8.59\n12.2\n13.2\ncadrille\nRpi+Dt\n✗\n0.76\n0.81\n3.95\n1.10\n1.13\n2.32\n3.50\n"
+      },
+      {
+        "id": "16-6",
+        "bbox": [
+          115.35005950927734,
+          657.8522338867188,
+          493.90826416015625,
+          695.7061767578125
+        ],
+        "text": "CADFusion\nDt\nDPO\n19.9\nCAD-Coder\nDt\nGRPO\n6.54\ncadrille\nRpi\nDPO\n0.61\n1.35\n0.84\n1.27\n2.32\n3.33\ncadrille\nRpi\nDr. CPPO\n0.57\n0.43\n0.58\n0.64\n1.86\n2.68\n"
+      },
+      {
+        "id": "16-7",
+        "bbox": [
+          108.0,
+          707.8829956054688,
+          504.00445556640625,
+          728.9810180664062
+        ],
+        "text": "Table 6: Mean CD scores obtained across all benchmarks and available input modalities. RL fine-\ntuning is performed using D–\n"
+      },
+      {
+        "id": "16-8",
+        "bbox": [
+          220.34799194335938,
+          717.0931396484375,
+          238.97789001464844,
+          731.4440307617188
+        ],
+        "text": "i +F–\n"
+      },
+      {
+        "id": "16-9",
+        "bbox": [
+          235.49099731445312,
+          719.0184326171875,
+          261.0543518066406,
+          731.4440307617188
+        ],
+        "text": "i data.\n"
+      },
+      {
+        "id": "16-10",
+        "bbox": [
+          301.0190124511719,
+          752.1944580078125,
+          310.9815979003906,
+          762.1570434570312
+        ],
+        "text": "16\n"
+      }
+    ]
+  },
+  {
+    "page": 17,
+    "blocks": [
+      {
+        "id": "17-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "17-1",
+        "bbox": [
+          125.89985656738281,
+          94.85289001464844,
+          293.20562744140625,
+          104.4161605834961
+        ],
+        "text": "Method\nCD↓\nIoU↑\nIR↓\n"
+      },
+      {
+        "id": "17-2",
+        "bbox": [
+          125.89985656738281,
+          109.944091796875,
+          294.3570556640625,
+          179.63739013671875
+        ],
+        "text": "GPT-4o\n62.6\n64.4\nCAD-GPT\n9.77\n1.6\nDINOv2→HNC-CAD\n2.14\n11.4\nImg2CAD\n1.60\n28.8\nDINOv2→DeepCAD\n1.26\n12.3\nCADCrafter\n0.72\n8.1\ncadrille\n0.21\n81.7\n1.3\n"
+      },
+      {
+        "id": "17-3",
+        "bbox": [
+          108.0,
+          192.7509765625,
+          309.9617004394531,
+          235.76699829101562
+        ],
+        "text": "Table 7: Results of CAD reconstruction from a sin-\ngle image on the DeepCAD dataset. All reported\nmetrics are obtained with an SFT model without\nRL.\n"
+      },
+      {
+        "id": "17-4",
+        "bbox": [
+          357.5008850097656,
+          94.82958221435547,
+          489.2774353027344,
+          104.3181381225586
+        ],
+        "text": "Method\nCD↓\nIoU↑\nIR↓\n"
+      },
+      {
+        "id": "17-5",
+        "bbox": [
+          357.5008850097656,
+          109.80196380615234,
+          490.4175720214844,
+          128.84886169433594
+        ],
+        "text": "GPT-o4-mini\n2.37\n60.4\n15.9\ncadrille\n0.17\n92.2\n0.0\n"
+      },
+      {
+        "id": "17-6",
+        "bbox": [
+          341.6390075683594,
+          142.1134796142578,
+          503.9993896484375,
+          173.99404907226562
+        ],
+        "text": "Table 8: Results of CAD reconstruction\nfrom multi-view images on the Deep-\nCAD dataset.\n"
+      },
+      {
+        "id": "17-7",
+        "bbox": [
+          108.0,
+          252.8494873046875,
+          504.0033264160156,
+          317.6979675292969
+        ],
+        "text": "Single-image CAD reconstruction\nTo compare against single-image CAD reconstruction meth-\nods, namely, CAD-GPT (Wang et al., 2025b) and Img2CAD (Chen et al., 2024), we conduct an\nexperiment with single-view images on the DeepCAD test set. Our SFT model improves over CAD-\nCrafter (Chen et al., 2025), reducing median CD from 0.72 to 0.21. As could be expected, the results\nof single-view CAD reconstruction are slightly inferior to the ones obtained from multi-view images\n(81% vs 86% IoU).\n"
+      },
+      {
+        "id": "17-8",
+        "bbox": [
+          108.0,
+          334.5924072265625,
+          504.00323486328125,
+          366.5629577636719
+        ],
+        "text": "Zero-shot CAD reconstruction\nImage-based CAD reconstruction can be performed in zero-shot\nway using existing VLMs. CAD-GPT sets a weak baseline using GPT-4o, that has an invalidity ratio\nof 64% Tab. 7\n"
+      },
+      {
+        "id": "17-9",
+        "bbox": [
+          108.0,
+          373.537353515625,
+          504.0033874511719,
+          438.2939147949219
+        ],
+        "text": "We construct another baseline for CAD reconstruction from multi-view images. Four images ren-\ndered with orthogonal viewing directions are given to GPT-o4-mini to produce a Python code of\nCAD model. We apply iterative closest point (ICP) to align predictions before computing metrics\nso that correct predictions with wrong orientation are not penalized. As can be seen in Tab. 8, this\nstrategy allows achieving significantly better results compared to CAD-GPT. Still, invalidity ratio is\nas high as 15% and IoU is 30% lower compared to our cadrille.\n"
+      },
+      {
+        "id": "17-10",
+        "bbox": [
+          107.99996948242188,
+          455.1883544921875,
+          504.0008850097656,
+          487.1598815917969
+        ],
+        "text": "Inference time\nWhen target at practical use, efficiency is an issue. In Tab. 9, we compare inference\ntime of our multimodal cadrille against previous best single-modal methods: CAD-Recode,\nText2CAD, and our baseline LRM→CAD-Recode.\n"
+      },
+      {
+        "id": "17-11",
+        "bbox": [
+          107.99998474121094,
+          493.62322998046875,
+          504.00341796875,
+          558.8908081054688
+        ],
+        "text": "Our cadrille is built on top of Qwen2-VL-2B, the smallest Qwen2 model with vision capabil-\nities. When inferred on point clouds, it is 20% slower than CAD-Recode using Qwen2-1.5B. The\nimage inference takes comparable time to proceed. Processing text prompts from Text2CAD dataset\nlasts notably longer, so that the inference time almost doubles and reaches 3.9 seconds. Text2CAD\nuses a smaller and faster BERT-large model, that allows achieving efficiency at cost of accuracy.\nCompared to Text2CAD, cadrille delivers 6x better mean CD 6 being only 2x slower.\n"
+      },
+      {
+        "id": "17-12",
+        "bbox": [
+          108.29899597167969,
+          579.5950927734375,
+          259.3324279785156,
+          591.55029296875
+        ],
+        "text": "C\nABLATION EXPERIMENTS\n"
+      },
+      {
+        "id": "17-13",
+        "bbox": [
+          107.99996948242188,
+          606.6483154296875,
+          504.0033264160156,
+          704.3728637695312
+        ],
+        "text": "RL fine-tuning vs test-time sampling?\nA natural concern about the RL fine-tuning is that it\nmight compromise the diversity of responses, hence affecting the final prediction quality. To address\nthis, we conduct an ablation study to investigate how the number of test-time samples affects the\nperformance of both CAD-Recode and cadrille. As reported in 11, CAD-Recode produces\nmore accurate results with an increasing number of samples, but remains inferior to cadrille.\nOn all the benchmarks, cadrille with 1 sample consistently outperforms CAD-Recode with 2\nsamples in both accuracy and invalidity ratio. In terms of IR, cadrille with 1 sample is better\nthan CAD-Recode with as many as 10 samples, which actually proves RL to boost the robustness of\nthe model.\n"
+      },
+      {
+        "id": "17-14",
+        "bbox": [
+          107.99996948242188,
+          711.3472900390625,
+          504.0032043457031,
+          732.2688598632812
+        ],
+        "text": "As could be expected, the gap between IoU@1 with and without RL being significantly larger than\nthe gap between IoU@k (e.g. k = 10) with and without RL. This result aligns perfectly with the\n"
+      },
+      {
+        "id": "17-15",
+        "bbox": [
+          301.0189514160156,
+          752.1942749023438,
+          310.9815368652344,
+          762.1568603515625
+        ],
+        "text": "17\n"
+      }
+    ]
+  },
+  {
+    "page": 18,
+    "blocks": [
+      {
+        "id": "18-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "18-1",
+        "bbox": [
+          108.0,
+          84.26844787597656,
+          504.0032958984375,
+          105.19003295898438
+        ],
+        "text": "recent evidence coming from the math domain (see Fig. 2 of Yue et al. (2025) and Fig. 4 of Liu\net al. (2025a)).\n"
+      },
+      {
+        "id": "18-2",
+        "bbox": [
+          114.83977508544922,
+          122.70895385742188,
+          328.8977355957031,
+          130.75595092773438
+        ],
+        "text": "Method\nLLM\nPoints\nImages\nText\n"
+      },
+      {
+        "id": "18-3",
+        "bbox": [
+          114.83977508544922,
+          135.60098266601562,
+          326.89404296875,
+          170.203369140625
+        ],
+        "text": "CAD-Recode\nQwen2-1.5B\n1.8\nLRM→CAD-Recode\nQwen2-1.5B\n4.4\nText2CAD\nBERT-336M\n1.7\ncadrille\nQwen2-VL-2B\n2.0\n2.0\n3.9\n"
+      },
+      {
+        "id": "18-4",
+        "bbox": [
+          108.0,
+          183.02247619628906,
+          333.7226257324219,
+          214.90304565429688
+        ],
+        "text": "Table 9: Inference time in seconds measured on the\nDeepCAD dataset. All methods are benchmarked on the\nsingle H100 GPU with a batch size of 1.\n"
+      },
+      {
+        "id": "18-5",
+        "bbox": [
+          371.46563720703125,
+          122.51449584960938,
+          495.9797058105469,
+          130.7225341796875
+        ],
+        "text": "K\nDeepCAD\nFusion360\nCC3D\n"
+      },
+      {
+        "id": "18-6",
+        "bbox": [
+          373.1534423828125,
+          135.55274963378906,
+          492.75006103515625,
+          161.22457885742188
+        ],
+        "text": "2\n77.3\n70.0\n49.7\n3\n86.2\n77.8\n55.6\n5\n86.9\n78.5\n56.0\n"
+      },
+      {
+        "id": "18-7",
+        "bbox": [
+          361.44000244140625,
+          174.0354766845703,
+          504.0047607421875,
+          227.83303833007812
+        ],
+        "text": "Table\n10:\nResults\nof\nimage-\nbased CAD reconstruction on three\ndatasets,\nobtained\nwith\nvarying\nnumber of samples K in DPO. IoU\nscores are reported.\n"
+      },
+      {
+        "id": "18-8",
+        "bbox": [
+          111.94488525390625,
+          243.8004150390625,
+          498.4234924316406,
+          264.8384094238281
+        ],
+        "text": "DeepCAD\nFusion360\nCC3D\n# samples\n1\n2\n10\n1\n2\n10\n1\n2\n10\nIoU↑\nIR↓\nIoU↑\nIR↓\nIoU↑\nIR↓\nIoU↑\nIR↓\nIoU↑\nIR↓\nIoU↑\nIR↓\nIoU↑\nIR\nIoU↑\nIR↓\nIoU↑\nIR↓\n"
+      },
+      {
+        "id": "18-9",
+        "bbox": [
+          111.94487762451172,
+          268.7967224121094,
+          497.60400390625,
+          282.5428771972656
+        ],
+        "text": "CAD-Recode\n87.1\n3.1\n89.9\n0.9\n92.0\n0.4\n79.1\n5.0\n83.6\n1.3\n87.8\n0.5\n60.5\n9.8\n64.5\n1.7\n74.2\n0.3\ncadrille\n90.2\n0.0\n91.6\n0.0\n93.1\n0.0\n85.0\n0.2\n86.8\n0.1\n89.1\n0.0\n67.9\n0.2\n70.9\n0.2\n74.7\n0.1\n"
+      },
+      {
+        "id": "18-10",
+        "bbox": [
+          150.30599975585938,
+          294.92047119140625,
+          461.6969299316406,
+          304.8830871582031
+        ],
+        "text": "Table 11: Results of point-based CAD reconstruction with test-time sampling.\n"
+      },
+      {
+        "id": "18-11",
+        "bbox": [
+          108.0,
+          326.12152099609375,
+          504.0032958984375,
+          380.0110168457031
+        ],
+        "text": "Data for RL fine-tuning\nAs described in Sec. 4.4 in the main paper, not all available data is used\nfor RL fine-tuning, but only the most hard examples are considered. By varying the hard-mining\nthreshold Rth, we control the difficulty level and the ratio of data selected for fine-tuning. Finding\nthe proper balance is crucial for RL fine-tuning, since it has a notably larger time- and memory\nfootprint compared to SFT, and is hardly feasible without hard example mining.\n"
+      },
+      {
+        "id": "18-12",
+        "bbox": [
+          108.00000762939453,
+          386.9844055175781,
+          504.0032653808594,
+          418.8650207519531
+        ],
+        "text": "In Tab. 12, we report results obtained when fine-tuned on data of different volume. All metrics\nimprove gradually with an increase of the amount of the training data. Still, all results reported in\nthis table supersede the SFT baseline (Tab. 2 of the main paper).\n"
+      },
+      {
+        "id": "18-13",
+        "bbox": [
+          107.99996948242188,
+          433.2474670410156,
+          504.0032653808594,
+          498.0959777832031
+        ],
+        "text": "Number of samples in DPO\nWe investigate how the number of samples used for RL fine-tuning\naffects the final results. In Tab. 10, we report IoU scores for image-based reconstruction on all three\ndatasets after 20 epochs of DPO fine-tuning. Performance is unstable with only K = 2 samples,\nwhile our default value of K = 5 yields the best performance. The difference between K = 3 and\nK = 5 is less than 1% of IoU, suggesting that the model saturates with few samples, so 5 samples\nare sufficient.\n"
+      },
+      {
+        "id": "18-14",
+        "bbox": [
+          108.29898834228516,
+          516.2891845703125,
+          269.3575744628906,
+          528.244384765625
+        ],
+        "text": "D\nIMPLEMENTATION DETAILS\n"
+      },
+      {
+        "id": "18-15",
+        "bbox": [
+          107.9999771118164,
+          541.83544921875,
+          504.0032958984375,
+          639.5599365234375
+        ],
+        "text": "Architecture\nOur model is built on top of Qwen2-VL Wang et al. (2024) and uses its native\ncapabilities of image and text understanding. In all experiments on multi-view image CAD recon-\nstruction, we use four images. Images are rendered with fixed camera positions, and concatenated\ninto 2x2 grid, forming a combined image of size 268 × 268 px (as shown in Fig. 8 and 9). This\ncombined image is passed through the Qwen vision encoder, that outputs 400 input tokens. The\npoint cloud injecting into LLM is implemented exactly as in CAD-Recode. Specifically, our input\nconsists of 256 unordered 3D points without normals, sampled from the surface using the furthest\npoint sampling method. The points are projected into shared embedding space with a single linear\nlayer.\n"
+      },
+      {
+        "id": "18-16",
+        "bbox": [
+          107.99998474121094,
+          653.5243530273438,
+          504.0033264160156,
+          696.8729248046875
+        ],
+        "text": "Training\nSFT in cadrille mostly follows the training procedure of CAD-Recode. The only\ndifference is using batch size of 8 and four gradient accumulation steps due to increase of memory\nfor longer prompts in the multimodal scenario. The SFT model is trained with AdamW optimizer\nfor 120k steps and learning rate of 2e-4 on a single H100 GPU.\n"
+      },
+      {
+        "id": "18-17",
+        "bbox": [
+          108.0,
+          711.2564086914062,
+          504.0042724609375,
+          732.2689208984375
+        ],
+        "text": "RL fine-tuning\nThe RL fine-tuning hyperparameters are listed in Tab. 13 (DPO) and 14 (Dr.\nCPPO). In each experiment, the model is initialized with the weights of an SFT model trained\n"
+      },
+      {
+        "id": "18-18",
+        "bbox": [
+          301.0190124511719,
+          752.1943359375,
+          310.9815979003906,
+          762.1569213867188
+        ],
+        "text": "18\n"
+      }
+    ]
+  },
+  {
+    "page": 19,
+    "blocks": [
+      {
+        "id": "19-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "19-1",
+        "bbox": [
+          135.22964477539062,
+          85.10803985595703,
+          478.9571228027344,
+          103.46172332763672
+        ],
+        "text": "Rth\nRL Data\nDeepCAD\nFusion360\nCC3D\nDeepCAD\nFusion360\nCD↓\nIoU↑\nIR↓\nCD↓\nIoU↑\nIR↓\nCD↓\nIoU↑\nIR↓\n"
+      },
+      {
+        "id": "19-2",
+        "bbox": [
+          135.68405151367188,
+          108.72388458251953,
+          477.8675231933594,
+          155.919189453125
+        ],
+        "text": "1\n10k\n0.7k\n0.18\n89.0\n1.0\n0.18\n81.0\n2.6\n0.74\n59.8\n6.3\n3\n20k\n1.4k\n0.17\n90.4\n0.7\n0.18\n82.3\n0.9\n0.63\n62.4\n4.0\n5\n30k\n2k\n0.17\n90.9\n0.2\n0.17\n83.5\n0.5\n0.62\n62.3\n0.9\n6.2\n40k\n2.5k\n0.17\n91.2\n0.1\n0.17\n83.9\n0.2\n0.60\n63.3\n0.7\n7.5\n50k\n3k\n0.17\n92.2\n0.0\n0.17\n84.6\n0.0\n0.57\n65.0\n0.1\n"
+      },
+      {
+        "id": "19-3",
+        "bbox": [
+          108.0,
+          168.97450256347656,
+          504.0032653808594,
+          189.89608764648438
+        ],
+        "text": "Table 12: Results of CAD reconstruction from multi-view images with varying amount of data used\nfor RL fine-tuning.\n"
+      },
+      {
+        "id": "19-4",
+        "bbox": [
+          108.0,
+          213.1084747314453,
+          504.0032653808594,
+          234.03005981445312
+        ],
+        "text": "on point clouds and images, and then fine-tuned only on images. All fine-tuning experiments are\nperformed on 8 H100 GPUs.\n"
+      },
+      {
+        "id": "19-5",
+        "bbox": [
+          131.94900512695312,
+          252.2604522705078,
+          273.29840087890625,
+          262.2230529785156
+        ],
+        "text": "Hyperparameter\nValue\n"
+      },
+      {
+        "id": "19-6",
+        "bbox": [
+          131.94900512695312,
+          268.221435546875,
+          274.12530517578125,
+          332.9779968261719
+        ],
+        "text": "Optimizer\nAdam\nNumber of epochs\n20\nBatch size\n160\nLearning rate\n1e-05\nKL regularization coef (β)\n0.3\nNumber of samles (K)\n5\n"
+      },
+      {
+        "id": "19-7",
+        "bbox": [
+          123.33899688720703,
+          346.4504699707031,
+          282.7405700683594,
+          356.4130859375
+        ],
+        "text": "Table 13: DPO tuning hyperparameters.\n"
+      },
+      {
+        "id": "19-8",
+        "bbox": [
+          330.0899963378906,
+          252.2604522705078,
+          487.0009460449219,
+          262.2230529785156
+        ],
+        "text": "Hyperparameter\nValue\n"
+      },
+      {
+        "id": "19-9",
+        "bbox": [
+          330.0899963378906,
+          268.221435546875,
+          487.82781982421875,
+          354.8959655761719
+        ],
+        "text": "Optimizer\nAdam\nNumber of epochs\n20\nBatch size\n128\nLearning rate\n3e-05\nUpdates per batch\n3\nPPO ϵ\n0.1\nGRPO group size (G)\n16\nCPPO number of samples (N)\n4\n"
+      },
+      {
+        "id": "19-10",
+        "bbox": [
+          323.72601318359375,
+          368.3674621582031,
+          494.196044921875,
+          378.330078125
+        ],
+        "text": "Table 14: RL fine-tuning hyperparameters.\n"
+      },
+      {
+        "id": "19-11",
+        "bbox": [
+          108.29901123046875,
+          394.0353088378906,
+          217.06155395507812,
+          405.9905090332031
+        ],
+        "text": "E\nMISCELLANEOUS\n"
+      },
+      {
+        "id": "19-12",
+        "bbox": [
+          108.00001525878906,
+          419.11651611328125,
+          504.00341796875,
+          473.0050354003906
+        ],
+        "text": "Python codes\nIn Fig. 10, we provide Python code with CadQuery library, produced by\ncadrille. When executed, these Python scripts generate CAD models. Evidently, cadrille is\nnot limited to basic geometric primitives from the DeepCAD dataset (such as line, arc, circle), but\nis also capable of producing more advanced shapes from the CAD-Recode dataset (box, rectangle,\ncylinder).\n"
+      },
+      {
+        "id": "19-13",
+        "bbox": [
+          108.00003051757812,
+          486.61346435546875,
+          504.00335693359375,
+          562.4199829101562
+        ],
+        "text": "CC3D scans\nFollowing CAD-Recode, we treat experiments with CC3D dataset as an emulation of\na real-world experiment. CC3D contains scans of the physical objects paired with ground truth CAD\nmodels. As shown in Fig. 11, CC3D scans contain artifacts such as surface noise, smoothed edges,\nand missing parts. In our experiments, we sample points from the surfaces of these real noisy scans\ninstead of the perfect CAD models, which essentially makes the experimental scenario much more\nrealistic. Besides, CC3D contains generally more complex CAD models, which are constructed\nusing operations beyond simple extrusion, including revolution, chamfer, and fillet.\n"
+      },
+      {
+        "id": "19-14",
+        "bbox": [
+          301.01904296875,
+          752.1943969726562,
+          310.98162841796875,
+          762.156982421875
+        ],
+        "text": "19\n"
+      }
+    ]
+  },
+  {
+    "page": 20,
+    "blocks": [
+      {
+        "id": "20-0",
+        "bbox": [
+          108.0,
+          27.81348991394043,
+          293.0951843261719,
+          37.77608871459961
+        ],
+        "text": "Published as a conference paper at ICLR 2026\n"
+      },
+      {
+        "id": "20-1",
+        "bbox": [
+          147.4250030517578,
+          134.33177185058594,
+          473.798095703125,
+          154.37393188476562
+        ],
+        "text": "import cadquery as cq\nw0=cq.Workplane('XY',origin=(0,0,11))\nr=w0.sketch().segment((-100,23),(-43,-23)).segment((-63,-95)).segment((0,-55))\n"
+      },
+      {
+        "id": "20-2",
+        "bbox": [
+          164.16200256347656,
+          153.77708435058594,
+          486.35076904296875,
+          167.28689575195312
+        ],
+        "text": ".segment((62,-96)).segment((42,-23)).segment((100,23)).segment((27,26))\n.segment((0,96)).segment((-26,26)).close().assemble().finalize().extrude(-23)\n"
+      },
+      {
+        "id": "20-3",
+        "bbox": [
+          147.4250030517578,
+          184.39878845214844,
+          448.6925048828125,
+          204.44192504882812
+        ],
+        "text": "import cadquery as cq\nw0=cq.Workplane('XY',origin=(0,0,88))\nr=w0.sketch().push([(-87,-89)]).rect(20,22).push([(-87,89)]).rect(20,22)\n"
+      },
+      {
+        "id": "20-4",
+        "bbox": [
+          155.79299926757812,
+          203.84410095214844,
+          365.00665283203125,
+          223.89089965820312
+        ],
+        "text": ".push([(88,-89)]).rect(20,22).push([(88,90)])\n.rect(20,20).finalize().extrude(-176)\n.union(w0.workplane(offset=-15/2).box(200,200,15))\n"
+      },
+      {
+        "id": "20-5",
+        "bbox": [
+          147.4250030517578,
+          241.00279235839844,
+          431.9554443359375,
+          261.2059020996094
+        ],
+        "text": "import cadquery as cq\nw0=cq.Workplane('YZ',origin=(-63,0,0))\nr=w0.sketch().circle(33).circle(27,mode='s').finalize().extrude(-37)\n"
+      },
+      {
+        "id": "20-6",
+        "bbox": [
+          155.79299926757812,
+          260.76812744140625,
+          473.79754638671875,
+          267.7419128417969
+        ],
+        "text": ".union(w0.sketch().segment((-55,-67),(55,-67)).segment((55,-66)).arc((87,0),\n"
+      },
+      {
+        "id": "20-7",
+        "bbox": [
+          155.79299926757812,
+          267.14410400390625,
+          486.35076904296875,
+          293.7279052734375
+        ],
+        "text": "(55,66)).segment((-9,67)).segment((-55,67)).arc((-87,1),(-55,-67)).assemble()\n.push([(-53,-39)]).circle(12,mode='s').push([(-53,39)]).circle(11,mode='s')\n.push([(53,-43)]).circle(12,mode='s').finalize().extrude(21))\n.union(w0.sketch().circle(34).circle(27,mode='s').finalize().extrude(163))\n"
+      },
+      {
+        "id": "20-8",
+        "bbox": [
+          147.4250030517578,
+          310.83978271484375,
+          348.2701416015625,
+          337.57891845703125
+        ],
+        "text": "import cadquery as cq\nw0=cq.Workplane('XY',origin=(0,0,56))\nw1=cq.Workplane('XY',origin=(0,0,26))\nr=w0.workplane(offset=-149/2).cylinder(149,18.5)\n"
+      },
+      {
+        "id": "20-9",
+        "bbox": [
+          155.79299926757812,
+          337.14111328125,
+          473.79754638671875,
+          357.1878967285156
+        ],
+        "text": ".union(w0.sketch().circle(100).circle(78,mode='s').finalize().extrude(-111))\n.union(w1.workplane(offset=-52/2).cylinder(52,77))\n.union(w1.workplane(offset=6/2).moveTo(97,0).box(3.5,9.5,6))\n"
+      },
+      {
+        "id": "20-10",
+        "bbox": [
+          107.99999237060547,
+          370.7284240722656,
+          503.9997863769531,
+          392.1600646972656
+        ],
+        "text": "Figure 10: cadrille predictions on DeepCAD, Fusion360, and CC3D datasets. Each row con-\ntains predicted CadQuery Python code and its result after execution in Python interpreter.\n"
+      },
+      {
+        "id": "20-11",
+        "bbox": [
+          161.38595581054688,
+          527.3521118164062,
+          197.73965454101562,
+          534.351318359375
+        ],
+        "text": "Ground truth\n"
+      },
+      {
+        "id": "20-12",
+        "bbox": [
+          162.5506134033203,
+          534.5562744140625,
+          196.57359313964844,
+          541.5554809570312
+        ],
+        "text": "CAD model\n"
+      },
+      {
+        "id": "20-13",
+        "bbox": [
+          166.32012939453125,
+          600.4044799804688,
+          197.73941040039062,
+          607.4036865234375
+        ],
+        "text": "Real-world\n"
+      },
+      {
+        "id": "20-14",
+        "bbox": [
+          167.35208129882812,
+          607.608642578125,
+          196.7066192626953,
+          614.6078491210938
+        ],
+        "text": "noisy scan\n"
+      },
+      {
+        "id": "20-15",
+        "bbox": [
+          108.0,
+          657.7704467773438,
+          504.00311279296875,
+          678.6920166015625
+        ],
+        "text": "Figure 11: Ground truth CAD models (top row) and noisy scans (bottom row) from the real-world\nCC3D dataset.\n"
+      },
+      {
+        "id": "20-16",
+        "bbox": [
+          301.01898193359375,
+          752.1944580078125,
+          310.9815673828125,
+          762.1570434570312
+        ],
+        "text": "20\n"
+      }
+    ]
+  }
+]
