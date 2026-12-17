@@ -30,7 +30,7 @@ function updateProgress(){
   const full=document.documentElement.scrollHeight-innerHeight;
   document.querySelector('#progress').style.width=`${full>0?Math.min(100,scrollY/full*100):0}%`;
   let current;for(const section of sections){if(!section.hidden&&section.getBoundingClientRect().top<=150)current=section;}
-  navLinks.forEach(a=>a.classList.toggle('active',current&&a.hash===`#${current.id}`));
+  navLinks.forEach(a=>a.classList.toggle('active',Boolean(current&&a.hash===`#${current.id}`)));
   document.querySelector('#reading-position').textContent=current?current.querySelector('h2').textContent:'';
   scheduled=false;
 }
