@@ -1,7 +1,6 @@
 from pathlib import Path
 import sys, re, json, html, hashlib
 import fitz
-from PIL import Image, ImageDraw
 from content import SECTIONS
 from media import MEDIA
 
@@ -23,17 +22,7 @@ def img(path,alt):
 def crop(page,rect,name,scale=3):
     target=PAPER/'assets'/name
     doc[page-1].get_pixmap(matrix=fitz.Matrix(scale,scale),clip=fitz.Rect(rect),alpha=False).save(target)
-for item in MEDIA:
-    if item['kind']=='table' and item['n']==5:
-        # Table 5 caption hangs into the left column; remove only neighboring Table 4.
-        item['rect']=[299,598,508,750]
-        crop(item['page'],item['rect'],item['file'])
-        target=PAPER/'assets'/item['file']
-        im=Image.open(target).convert('RGB')
-        ImageDraw.Draw(im).rectangle([0,0,(346-299)*3,(710-598)*3],fill='white')
-        im.save(target)
-    else:
-        crop(item['page'],item['rect'],item['file'])
+for item in MEDIA: crop(item['page'],item['rect'],item['file'])
 for n,p,r in [('equation-sft',4,[175,679,451,709]),('equation-dpo',6,[165,295,481,349]),('equation-ppo',6,[136,509,493,565])]:
     # Equations are transcribed below; original layout remains available in the PDF.
     pass
