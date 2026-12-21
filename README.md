@@ -1,5 +1,11 @@
 # Literature Reading · 文献阅读
 
+## FIRE3D
+
+[在线双语解读](https://chengqian212.github.io/literature-reading/fire3d/) · [素材与构建说明](fire3d/README.md)
+
+以 arXiv:2609.08848v3 为准：80 段英文释义及对应中文、逐段总结，24 幅图与 24 张表逐项解析。覆盖正文及附录，重点说明压缩表示、批处理、完整计时边界与代码智能体精修。释义版非全文逐字转载；所有嵌入图表采用本仓库 GitHub 原始文件链接，并保留本地副本。
+
 ## X-3DComposer
 
 [在线双语解读](https://chengqian212.github.io/literature-reading/x-3dcomposer/) · [素材与构建说明](x-3dcomposer/README.md)

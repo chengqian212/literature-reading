@@ -1,0 +1,40 @@
+// Usage from repository root: node fire3d/verify.cjs
+const path=require('path');
+const fs=require('fs');
+const assert=require('assert/strict');
+const {chromium}=require('../../SceneSmith_reading/tools/node_modules/playwright');
+(async()=>{
+ const root=__dirname;
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const source=JSON.parse(fs.readFileSync(path.join(root,'source/manifest.json'),'utf8'));
+ assert.equal(source.paragraphs.length,80);assert.equal(source.media.length,48);
+ for(const m of source.media){assert(fs.existsSync(path.join(root,m.file)));assert(html.includes('src="'+m.url+'"'));}
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ const page=await browser.newPage({viewport:{width:1600,height:1100}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/**',r=>r.abort());
+ await page.goto('file:///'+path.join(root,'index.html').replace(/\\/g,'/'));
+ assert.equal(await page.locator('.paragraph').count(),81);
+ assert.equal(await page.locator('.paragraph-summary').count(),81);
+ assert.equal(await page.locator('figure').count(),48);
+ assert(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))));
+ for(const figure of await page.locator('figure').all()) await figure.scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>[...document.querySelectorAll('figure img')].every(i=>i.complete&&i.naturalWidth>0));
+ await page.locator('#font-toggle').click();assert(await page.locator('body').evaluate(e=>e.classList.contains('large-font')));await page.locator('#font-toggle').click();
+ await page.locator('#notes-toggle').click();assert.equal(await page.locator('.paragraph-summary:visible').count(),0);await page.locator('#notes-toggle').click();
+ await page.locator('#search').fill('256');assert((await page.locator('.paper-section:visible').count())<28);assert.match(await page.locator('#search-status').innerText(),/匹配/);await page.locator('#search').fill('');
+ await page.locator('#F3 .zoom').click();assert(await page.locator('#lightbox').evaluate(d=>d.open));await page.keyboard.press('Escape');assert(!(await page.locator('#lightbox').evaluate(d=>d.open)));
+ await page.locator('#instance-count').fill('12');assert.match(await page.locator('#time-result').innerText(),/58.45/);
+ await page.locator('#instance-count').fill('30');assert.match(await page.locator('#time-result').innerText(),/超出/);await page.locator('#instance-count').fill('12');
+ await page.locator('#p-16').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(root,'source/desktop-check.png')});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),1600);
+ await page.setViewportSize({width:390,height:844});await page.locator('#p-16').scrollIntoViewIfNeeded();
+ assert.equal(await page.locator('#p-16 .pair').evaluate(e=>getComputedStyle(e).display),'block');
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+ await page.screenshot({path:path.join(root,'source/mobile-check.png')});
+ await page.emulateMedia({media:'print'});assert.equal(await page.locator('.sidebar').evaluate(e=>getComputedStyle(e).display),'none');
+ assert.deepEqual(errors,[]);
+ const result={paragraphs:80,abstract:1,figures:24,tables:24,local_image_fallback:'48/48 passed',desktop:'1600px; no horizontal overflow',mobile:'390px; stacked; no horizontal overflow',interactions:['search','font size','commentary toggle','image dialog / Esc','timing slider','print CSS'],javascript_errors:errors};
+ fs.writeFileSync(path.join(root,'source/qa.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

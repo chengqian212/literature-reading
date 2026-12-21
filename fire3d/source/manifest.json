@@ -1,0 +1,1104 @@
+{
+  "paper": {
+    "title": "FIRE3D: Feed-forward Interactive 3D Scene Reconstruction Within A Minute",
+    "arxiv": "2609.08848v3",
+    "revised": "2026-11-20",
+    "authors": [
+      "Hongchi Xia",
+      "Tianhang Cheng",
+      "Wei-Chiu Ma",
+      "Shenlong Wang"
+    ],
+    "url": "https://arxiv.org/html/2609.08848v3",
+    "pdf": "https://arxiv.org/pdf/2609.08848v3",
+    "pdf_sha256": "adeb559a527b3fbc05d9df6eb06cd58d47b78d8ccef02eca9f92aa87a215ba92",
+    "pages": 31,
+    "license": "arXiv perpetual non-exclusive license; authors retain rights"
+  },
+  "reader": {
+    "type": "authored English explanatory paraphrases with corresponding Chinese translations and editorial summaries; not a full-text reproduction or verbatim translation",
+    "source_paragraphs": 80,
+    "abstract_cards": 1,
+    "figures": 24,
+    "tables": 24,
+    "excluded_duplicate": "S1.p6 is a container repeating its three child contribution paragraphs; p1 is an empty layout paragraph",
+    "bibliography": "Linked to original, not translated as research prose",
+    "experiments_reproduced": false
+  },
+  "paragraphs": [
+    {
+      "source_id": "S1.p1",
+      "reader_id": "p-1",
+      "section": "intro"
+    },
+    {
+      "source_id": "S1.p2",
+      "reader_id": "p-2",
+      "section": "intro"
+    },
+    {
+      "source_id": "S1.p3",
+      "reader_id": "p-3",
+      "section": "intro"
+    },
+    {
+      "source_id": "S1.p4",
+      "reader_id": "p-4",
+      "section": "intro"
+    },
+    {
+      "source_id": "S1.p5",
+      "reader_id": "p-5",
+      "section": "intro"
+    },
+    {
+      "source_id": "S1.I1.i1.p1",
+      "reader_id": "p-7",
+      "section": "intro"
+    },
+    {
+      "source_id": "S1.I1.i2.p1",
+      "reader_id": "p-8",
+      "section": "intro"
+    },
+    {
+      "source_id": "S1.I1.i3.p1",
+      "reader_id": "p-9",
+      "section": "intro"
+    },
+    {
+      "source_id": "S2.SS0.SSS0.Px1.p1",
+      "reader_id": "p-10",
+      "section": "related"
+    },
+    {
+      "source_id": "S2.SS0.SSS0.Px2.p1",
+      "reader_id": "p-11",
+      "section": "related"
+    },
+    {
+      "source_id": "S3.p1",
+      "reader_id": "p-12",
+      "section": "overview"
+    },
+    {
+      "source_id": "S3.p2",
+      "reader_id": "p-13",
+      "section": "overview"
+    },
+    {
+      "source_id": "S3.SS1.p1",
+      "reader_id": "p-14",
+      "section": "latent"
+    },
+    {
+      "source_id": "S3.SS1.SSS0.Px1.p1",
+      "reader_id": "p-15",
+      "section": "latent"
+    },
+    {
+      "source_id": "S3.SS1.SSS0.Px2.p1",
+      "reader_id": "p-16",
+      "section": "latent"
+    },
+    {
+      "source_id": "S3.SS2.p1",
+      "reader_id": "p-17",
+      "section": "perception"
+    },
+    {
+      "source_id": "S3.SS2.p2",
+      "reader_id": "p-18",
+      "section": "perception"
+    },
+    {
+      "source_id": "S3.SS2.p3",
+      "reader_id": "p-19",
+      "section": "perception"
+    },
+    {
+      "source_id": "S3.SS2.p4",
+      "reader_id": "p-20",
+      "section": "perception"
+    },
+    {
+      "source_id": "S3.SS3.p1",
+      "reader_id": "p-21",
+      "section": "generation"
+    },
+    {
+      "source_id": "S3.SS3.p2",
+      "reader_id": "p-22",
+      "section": "generation"
+    },
+    {
+      "source_id": "S3.SS3.p3",
+      "reader_id": "p-23",
+      "section": "generation"
+    },
+    {
+      "source_id": "S3.SS4.p1",
+      "reader_id": "p-24",
+      "section": "training"
+    },
+    {
+      "source_id": "S3.SS5.SSS0.Px1.p1",
+      "reader_id": "p-25",
+      "section": "training"
+    },
+    {
+      "source_id": "S3.SS5.SSS0.Px2.p1",
+      "reader_id": "p-26",
+      "section": "training"
+    },
+    {
+      "source_id": "S4.SS1.SSS0.Px1.p1",
+      "reader_id": "p-27",
+      "section": "setup"
+    },
+    {
+      "source_id": "S4.SS1.SSS0.Px2.p1",
+      "reader_id": "p-28",
+      "section": "setup"
+    },
+    {
+      "source_id": "S4.SS2.SSS0.Px1.p1",
+      "reader_id": "p-29",
+      "section": "setup"
+    },
+    {
+      "source_id": "S4.SS2.SSS0.Px2.p1",
+      "reader_id": "p-30",
+      "section": "setup"
+    },
+    {
+      "source_id": "S4.SS2.SSS0.Px3.p1",
+      "reader_id": "p-31",
+      "section": "setup"
+    },
+    {
+      "source_id": "S4.SS2.SSS0.Px4.p1",
+      "reader_id": "p-32",
+      "section": "setup"
+    },
+    {
+      "source_id": "S4.SS3.SSS0.Px1.p1",
+      "reader_id": "p-33",
+      "section": "results"
+    },
+    {
+      "source_id": "S4.SS3.SSS0.Px2.p1",
+      "reader_id": "p-34",
+      "section": "results"
+    },
+    {
+      "source_id": "S4.SS3.SSS0.Px3.p1",
+      "reader_id": "p-35",
+      "section": "single"
+    },
+    {
+      "source_id": "S4.SS4.p1",
+      "reader_id": "p-36",
+      "section": "applications"
+    },
+    {
+      "source_id": "S4.SS4.SSS0.Px1.p1",
+      "reader_id": "p-37",
+      "section": "applications"
+    },
+    {
+      "source_id": "S4.SS4.SSS0.Px2.p1",
+      "reader_id": "p-38",
+      "section": "applications"
+    },
+    {
+      "source_id": "S5.p1",
+      "reader_id": "p-39",
+      "section": "limitations"
+    },
+    {
+      "source_id": "S6.p1",
+      "reader_id": "p-40",
+      "section": "limitations"
+    },
+    {
+      "source_id": "S6.SS0.SSS0.Px1.p1",
+      "reader_id": "p-41",
+      "section": "limitations"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px1.p1",
+      "reader_id": "p-42",
+      "section": "real"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px2.p1",
+      "reader_id": "p-43",
+      "section": "real"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px3.p1",
+      "reader_id": "p-44",
+      "section": "real"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px4.p1",
+      "reader_id": "p-45",
+      "section": "real"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px5.p1",
+      "reader_id": "p-46",
+      "section": "real"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px6.p1",
+      "reader_id": "p-47",
+      "section": "robustness"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px7.p1",
+      "reader_id": "p-48",
+      "section": "robustness"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px8.p1",
+      "reader_id": "p-49",
+      "section": "robustness"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px9.p1",
+      "reader_id": "p-50",
+      "section": "baselines"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px10.p1",
+      "reader_id": "p-51",
+      "section": "baselines"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px11.p1",
+      "reader_id": "p-52",
+      "section": "baselines"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px12.p1",
+      "reader_id": "p-53",
+      "section": "baselines"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px13.p1",
+      "reader_id": "p-54",
+      "section": "agent"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px14.p1",
+      "reader_id": "p-55",
+      "section": "agent"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px15.p1",
+      "reader_id": "p-56",
+      "section": "compression"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px16.p1",
+      "reader_id": "p-57",
+      "section": "compression"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px16.p2",
+      "reader_id": "p-58",
+      "section": "compression"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px17.p1",
+      "reader_id": "p-59",
+      "section": "compression"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px18.p1",
+      "reader_id": "p-60",
+      "section": "runtime"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px19.p1",
+      "reader_id": "p-61",
+      "section": "detail"
+    },
+    {
+      "source_id": "A1.SS0.SSS0.Px20.p1",
+      "reader_id": "p-62",
+      "section": "detail"
+    },
+    {
+      "source_id": "A2.SS1.SSS0.Px1.p1",
+      "reader_id": "p-63",
+      "section": "data"
+    },
+    {
+      "source_id": "A2.SS1.SSS0.Px2.p1",
+      "reader_id": "p-64",
+      "section": "data"
+    },
+    {
+      "source_id": "A2.SS2.p1",
+      "reader_id": "p-65",
+      "section": "augmentation"
+    },
+    {
+      "source_id": "A2.SS2.SSS0.Px1.p1",
+      "reader_id": "p-66",
+      "section": "augmentation"
+    },
+    {
+      "source_id": "A2.SS2.SSS0.Px2.p1",
+      "reader_id": "p-67",
+      "section": "augmentation"
+    },
+    {
+      "source_id": "A2.SS2.SSS0.Px3.p1",
+      "reader_id": "p-68",
+      "section": "augmentation"
+    },
+    {
+      "source_id": "A2.SS3.SSS1.p1",
+      "reader_id": "p-69",
+      "section": "vae"
+    },
+    {
+      "source_id": "A2.SS3.SSS1.Px1.p1",
+      "reader_id": "p-70",
+      "section": "vae"
+    },
+    {
+      "source_id": "A2.SS3.SSS1.Px2.p1",
+      "reader_id": "p-71",
+      "section": "vae"
+    },
+    {
+      "source_id": "A2.SS3.SSS2.Px1.p1",
+      "reader_id": "p-72",
+      "section": "batch"
+    },
+    {
+      "source_id": "A2.SS3.SSS2.Px2.p1",
+      "reader_id": "p-73",
+      "section": "batch"
+    },
+    {
+      "source_id": "A2.SS3.SSS2.Px3.p1",
+      "reader_id": "p-74",
+      "section": "batch"
+    },
+    {
+      "source_id": "A2.SS3.SSS2.Px4.p1",
+      "reader_id": "p-75",
+      "section": "batch"
+    },
+    {
+      "source_id": "A2.SS4.SSS1.Px1.p1",
+      "reader_id": "p-76",
+      "section": "architecture"
+    },
+    {
+      "source_id": "A2.SS4.SSS1.Px2.p1",
+      "reader_id": "p-77",
+      "section": "architecture"
+    },
+    {
+      "source_id": "A2.SS4.SSS2.Px1.p1",
+      "reader_id": "p-78",
+      "section": "architecture"
+    },
+    {
+      "source_id": "A2.SS4.SSS2.Px2.p1",
+      "reader_id": "p-79",
+      "section": "architecture"
+    },
+    {
+      "source_id": "A2.SS5.SSS0.Px1.p1",
+      "reader_id": "p-80",
+      "section": "hyperparameters"
+    },
+    {
+      "source_id": "A2.SS5.SSS0.Px2.p1",
+      "reader_id": "p-81",
+      "section": "hyperparameters"
+    }
+  ],
+  "media": [
+    {
+      "id": "F1",
+      "label": "图 1",
+      "page": 1,
+      "crop": [
+        106,
+        163,
+        506,
+        311
+      ],
+      "file": "assets/F1.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/F1.png",
+      "sha256": "3a341c4f70f3f48b13ce7b4d5dcb5f2ca9c98212949abb1b6507c889a714523a"
+    },
+    {
+      "id": "T1",
+      "label": "表 1",
+      "page": 2,
+      "crop": [
+        106,
+        79,
+        507,
+        139
+      ],
+      "file": "assets/T1.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/T1.png",
+      "sha256": "25de8415f662c0b65cff04c749073a6dd91866a22823a8bf703a6f726798a54e"
+    },
+    {
+      "id": "F2",
+      "label": "图 2",
+      "page": 3,
+      "crop": [
+        106,
+        79,
+        506,
+        252
+      ],
+      "file": "assets/F2.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/F2.png",
+      "sha256": "2526392077006d5f0dd9c2fef67d3fee11a9677524069e78bf3729013e9100e3"
+    },
+    {
+      "id": "F3",
+      "label": "图 3",
+      "page": 4,
+      "crop": [
+        106,
+        79,
+        506,
+        158
+      ],
+      "file": "assets/F3.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/F3.png",
+      "sha256": "5d4f03f4e1a98a3f2b245705dab208c7234b0b136f50256ef862ada6392e9a16"
+    },
+    {
+      "id": "T2",
+      "label": "表 2",
+      "page": 8,
+      "crop": [
+        106,
+        248,
+        260,
+        350
+      ],
+      "file": "assets/T2.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/T2.png",
+      "sha256": "c491a63ed9ba057bfe5f8ac8922fd819774bedba8c5aaac1e06c1448b83a503c"
+    },
+    {
+      "id": "F4",
+      "label": "图 4",
+      "page": 6,
+      "crop": [
+        106,
+        347,
+        506,
+        553
+      ],
+      "file": "assets/F4.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/F4.png",
+      "sha256": "6934bc6eb513988b5aafbea349cc086c1f38dc4c6b9ad168c3b6fd9aff12b3bb"
+    },
+    {
+      "id": "T3",
+      "label": "表 3",
+      "page": 8,
+      "crop": [
+        264,
+        248,
+        507,
+        362
+      ],
+      "file": "assets/T3.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/T3.png",
+      "sha256": "066225eb5d65e2268e0a4f54803dc06a59f4cd28e743baf4ee8708d91a1854b1"
+    },
+    {
+      "id": "F5",
+      "label": "图 5",
+      "page": 6,
+      "crop": [
+        106,
+        590,
+        506,
+        684
+      ],
+      "file": "assets/F5.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/F5.png",
+      "sha256": "66a0da233f9ba43549666b817186fa2ff8fe01822367769207cb1f5df52228b1"
+    },
+    {
+      "id": "F6",
+      "label": "图 6",
+      "page": 7,
+      "crop": [
+        106,
+        79,
+        506,
+        172
+      ],
+      "file": "assets/F6.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/F6.png",
+      "sha256": "1fec4e6be3e3c027a72dc5624c485097ad445b4116453d2661ff6a2093e1159a"
+    },
+    {
+      "id": "F8",
+      "label": "图 8",
+      "page": 8,
+      "crop": [
+        106,
+        79,
+        506,
+        201
+      ],
+      "file": "assets/F8.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/F8.png",
+      "sha256": "90cd2d39c74bf9242c7cee22b358e9f065f4eeafa2087fc31548a19d9b3da20d"
+    },
+    {
+      "id": "T4",
+      "label": "表 4",
+      "page": 9,
+      "crop": [
+        323,
+        348,
+        507,
+        402
+      ],
+      "file": "assets/T4.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/T4.png",
+      "sha256": "615ca43e62e9733dbf947515c48fd0b23cfc92f9d1bf5440b01492065290127d"
+    },
+    {
+      "id": "F7",
+      "label": "图 7",
+      "page": 7,
+      "crop": [
+        106,
+        211,
+        506,
+        319
+      ],
+      "file": "assets/F7.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/F7.png",
+      "sha256": "57b8556e0664b8f775d699b67364f2eebaa6a4b727f9dee60a4b6c28f6450dc2"
+    },
+    {
+      "id": "F9",
+      "label": "图 9",
+      "page": 9,
+      "crop": [
+        106,
+        432,
+        506,
+        500
+      ],
+      "file": "assets/F9.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/F9.png",
+      "sha256": "fb5aacf1f571e1dc5a9b1392226a2637b1ee0573262b62ab92eb1254c2524013"
+    },
+    {
+      "id": "TA1",
+      "label": "表 A1",
+      "page": 17,
+      "crop": [
+        106,
+        384,
+        507,
+        444
+      ],
+      "file": "assets/TA1.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA1.png",
+      "sha256": "1d0b45e47ba81485935ec978280415a0395d7e464fc1928bab54ed4de35b6938"
+    },
+    {
+      "id": "FA1",
+      "label": "图 A1",
+      "page": 18,
+      "crop": [
+        106,
+        79,
+        506,
+        564
+      ],
+      "file": "assets/FA1.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA1.png",
+      "sha256": "22ced167811aec570e7c7c5368c79926abaa298735455f406392c4066081f534"
+    },
+    {
+      "id": "FA2",
+      "label": "图 A2",
+      "page": 19,
+      "crop": [
+        106,
+        79,
+        506,
+        285
+      ],
+      "file": "assets/FA2.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA2.png",
+      "sha256": "708eddfeb2ed23a5be99994db6faab91358c7effd544fc3b24c8ae569a97d3df"
+    },
+    {
+      "id": "TA2",
+      "label": "表 A2",
+      "page": 19,
+      "crop": [
+        106,
+        340,
+        507,
+        401
+      ],
+      "file": "assets/TA2.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA2.png",
+      "sha256": "d275853c89ffa46f74e15989397d688346a657ecc6ef68a1f0d106b2b986f2fe"
+    },
+    {
+      "id": "FA3",
+      "label": "图 A3",
+      "page": 19,
+      "crop": [
+        106,
+        432,
+        506,
+        596
+      ],
+      "file": "assets/FA3.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA3.png",
+      "sha256": "ae063b6258a6fd0eecbf494aa4914479a2b222dc4218e1ce40ad69d7fe292452"
+    },
+    {
+      "id": "FA4",
+      "label": "图 A4",
+      "page": 20,
+      "crop": [
+        106,
+        79,
+        506,
+        150
+      ],
+      "file": "assets/FA4.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA4.png",
+      "sha256": "ef6eb30d5444a65ba771be6134048fe64130f0d71c333c7b84967c21b2da658b"
+    },
+    {
+      "id": "FA5",
+      "label": "图 A5",
+      "page": 20,
+      "crop": [
+        106,
+        166,
+        506,
+        263
+      ],
+      "file": "assets/FA5.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA5.png",
+      "sha256": "d52c5801880cd62aa6a9441dea25606e21e2342f55741602d5289a6fbbb69d66"
+    },
+    {
+      "id": "FA6",
+      "label": "图 A6",
+      "page": 20,
+      "crop": [
+        106,
+        280,
+        506,
+        393
+      ],
+      "file": "assets/FA6.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA6.png",
+      "sha256": "d362068f4089e120b079acdd672778cfa182cded5c7166a8a0323e00012e5da3"
+    },
+    {
+      "id": "TA3",
+      "label": "表 A3",
+      "page": 19,
+      "crop": [
+        311,
+        635,
+        507,
+        677
+      ],
+      "file": "assets/TA3.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA3.png",
+      "sha256": "f1c906044f8b50dd5a32138207bdda25225126a906fc9df0da027947c0daed83"
+    },
+    {
+      "id": "TA4",
+      "label": "表 A4",
+      "page": 20,
+      "crop": [
+        106,
+        546,
+        322,
+        615
+      ],
+      "file": "assets/TA4.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA4.png",
+      "sha256": "3545122af1eb341a3ee16e7520b722c0b892722c57fba8db79e7c6428383373b"
+    },
+    {
+      "id": "TA5",
+      "label": "表 A5",
+      "page": 20,
+      "crop": [
+        331,
+        561,
+        507,
+        601
+      ],
+      "file": "assets/TA5.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA5.png",
+      "sha256": "b24a5e871bf5c2d5121abe68e7439d936b41f9cac59f0bc8d2380fb53c6fb922"
+    },
+    {
+      "id": "TA6",
+      "label": "表 A6",
+      "page": 21,
+      "crop": [
+        106,
+        114,
+        507,
+        238
+      ],
+      "file": "assets/TA6.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA6.png",
+      "sha256": "ab9bfbeca2b56e15c8085826b77a7344cd1598a058c20a1e4a0eed51ba338a1f"
+    },
+    {
+      "id": "FA7",
+      "label": "图 A7",
+      "page": 22,
+      "crop": [
+        106,
+        78,
+        506,
+        527
+      ],
+      "file": "assets/FA7.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA7.png",
+      "sha256": "8951b68083ef05b604700f44604f9ebcbcf38f74edfd19c7ce276a83afa11e19"
+    },
+    {
+      "id": "TA7",
+      "label": "表 A7",
+      "page": 21,
+      "crop": [
+        323,
+        278,
+        507,
+        330
+      ],
+      "file": "assets/TA7.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA7.png",
+      "sha256": "28f62912bf4e4cc809db18251e01cf39c870dfdf3978c3193f14e924d648e681"
+    },
+    {
+      "id": "FA8",
+      "label": "图 A8",
+      "page": 23,
+      "crop": [
+        106,
+        79,
+        506,
+        174
+      ],
+      "file": "assets/FA8.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA8.png",
+      "sha256": "29ab5c5484aa67bb316a284d9d988f935fd1a435674f72ba7bfe8a38e5a9534c"
+    },
+    {
+      "id": "TA8",
+      "label": "表 A8",
+      "page": 21,
+      "crop": [
+        343,
+        417,
+        507,
+        512
+      ],
+      "file": "assets/TA8.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA8.png",
+      "sha256": "2859fea7b7937b3a97c53f623741851b4ffce268fdbd01db1c58809adfd88410"
+    },
+    {
+      "id": "FA9",
+      "label": "图 A9",
+      "page": 23,
+      "crop": [
+        106,
+        213,
+        506,
+        299
+      ],
+      "file": "assets/FA9.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA9.png",
+      "sha256": "9946a6bbc665ff76703b89afdbd0d04e657696a801da1f69317fff0c7de5add3"
+    },
+    {
+      "id": "TA9",
+      "label": "表 A9",
+      "page": 21,
+      "crop": [
+        351,
+        558,
+        507,
+        605
+      ],
+      "file": "assets/TA9.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA9.png",
+      "sha256": "7ce5c88ab2129e7bf74514304abd5640712b56470cb3f3e55c1650c77cc00061"
+    },
+    {
+      "id": "FA10",
+      "label": "图 A10",
+      "page": 23,
+      "crop": [
+        106,
+        349,
+        506,
+        445
+      ],
+      "file": "assets/FA10.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA10.png",
+      "sha256": "4d8c693b2adb58143af3cf81e0f816e6a20ff864a05d32a3769bad45766240d8"
+    },
+    {
+      "id": "TA10",
+      "label": "表 A10",
+      "page": 22,
+      "crop": [
+        327,
+        565,
+        507,
+        606
+      ],
+      "file": "assets/TA10.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA10.png",
+      "sha256": "391e7eecaa6f56e39f2f6a1792f43b8b3570c392c06e81e9a84e2f9ed288b17b"
+    },
+    {
+      "id": "FA11",
+      "label": "图 A11",
+      "page": 24,
+      "crop": [
+        106,
+        79,
+        506,
+        164
+      ],
+      "file": "assets/FA11.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA11.png",
+      "sha256": "00973b75ad3875df05edfed1f499d1c52e39a6d1975c701e8bd949741b2a44fd"
+    },
+    {
+      "id": "TA11",
+      "label": "表 A11",
+      "page": 24,
+      "crop": [
+        106,
+        211,
+        507,
+        273
+      ],
+      "file": "assets/TA11.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA11.png",
+      "sha256": "5494ddefa9b3c6555924adbe19865092105a0763cd39c892f90968b83991b252"
+    },
+    {
+      "id": "FA12",
+      "label": "图 A12",
+      "page": 24,
+      "crop": [
+        106,
+        347,
+        506,
+        463
+      ],
+      "file": "assets/FA12.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA12.png",
+      "sha256": "3456d1c6e4ec96ea95d34da142d759c4e4219d404b9f0d11363d3a204b173aa3"
+    },
+    {
+      "id": "TA12",
+      "label": "表 A12",
+      "page": 25,
+      "crop": [
+        106,
+        79,
+        507,
+        151
+      ],
+      "file": "assets/TA12.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA12.png",
+      "sha256": "a0acaca3302601297503f745b7c76868b45ffd8f942dc3bc8184a5cd3d29c24e"
+    },
+    {
+      "id": "TA13",
+      "label": "表 A13",
+      "page": 25,
+      "crop": [
+        106,
+        247,
+        507,
+        348
+      ],
+      "file": "assets/TA13.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA13.png",
+      "sha256": "6538ecdb8040a28a331d8c8d1c82d319739fe3dbf3809cd64608233fbdf73b62"
+    },
+    {
+      "id": "TA14",
+      "label": "表 A14",
+      "page": 26,
+      "crop": [
+        264,
+        75,
+        507,
+        166
+      ],
+      "file": "assets/TA14.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA14.png",
+      "sha256": "120c93152725467c83da71f8c5d392982ef251d6f0be73b8a792a776c94aaacf"
+    },
+    {
+      "id": "TA15",
+      "label": "表 A15",
+      "page": 26,
+      "crop": [
+        106,
+        407,
+        507,
+        532
+      ],
+      "file": "assets/TA15.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA15.png",
+      "sha256": "b7c7a01832ffa4e230f18015fc6c3803ade321ff4fe117e0ae4e7b5b675fb799"
+    },
+    {
+      "id": "FA13",
+      "label": "图 A13",
+      "page": 27,
+      "crop": [
+        106,
+        79,
+        506,
+        277
+      ],
+      "file": "assets/FA13.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA13.png",
+      "sha256": "ad85b0c0ff0ea19dccc581ee16aaeda5809c9b0cbee02796cc921ceb353e677f"
+    },
+    {
+      "id": "FA14",
+      "label": "图 A14",
+      "page": 28,
+      "crop": [
+        106,
+        79,
+        506,
+        163
+      ],
+      "file": "assets/FA14.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA14.png",
+      "sha256": "2d9d04b472dc195da848aa523444e3b4cf00fbf22a31c1529439f6f40761df67"
+    },
+    {
+      "id": "FA15",
+      "label": "图 A15",
+      "page": 28,
+      "crop": [
+        106,
+        309,
+        506,
+        467
+      ],
+      "file": "assets/FA15.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/FA15.png",
+      "sha256": "7b3f9e8807b43572b99a4e1d32777117c363679a55b07a37e01c321df8bcec47"
+    },
+    {
+      "id": "TA16",
+      "label": "表 A16",
+      "page": 29,
+      "crop": [
+        106,
+        167,
+        507,
+        220
+      ],
+      "file": "assets/TA16.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA16.png",
+      "sha256": "9ade843e70e00293d9603c47077176c83c5fcb62e3f01a39a45b002059a08f2f"
+    },
+    {
+      "id": "TA17",
+      "label": "表 A17",
+      "page": 29,
+      "crop": [
+        106,
+        245,
+        507,
+        288
+      ],
+      "file": "assets/TA17.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA17.png",
+      "sha256": "146e97e247d39d592b41c3cf9040fc3bffe0d275548bdc496e72027938976fb4"
+    },
+    {
+      "id": "TA18",
+      "label": "表 A18",
+      "page": 30,
+      "crop": [
+        106,
+        410,
+        507,
+        487
+      ],
+      "file": "assets/TA18.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA18.png",
+      "sha256": "26ca93491901100d40845982602230ff16fa3e486e5b753ba39b5d366bb553d3"
+    },
+    {
+      "id": "TA19",
+      "label": "表 A19",
+      "page": 30,
+      "crop": [
+        106,
+        503,
+        507,
+        568
+      ],
+      "file": "assets/TA19.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA19.png",
+      "sha256": "a09a21c5730b7f743774431f88aef7410f8c1c6222574c1b81583135ae94402c"
+    },
+    {
+      "id": "TA20",
+      "label": "表 A20",
+      "page": 30,
+      "crop": [
+        106,
+        584,
+        507,
+        632
+      ],
+      "file": "assets/TA20.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/fire3d/assets/TA20.png",
+      "sha256": "affbf156f2fb4c196710ec00d37b8f7e1c6eaec51dc25a5680b54a100646de61"
+    }
+  ]
+}

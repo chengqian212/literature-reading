@@ -1,0 +1,4 @@
+__pycache__/
+source/*
+!source/manifest.json
+!source/qa.json
