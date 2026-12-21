@@ -57,3 +57,9 @@ Open `http://localhost:8000/`. To publish on another account, replace the reposi
 PDF title and source hash are recorded in `cadrille/source/manifest.json`. English is extracted from the supplied PDF; line-wrap hyphenation and cross-page paragraphs are normalized, and mathematical layouts are transcribed into readable text. Original figures and tables retain their captions and labels. Some original wording/notation inconsistencies are called out instead of silently corrected.
 
 The original paper, figures, tables and bibliography belong to their respective authors and publishers. This repository is a reading aid and does not claim ownership of those materials or relicense them. Chinese translations and commentary should be checked against the original for formal scholarly use.
+
+## Code Any Shape
+
+[Read online](https://chengqian212.github.io/literature-reading/code-any-shape/) · [Reader and source assets](code-any-shape/README.md)
+
+26-page user-supplied PDF, main text and appendices A–K. Includes 93 English/Chinese paragraph pairs with individual takeaways, 13 figures and 19 tables with detailed analysis, five numbered equations, and all 83 bibliography entries. GitHub-hosted assets with local fallbacks.

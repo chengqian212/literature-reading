@@ -1,0 +1,52 @@
+# Code Any Shape · 双语逐段精读
+
+覆盖 26 页用户提供的 PDF：正文与附录 A–K，共 93 个非空文本段落的英文、中文翻译与独立总结，13 幅图、19 张表的双语图注与详细解析，5 个编号公式及说明，83 条原始参考文献。公式前后的短续句分别保留，空排版段落不计数。
+
+[在线阅读](https://chengqian212.github.io/literature-reading/code-any-shape/) · [本地阅读](index.html) · [原文 PDF](source/paper.pdf)
+
+- 论文：Code Any Shape: Feedforward 3D Program Generation from a Single Image
+- 论文版本：https://arxiv.org/abs/2612.11712v1
+- 官方项目：https://dyfcalid.github.io/code-any-shape/
+- 官方代码：https://github.com/dyfcalid/code-any-shape
+- 目标仓库：https://github.com/chengqian212/literature-reading
+- 目标在线阅读地址：https://chengqian212.github.io/literature-reading/code-any-shape/
+
+## 目录
+
+- `index.html`：完整阅读页，样式与交互内嵌，无外部字体或脚本依赖。
+- `assets/`：32 张原始图表的高清裁剪。
+- `source/paper.pdf`：用户提供的原文。
+- `source/arxiv.html`：同版 HTML 原文，用于保留公式排版。
+- `source/paper-text.txt`：按 PDF 页面提取的文本。
+- `source/extracted.json`：原始段落、表格与图注。
+- `source/coverage.json`：逐段英文、译文、总结、章节与 PDF 页码。
+- `source/manifest.json`：来源、哈希、覆盖记录、裁剪坐标与 GitHub 素材网址。
+- `content.py`：人工编写的译文与段落总结。
+- `media.py`：人工编写的图表译文、解析与裁剪位置。
+- `build.py`：阅读页与素材生成脚本。
+- `verify.py`：内容完整性与桌面、手机浏览器检查。
+- `reader-extra.css`：补充样式。
+- `prepare.py`：原文准备脚本，读取仓库上层用户提供的 PDF。
+
+## 阅读功能
+
+1. 桌面端每段左英文原文、右中文翻译；窄屏逐段上下对应。
+2. 每段配置独立总结，保留章节与原文位置。
+3. 逐张图表解释阅读顺序、图例、坐标、颜色、数据与结论边界；支持点击放大。
+4. 覆盖正文、附录、公式、图注、表格；参考文献保留原文。
+5. 原文、译文与原创分析明确区分。
+6. HTML 的素材使用本仓库 GitHub Raw 绝对链接；样式与交互内嵌，无外部字体或脚本依赖。
+7. 搜索、章节导航、大小字号、隐藏解读、图表放大与打印；原表另提供带双语表头的可搜索数值版。
+8. 内容及桌面、手机浏览器检查已完成；检查截图保留在本地，不提交仓库。
+
+## 素材地址规则
+
+`https://raw.githubusercontent.com/chengqian212/literature-reading/main/code-any-shape/assets/<filename>`
+
+图片与 PDF 均优先使用本仓库 GitHub Raw 绝对链接，网络不可用时图片回退至同目录本地素材。样式、交互内嵌，公式使用原生 MathML。
+
+## 构建和检查
+
+在仓库根目录执行 `python code-any-shape/build.py` 和 `python code-any-shape/verify.py`。需要 Python 3.10+、PyMuPDF、BeautifulSoup4、Pillow；浏览器检查另需 Playwright 与 Chromium。构建复用已有 `tools/style.css` 和 `tools/reader.js`，不修改其他论文。
+
+英文以同版 arXiv HTML 整理，图表由用户 PDF 高清裁剪。部分 HTML 自动交叉引用将表错标为章节，关键位置已依 PDF 校正并记入清单；文献编号沿用 HTML，与 PDF 少数编号顺序有别。所有实验数字为作者报告，未重训或复现。原文与图表版权归原作者，此阅读辅助材料不改变原作品或数据集的许可。
