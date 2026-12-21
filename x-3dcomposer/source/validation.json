@@ -1,0 +1,24 @@
+{
+  "paragraphs": 53,
+  "summaries": 53,
+  "sections": 21,
+  "figures": 11,
+  "images": 12,
+  "tables": 9,
+  "browser": "Chromium",
+  "desktop": "1600×1100",
+  "mobile": "390×844",
+  "javascript_errors": [],
+  "checks": [
+    "asset mapping",
+    "unique anchors",
+    "bilingual columns",
+    "paragraph summaries",
+    "search",
+    "notes toggle",
+    "font toggle",
+    "image dialog",
+    "native image sizing",
+    "mobile overflow"
+  ]
+}

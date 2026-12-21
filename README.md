@@ -1,5 +1,11 @@
 # Literature Reading · 文献阅读
 
+## X-3DComposer
+
+[在线双语解读](https://chengqian212.github.io/literature-reading/x-3dcomposer/) · [素材与构建说明](x-3dcomposer/README.md)
+
+53 段独立英文解读及对应中文翻译，每段附总结；11 幅原图、9 张数值表逐项解析。当前为解读版，全文原文逐段翻译待用户提供 PDF 后补齐。所有嵌入图片采用本仓库 GitHub 原始文件链接。
+
 Minimal, light-theme bilingual research paper readers. Original English on the left, Chinese translation on the right, with section summaries and detailed explanations of every figure and table.
 
 ## Cadrille

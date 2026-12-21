@@ -1,0 +1,7124 @@
+[
+  {
+    "id": "S1.F1",
+    "images": [
+      "fig1_teaser.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "S2.F2",
+    "images": [
+      "fig2_overview.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "S3.F3",
+    "images": [
+      "fig3_readout.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "S3.T1",
+    "images": [],
+    "rows": [
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IndoorMix",
+          "colspan": "5",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FUTURE",
+          "colspan": "5",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Meshes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Layout",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-O \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-O \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-O \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-O \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Single-view input",
+          "colspan": "12",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "MIDI [ 18 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Native",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "57.79",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "58.36",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.241",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "248.30",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "42.69",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "33.28",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "69.73",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.324",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "72.95",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "61.51",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneMaker † [ 39 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "12.86",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "84.27",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.433",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "18.08",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "79.98",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "11.23",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "88.14",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.504",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "22.58",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.61",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "7.29",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "92.98",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.616",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "9.06",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "92.31",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "9.22",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "91.10",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.591",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "21.45",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "88.66",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "SceneGen [ 31 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Native",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "66.07",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "56.08",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.197",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "375.12",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "35.18",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "15.31",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.32",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.474",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "34.53",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "81.08",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneMaker †",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "13.68",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "83.72",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.419",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "20.26",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "79.22",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "10.09",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.37",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.519",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "22.35",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "87.03",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.49",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "92.74",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.597",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "11.40",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "91.19",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "5.24",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "95.58",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.686",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "14.66",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "94.45",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "FIRE3D [ 50 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Native",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "11.40",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.22",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.492",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "19.28",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "87.38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "13.94",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "88.18",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.486",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "29.46",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.39",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneMaker †",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "15.01",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "82.23",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.395",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "22.22",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "77.77",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "15.40",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "83.79",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.454",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "28.05",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "81.26",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "8.95",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "90.91",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.539",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "13.45",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "89.91",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "13.47",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "88.10",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.509",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "24.36",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "86.20",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "SAM 3D [ 5 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Native",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.08",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "93.97",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.590",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "13.13",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "93.11",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "8.11",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "91.73",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.571",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "19.31",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.67",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneMaker †",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "12.99",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "86.00",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.436",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "22.76",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "81.47",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "10.02",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.66",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.519",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "21.46",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "87.41",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3.43",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "97.02",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.702",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "4.86",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "96.34",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "5.51",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "95.14",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.671",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "14.98",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "94.03",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "Multi-view input",
+          "colspan": "12",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "FIRE3D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Native",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.73",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "93.59",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.572",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "16.56",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.30",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "4.42",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "95.29",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.602",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "5.77",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "95.28",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "MV-SAM3D [ 27 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Native",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.35",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.553",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "11.73",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "93.25",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.61",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "98.43",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.747",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "1.49",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "98.55",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "S3.F4",
+    "images": [
+      "fig_qual_genasset_main.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "S4.T2",
+    "images": [],
+    "rows": [
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IndoorMix, single-view",
+          "colspan": "3",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IndoorMix, multi-view",
+          "colspan": "3",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FUTURE, single-view",
+          "colspan": "3",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Method",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Cond.",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Estimated conditions",
+          "colspan": "11",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "FoundationPose [ 49 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "7.51",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.19",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.739",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "62.96",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.96",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.758",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "17.35",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "90.73",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.654",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "PoseGAM [ 4 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "422.10",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "76.77",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.549",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "155.98",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "73.34",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.445",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "188.58",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "68.12",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.452",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "AlignPose [ 32 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}P{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "71.50",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "91.11",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.717",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "none",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "2.67",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "97.42",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.803",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.85",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "99.42",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.867",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "6.67",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "97.53",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.793",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "2.87",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.32",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.783",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.15",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "99.09",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.859",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "11.59",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "93.90",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.698",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "7.53",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.18",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.780",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.12",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.82",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.859",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "10.97",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.05",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.700",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}P{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "75.95",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.31",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.859",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Ground-truth conditions",
+          "colspan": "11",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "FoundationPose",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "2.64",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.97",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.935",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "4.23",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.51",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.905",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "10.62",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.58",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.759",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "PoseGAM",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "439.28",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "76.55",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.567",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "100.07",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "81.24",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.578",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "147.65",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "72.04",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.524",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "AlignPose",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}P{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "8.99",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.27",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.831",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "2.51",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.62",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.822",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.84",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "99.44",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.870",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.03",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.87",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.830",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.95",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "99.13",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.851",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.73",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "99.43",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.873",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5.66",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "97.92",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.832",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}P{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.52",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "99.64",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.877",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "S4.F5",
+    "images": [
+      "fig_qual_cad.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "S4.T3",
+    "images": [],
+    "rows": [
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "One panorama",
+          "colspan": "3",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Two panoramas",
+          "colspan": "3",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Method",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Cond.",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Pano3DComposer [ 37 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "none",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "25.87",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "84.86",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.437",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "14.13",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.48",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.465",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "none",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5.54",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.01",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.702",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "2.04",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.69",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.762",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5.13",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.48",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.714",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "2.01",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "98.64",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.766",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}P",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3.83",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "96.78",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.725",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "S4.F6",
+    "images": [
+      "fig_identity_splith.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "S4.T4",
+    "images": [],
+    "rows": [
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Single-view",
+          "colspan": "3",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Multi-view",
+          "colspan": "3",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Physics",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Variant",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Pen. \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Full model",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "9.49",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "90.77",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.578",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3.92",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.89",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.579",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "7.88",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "w/o object crops",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "11.88",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.56",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.538",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5.06",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.46",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.553",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "w/o identity embeddings",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "72.70",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "71.68",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.367",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "58.82",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "72.89",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.311",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "w/o physics constraints",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "8.49",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "90.92",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.582",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "3.67",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "96.65",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.586",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "10.10",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "w/o grounding head",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "8.86",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "90.98",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.568",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "4.94",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.51",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.555",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "w/o pretrained weights",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "128.84",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "40.74",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.160",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "275.97",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "35.46",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.073",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "S4.T5",
+    "images": [],
+    "rows": [
+      [
+        {
+          "text": "Method",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Time (s) \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Mem. (GB) \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "FoundationPose [ 49 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "7.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "4.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "PoseGAM [ 4 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "15.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "SceneMaker [ 39 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "13.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Ours",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.91",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "5.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A2.T6",
+    "images": [],
+    "rows": [
+      [
+        {
+          "text": "Source",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Type",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Scenes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Share",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "3D-FRONT",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "synthetic, multi-view",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "17,814",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "42.3%",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "InternScenes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "synthetic (from real scans), multi-view",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6,030",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "9.2%",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "SAGE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "synthetic, multi-view",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1,908",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5.5%",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "MolmoSpaces",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "synthetic, multi-view",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1,238",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.4%",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "HSSD",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "synthetic, multi-view",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "919",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.4%",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "SceneSmith",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "synthetic, multi-view",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "290",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3.7%",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "ScanNet++",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "real, multi-view",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "222",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "8.0%",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "3D-FUTURE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "synthetic, single-view",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "13,776",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "11.0%",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Pix3D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "real, single-view",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5,829",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "7.4%",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A3.T7",
+    "images": [],
+    "rows": [
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Native",
+          "colspan": "2",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneMaker † [ 39 ]",
+          "colspan": "2",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Ours",
+          "colspan": "2",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Meshes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Dataset",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "#Scenes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Single-view input",
+          "colspan": "9",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "MIDI [ 18 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "InternScenes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "57.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.232",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "82.0",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.398",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.553",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "MolmoSpaces",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "41.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.120",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "84.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.306",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.561",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SAGE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "58.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.227",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.448",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.599",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneSmith",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "67.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.293",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.414",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.658",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "ScanNet++",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "55.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.248",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "75.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.416",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "86.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.566",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FRONT",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "146",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "61.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.263",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.481",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "93.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.651",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FUTURE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "134",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "69.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.324",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "88.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.504",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "91.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.591",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "SceneGen [ 31 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "InternScenes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "54.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.156",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "83.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.370",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "90.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.507",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "MolmoSpaces",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "37.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.090",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "83.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.311",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.493",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SAGE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "56.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.177",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.431",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.611",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneSmith",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "58.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.211",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "83.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.411",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.587",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "ScanNet++",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "49.0",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.197",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "75.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.425",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.4",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.561",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FRONT",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "146",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "61.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.237",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "84.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.457",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.652",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FUTURE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "134",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.474",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.4",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.519",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.686",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "FIRE3D [ 50 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "InternScenes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "88.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.472",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "82.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.381",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.500",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "MolmoSpaces",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.4",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.420",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "81.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.283",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.483",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SAGE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "90.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.492",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.401",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.542",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneSmith",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.0",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.539",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "83.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.384",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.567",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "ScanNet++",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "84.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.503",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "76.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.415",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "86.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.548",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FRONT",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "141",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "88.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.502",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "82.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.427",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "90.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.555",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FUTURE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "131",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "88.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.486",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "83.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.454",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "88.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.509",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "SAM 3D [ 5 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "InternScenes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.4",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.573",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "84.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.396",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.643",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "MolmoSpaces",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.536",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.323",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "99.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.684",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SAGE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.596",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "91.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.451",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.684",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneSmith",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.663",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.421",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.779",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "ScanNet++",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.551",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "79.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.438",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "93.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.655",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FRONT",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "146",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.597",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "87.0",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.476",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.717",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FUTURE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "134",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "91.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.571",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.519",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.671",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "Multi-view input",
+          "colspan": "9",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "FIRE3D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "InternScenes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.611",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.0",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.638",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "MolmoSpaces",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.502",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.510",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SAGE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.636",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.630",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneSmith",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.685",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.3",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.697",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "ScanNet++",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "26",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "85.5",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.459",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "91.0",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.551",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FRONT",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "26",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.500",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.587",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "MV-SAM3D [ 27 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "InternScenes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "93.7",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.554",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.757",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "MolmoSpaces",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.543",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "99.0",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.682",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SAGE",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.0",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.590",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "99.0",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.779",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "SceneSmith",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.646",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "99.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.818",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "ScanNet++",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "26",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "90.4",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.456",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.686",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FRONT",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "26",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "93.6",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.504",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.9",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.764",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A3.T8",
+    "images": [],
+    "rows": [
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IndoorMix",
+          "colspan": "5",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3D-FUTURE",
+          "colspan": "5",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Meshes",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Cond.",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-O \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-O \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-O \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-O \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "Single-view input",
+          "colspan": "12",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "MIDI [ 18 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "none",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "7.29",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.98",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.616",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "9.06",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.31",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "9.22",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "91.10",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.591",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "21.45",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "88.66",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "7.14",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "93.05",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.620",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "8.40",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "92.53",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "8.71",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "91.84",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.598",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "20.55",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "89.69",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "SceneGen [ 31 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "none",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.49",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "92.74",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.597",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "11.40",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "91.19",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5.24",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "95.58",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.686",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "14.66",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.45",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "6.71",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "92.95",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.601",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "10.84",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "91.55",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "5.27",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.75",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.681",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "14.00",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "94.55",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "FIRE3D [ 50 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "none",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "8.95",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "90.91",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.539",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "13.45",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "89.91",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "13.47",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "88.10",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.509",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "24.36",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "86.20",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "8.95",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "90.54",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.544",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "10.94",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "89.77",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "13.73",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "88.47",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.513",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "24.69",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "86.54",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "SAM 3D [ 5 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "none",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3.43",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.02",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.702",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "4.86",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.34",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5.51",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.14",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.671",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "14.98",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "94.03",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3.17",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "97.15",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.702",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "3.86",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "96.56",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "5.03",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "95.88",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.675",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "14.35",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "94.83",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        }
+      ],
+      [
+        {
+          "text": "Multi-view input",
+          "colspan": "12",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "FIRE3D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "none",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "4.42",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.29",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.602",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "5.77",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "95.28",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "4.40",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "95.38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.608",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "5.66",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "95.38",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "MV-SAM3D [ 27 ]",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "none",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.61",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.43",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.747",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "1.49",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "98.55",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "K{+}D",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.61",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.44",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.742",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.51",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.57",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "–",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A3.T9",
+    "images": [],
+    "rows": [
+      [
+        {
+          "text": "(a) S ( M=4 )",
+          "colspan": "5",
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "(b) M ( S=4 )",
+          "colspan": "5",
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "S",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Time (s)",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "M",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "CD-S \\downarrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "F-S \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "IoU-B \\uparrow",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "Time (s)",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "4.93",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "96.25",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.789",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.47",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "2.63",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "97.90",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.835",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.25",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "2.79",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.32",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.847",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.50",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.39",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "98.97",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.867",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.34",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.58",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "99.01",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.873",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.54",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.58",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "99.01",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.873",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.54",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ],
+      [
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "0.95",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "99.44",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.886",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.65",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        },
+        {
+          "text": "1.10",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "99.28",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.884",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": true
+        },
+        {
+          "text": "0.90",
+          "colspan": 1,
+          "rowspan": 1,
+          "bold": false
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A3.F7",
+    "images": [
+      "fig_qual_genasset_supp.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "A3.F8",
+    "images": [
+      "fig_qual_cad_supp.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "A3.F9",
+    "images": [
+      "fig_pano_a.png",
+      "fig_pano_b.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "A3.F10",
+    "images": [
+      "fig_generic_real.png"
+    ],
+    "rows": []
+  },
+  {
+    "id": "A3.F11",
+    "images": [
+      "fig_failure.png"
+    ],
+    "rows": []
+  }
+]

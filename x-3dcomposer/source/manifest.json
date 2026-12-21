@@ -1,0 +1,76 @@
+{
+  "title": "X-3DComposer: Feed-Forward 3D Scene Composition with Any Assets from Any Views",
+  "arxiv": "2611.32491v1",
+  "source": "https://arxiv.org/html/2611.32491v1",
+  "reader_type": "independently authored English explanation with Chinese translation; not full paper translation",
+  "full_translation_pending": "User-provided PDF required",
+  "sections": 21,
+  "bilingual_paragraphs": 53,
+  "paragraph_summaries": 53,
+  "figures": 11,
+  "images": 12,
+  "tables": 9,
+  "asset_base": "https://raw.githubusercontent.com/chengqian212/literature-reading/main/x-3dcomposer/",
+  "assets": [
+    {
+      "file": "assets/fig1_teaser.png",
+      "sha256": "a116c2325b20daf63fd87f97805d793a0042e433af9cef5007ca3ad0e0846b2f",
+      "bytes": 108280
+    },
+    {
+      "file": "assets/fig2_overview.png",
+      "sha256": "e7d78e484d6be72365471eca14c17692443ad331892d1ec26869dec9ea74934c",
+      "bytes": 272777
+    },
+    {
+      "file": "assets/fig3_readout.png",
+      "sha256": "650af0eb26d329b25984e23543c277e77e0a0bd0677512c463b3ae89d21f708c",
+      "bytes": 137043
+    },
+    {
+      "file": "assets/fig_failure.png",
+      "sha256": "cc443c1c477a5eb73c7a450534c7e43df68a7f6d5b5ce77e9def4c67f5042fd8",
+      "bytes": 219419
+    },
+    {
+      "file": "assets/fig_generic_real.png",
+      "sha256": "1fc81fae61db5eda028310532b4dfd50d494c9a510fb0f44d83fcb3e56a8f111",
+      "bytes": 660568
+    },
+    {
+      "file": "assets/fig_identity_splith.png",
+      "sha256": "8245f5e27c26533185c7b3443ce51474a3e809f57302350b5c3e4b7d82ca06ab",
+      "bytes": 254549
+    },
+    {
+      "file": "assets/fig_pano_a.png",
+      "sha256": "050e55bb55ced8293fe5248a076253012955cf22669e9c6d7227d5ca61e026e5",
+      "bytes": 206678
+    },
+    {
+      "file": "assets/fig_pano_b.png",
+      "sha256": "902891e39fdbcd4582fd5c753c4585ea1f2e08d69121e93f0adad6963b86061c",
+      "bytes": 98670
+    },
+    {
+      "file": "assets/fig_qual_cad.png",
+      "sha256": "0be27a2e76a8f46cff0370bbb2b7b7b799bfb4320afe3c9449651c9d3955fdcf",
+      "bytes": 305421
+    },
+    {
+      "file": "assets/fig_qual_cad_supp.png",
+      "sha256": "c31c773082bf88eb73219cae4c8010c80ff8acdd5d7ed15da31108d6125a85a0",
+      "bytes": 404306
+    },
+    {
+      "file": "assets/fig_qual_genasset_main.png",
+      "sha256": "a17bba453eb4fb2e3f5634cbc1fd159bc5e63104dd4f7c24f546761bc51566fa",
+      "bytes": 549685
+    },
+    {
+      "file": "assets/fig_qual_genasset_supp.png",
+      "sha256": "dd160f13cd9178cbdb7988ab4dd47c3e0e1a24a355cfcccb67bcf539e97826bc",
+      "bytes": 802766
+    }
+  ]
+}
