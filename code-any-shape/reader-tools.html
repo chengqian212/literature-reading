@@ -30,7 +30,7 @@
     <form id="chat-form" class="chat-form">
       <div id="quote-box" class="quote-box" hidden><div><strong>选中文字</strong><button id="quote-clear" type="button">移除</button></div><blockquote id="quote-text"></blockquote></div>
       <label for="chat-context">论文上下文</label><select id="chat-context"><option value="related">自动检索相关段落（推荐）</option><option value="section">当前章节</option><option value="quote">仅选中文字</option></select>
-      <label for="chat-question">你的问题</label><textarea id="chat-question" rows="3" placeholder="选中一段文字点“问 AI”，或直接提问。例如：几何奖励为什么比执行奖励重要？" required></textarea>
+      <label for="chat-question">你的问题</label><textarea id="chat-question" rows="3" placeholder="输入问题，Enter 发送，Shift+Enter 换行。也可选中文字后点“问 AI”。" required></textarea>
       <details class="context-preview"><summary id="context-label">查看将发送的论文内容</summary><pre id="context-preview"></pre></details>
       <div class="reader-input-row"><button id="chat-send" type="submit">发送</button><button id="chat-stop" type="button" disabled>停止</button><button id="chat-clear" type="button">清空对话</button></div>
       <p id="chat-state" class="reader-help" role="status">支持连续追问。对话与标记仅保存在此浏览器，可随时清除。</p>

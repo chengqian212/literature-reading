@@ -400,7 +400,7 @@
       if(error.name!=='AbortError')$('api-settings').open=true;
     }finally{clearTimeout(timer);controller=null;busyState(false);persistChat();renderChat();updatePreview();}
   });
-  $('chat-question').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();$('chat-form').requestSubmit();}});
+  $('chat-question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('chat-form').requestSubmit();}});
   $('chat-stop').addEventListener('click',()=>controller?.abort());
   $('chat-clear').addEventListener('click',()=>{if(busy)return;history=[];persistChat();renderChat();$('chat-state').textContent='对话已清空。';});
   paintMarks();renderChat();updatePreview();
