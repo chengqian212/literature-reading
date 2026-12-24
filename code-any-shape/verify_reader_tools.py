@@ -19,22 +19,33 @@ class MockAPI(BaseHTTPRequestHandler):
     def do_POST(self):
         body=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
         calls.append({'body':body,'auth':self.headers.get('Authorization')})
-        if state['mode']=='error':
+        mode=state['mode']
+        if mode=='error':
             self.send_response(401);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"error":{"message":"mock unauthorized"}}');return
+        if mode in {'wrapped','envelope-error'}:
+            payload={'code':200,'data':{'choices':[{'message':{'content':[{'type':'output_text','text':'包装响应正文 [P029]'}]},'finish_reason':'stop'}]}} if mode=='wrapped' else {'code':'model_unavailable','message':'mock model unavailable'}
+            self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(payload,ensure_ascii=False).encode());return
         if not body.get('stream'):
             self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers()
             self.wfile.write(json.dumps({'choices':[{'message':{'content':'非流式回答 [P029]'}}]},ensure_ascii=False).encode());return
-        self.send_response(200);self.send_header('Content-Type','text/event-stream');self.end_headers()
+        self.send_response(200);self.send_header('Content-Type','application/json' if mode=='wrong-type' else 'text/event-stream');self.end_headers()
         chunks=['几何奖励','检查形状是否正确。','见 [P029]。','<img src=x onerror=alert(1)>']
-        if state['mode']=='slow':chunks=['逐步生成…']*40
+        if mode=='slow':chunks=['逐步生成…']*40
+        if mode in {'reasoning','reasoning-only','filter'}:chunks=['最终正文 [P029]'] if mode=='reasoning' else []
         try:
+            if mode in {'reasoning','reasoning-only'}:
+                reasoning={'model':body['model'],'choices':[{'delta':{'reasoning_content':'内部推理样本，不应显示或落盘。'},'finish_reason':None}]}
+                self.wfile.write(('data: '+json.dumps(reasoning,ensure_ascii=False)+'\n\n').encode());self.wfile.flush()
             for text in chunks:
                 data=('data: '+json.dumps({'choices':[{'delta':{'content':text},'finish_reason':None}]},ensure_ascii=False)+'\r\n\r\n').encode()
                 # Split UTF-8 and CRLF boundaries across writes.
                 for i in range(0,len(data),7):self.wfile.write(data[i:i+7]);self.wfile.flush();time.sleep(.002)
-                time.sleep(.12 if state['mode']=='slow' else .04)
-            if state['mode']!='truncated':
-                self.wfile.write(b'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n');self.wfile.flush()
+                time.sleep(.12 if mode=='slow' else .04)
+            if mode!='truncated':
+                reason='length' if mode in {'reasoning-only','limited'} else 'content_filter' if mode=='filter' else 'stop'
+                payload={'choices':[{'delta':{},'finish_reason':reason}]}
+                if mode=='reasoning-only':payload['usage']={'completion_tokens':2048,'completion_tokens_details':{'reasoning_tokens':2048}}
+                self.wfile.write(('data: '+json.dumps(payload)+'\n\ndata: [DONE]\n\n').encode());self.wfile.flush()
         except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError):pass
 
 mock=ThreadingHTTPServer(('127.0.0.1',0),MockAPI)
@@ -144,6 +155,35 @@ try:
         page.locator('#chat-stop').click();expect(page.locator('#chat-state')).to_contain_text('已停止')
         state['mode']='truncated';page.locator('#chat-question').fill('测试断线');page.locator('#chat-send').click()
         expect(page.locator('#chat-state')).to_contain_text('提前结束',timeout=20000)
+        state['mode']='wrapped';page.locator('#chat-question').fill('测试网关包装');page.locator('#chat-question').press('Enter')
+        expect(page.locator('#chat-state')).to_contain_text('回答完成',timeout=20000)
+        expect(page.locator('.chat-message.assistant').last).to_contain_text('包装响应正文')
+        state['mode']='wrong-type';page.locator('#chat-question').fill('测试误标响应头');page.locator('#chat-question').press('Enter')
+        expect(page.locator('#chat-state')).to_contain_text('回答完成',timeout=20000)
+        # Kimi K3.2 requires a distinct token parameter, effort and full assistant history.
+        page.locator('#api-settings').evaluate('(e)=>e.open=true')
+        page.locator('#api-model').fill('kimi-k3.2-flash')
+        state['mode']='reasoning';page.locator('#chat-question').fill('Kimi 测试');page.locator('#chat-question').press('Enter')
+        expect(page.locator('#chat-state')).to_contain_text('回答完成',timeout=20000)
+        expect(page.locator('.chat-message.assistant').last).to_contain_text('最终正文')
+        request=calls[-1]['body'];assert request['reasoning_effort']=='low' and request['max_completion_tokens']==16384 and 'max_tokens' not in request
+        assert len(request['messages'])==2,'A new Kimi model must not inherit incomplete reconstructed messages'
+        assert '内部推理样本' not in page.evaluate('JSON.stringify(localStorage)'),'Reasoning must stay out of local storage'
+        page.locator('#chat-question').fill('Kimi 继续');page.locator('#chat-question').press('Enter')
+        expect(page.locator('#chat-state')).to_contain_text('回答完成',timeout=20000)
+        assert calls[-1]['body']['messages'][2]['reasoning_content']=='内部推理样本，不应显示或落盘。'
+        assert calls[-1]['body']['messages'][2]['content']=='最终正文 [P029]'
+        state['mode']='reasoning-only';page.locator('#chat-question').fill('测试推理耗尽');page.locator('#chat-question').press('Enter')
+        expect(page.locator('#chat-state')).to_contain_text('预算已用于推理',timeout=20000)
+        expect(page.locator('#chat-diagnostics-text')).to_contain_text('length')
+        expect(page.locator('.chat-message.assistant').last).not_to_contain_text('内部推理样本')
+        state['mode']='limited';page.locator('#chat-question').fill('测试截断正文');page.locator('#chat-question').press('Enter')
+        expect(page.locator('#chat-state')).to_contain_text('达到输出上限',timeout=20000)
+        expect(page.locator('.chat-message.assistant').last).to_contain_text('几何奖励')
+        state['mode']='filter';page.locator('#chat-question').fill('测试过滤');page.locator('#chat-question').press('Enter')
+        expect(page.locator('#chat-state')).to_contain_text('内容过滤',timeout=20000)
+        state['mode']='envelope-error';page.locator('#chat-question').fill('测试网关报错');page.locator('#chat-question').press('Enter')
+        expect(page.locator('#chat-state')).to_contain_text('mock model unavailable',timeout=20000)
         page.set_viewport_size({'width':390,'height':844});page.screenshot(path=str(out/'ai-panel-mobile.png'))
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         assert not errors,errors
@@ -162,6 +202,6 @@ try:
     except urllib.error.HTTPError as e:assert e.code==403
     try:original_validate('https://127.0.0.1/v1/models');raise AssertionError('Private upstream accepted')
     except ValueError:pass
-    print('PASS: yellow highlights, reload, export/import, default key privacy, model list, real streamed UTF-8/SSE relay, citations, safe rendering, follow-ups, JSON fallback, errors, stop, truncated stream, mobile and origin checks.')
+    print('PASS: annotations, key privacy, Enter/IME, streaming/JSON/wrappers, Kimi K3.2 token+effort profile, full assistant follow-ups, private in-memory reasoning, empty/length/filter diagnostics, errors/stop, mobile and origin checks.')
 finally:
     for service in [mock,server]:service.shutdown();service.server_close()

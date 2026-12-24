@@ -22,6 +22,8 @@
         <label for="api-base">API Base URL 或完整 Chat Completions 地址</label><input id="api-base" type="url" autocomplete="off" spellcheck="false" value="https://open.bohrium.com/openapi/model-gateway/v1">
         <label for="api-auth">鉴权方式</label><select id="api-auth"><option value="bearer">Authorization: Bearer（默认）</option><option value="api-key">api-key 请求头</option><option value="x-api-key">x-api-key 请求头</option><option value="none">不使用鉴权（本地服务）</option></select>
         <label class="reader-checkbox"><input id="api-stream" type="checkbox" checked>流式回答（边生成边显示）</label>
+        <label for="api-budget">输出预算（含模型推理）</label><select id="api-budget"><option value="4096">4,096 tokens</option><option value="8192" selected>8,192 tokens</option><option value="16384">16,384 tokens（Kimi 推荐）</option><option value="32768">32,768 tokens</option></select>
+        <label for="api-reasoning">推理强度</label><select id="api-reasoning"><option value="auto">自动（Kimi K3.2 使用 low）</option><option value="low">low · 日常问答</option><option value="medium">medium</option><option value="high">high</option><option value="xhigh">xhigh</option><option value="max">max · 最多推理</option></select>
         <p class="reader-help">Bohrium 需本地连接服务。先双击 <code>start-reader.cmd</code>，或<a href="http://127.0.0.1:8765/code-any-shape/" target="_blank" rel="noreferrer">打开本地阅读页 ↗</a>。</p>
         <p class="reader-help">发送时，问题、所选论文内容及最近对话会交给配置的 API。Key 默认仅保留在本次页面内存中。</p>
       </details>
@@ -34,6 +36,7 @@
       <details class="context-preview"><summary id="context-label">查看将发送的论文内容</summary><pre id="context-preview"></pre></details>
       <div class="reader-input-row"><button id="chat-send" type="submit">发送</button><button id="chat-stop" type="button" disabled>停止</button><button id="chat-clear" type="button">清空对话</button></div>
       <p id="chat-state" class="reader-help" role="status">支持连续追问。对话与标记仅保存在此浏览器，可随时清除。</p>
+      <details id="chat-diagnostics" class="context-preview" hidden><summary>本次响应信息</summary><pre id="chat-diagnostics-text"></pre></details>
     </form>
   </section>
   <section id="marks-pane" class="reader-pane" role="tabpanel" aria-labelledby="marks-tab" hidden>
