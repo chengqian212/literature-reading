@@ -45,7 +45,25 @@
 
 图片与 PDF 均优先使用本仓库 GitHub Raw 绝对链接，网络不可用时图片回退至同目录本地素材。样式、交互内嵌，公式使用原生 MathML。
 
-## 构建和检查
+## 黄色标记与 Bohrium 实时问答
+
+选中英文、中文或解读文字后，浮动工具栏可“黄色标记”或“问 AI”。高亮在当前浏览器自动保存，支持定位、删除和 JSON 导入导出。快捷键 Ctrl+Shift+H 可标记选文；问答输入框用 Ctrl+Enter 发送。在线网址、本地文件、本地服务属于不同存储来源，需通过导出导入迁移标记。
+
+问答默认网关为 `https://open.bohrium.com/openapi/model-gateway/v1`，使用 `Authorization: Bearer`。网关对 GitHub 网页的浏览器预检实测返回 403，因此默认采用本地连接服务：
+
+1. 双击本目录中的 `start-reader.cmd`（Windows，需要已有 Python），会在后台启动服务并打开本地阅读页。
+2. 或运行 `python code-any-shape/serve.py --open`，打开 `http://127.0.0.1:8765/code-any-shape/`。
+3. 在阅读页的“AI 问答 → API 设置”填写自己的 Bohrium AccessKey，点击“获取模型”或手动填写模型 ID，保存后提问。
+
+本地服务仅绑定 `127.0.0.1`，支持流式转发，不存储或记录密钥。启动器重复运行会打开已有服务。使用终端启动时可 Ctrl+C 停止。若端口被其他程序占用，可加 `--port 8766`，本地页会使用当前服务端口。
+
+API Key 默认仅留在页面内存，刷新需重填；只有主动勾选“将 Key 保存在此浏览器”才写入本机浏览器存储，可点“清除 Key”删除。不要把真实 Key 放进源文件或 GitHub。对话记录和高亮保存在浏览器，标记导出不包含 Key。
+
+问答支持选文、自动检索相关段落及图表文字、当前章节三种上下文方式；发送前可展开查看附带的论文内容。支持连续追问、流式 / 非流式、停止生成、错误重试与可点击出处。图像像素不发送给模型，图表问题使用双语图注、数值表和解读作为依据。问题、上下文及最近对话将发送到用户配置的网关，可能消耗该账户 API 额度。
+
+`reader-tools.html`、`reader-tools.css`、`reader-tools.js` 在构建时内嵌进 HTML。`serve.py` 仅用 Python 标准库。`verify_reader_tools.py` 用本地模拟 API 验证持久化、模型列表、跨字节 UTF-8 / SSE 流、连续追问、停止、错误、断流、手机排版及转发来源限制；不使用真实 Key、不产生模型费用。对实际 Bohrium 已核对无密钥鉴权响应和 CORS，真实授权问答需用户在页面输入 Key 后使用。
+
+## 重建命令
 
 在仓库根目录执行 `python code-any-shape/build.py` 和 `python code-any-shape/verify.py`。需要 Python 3.10+、PyMuPDF、BeautifulSoup4、Pillow；浏览器检查另需 Playwright 与 Chromium。构建复用已有 `tools/style.css` 和 `tools/reader.js`，不修改其他论文。
 
