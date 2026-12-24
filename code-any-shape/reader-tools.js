@@ -199,6 +199,17 @@
   $('api-stream').checked=config.stream!==false;
   $('api-remember-key').checked=config.rememberKey===true;
   if(config.rememberKey && typeof config.key==='string')$('api-key').value=config.key;
+  function apiReady(){return Boolean($('api-model').value.trim() && ($('api-key').value.trim() || $('api-auth').value==='none'));}
+  function refreshApiSummary(){
+    const ready=apiReady(),model=$('api-model').value.trim();
+    $('api-summary-text').textContent=ready?'API 已设置 · '+model:'API 设置';
+    $('api-summary-text').title=ready?model:'';
+    $('api-summary-action').textContent=$('api-settings').open?'收起':ready?'修改':'展开';
+  }
+  $('api-settings').addEventListener('toggle',refreshApiSummary);
+  $('api-settings').open=!apiReady();
+  ['api-model','api-key','api-auth'].forEach(id=>$(id).addEventListener('input',refreshApiSummary));
+  refreshApiSummary();
   function persistConfig() {
     const remember=$('api-remember-key').checked;
     const value={base:$('api-base').value.trim(),model:$('api-model').value.trim(),auth:$('api-auth').value,stream:$('api-stream').checked,rememberKey:remember,connection:$('api-connection').value};
@@ -242,10 +253,22 @@
     const common={401:'Key 无效或未授权',403:'无访问权限或网关拒绝此来源',404:'接口地址或模型不存在',429:'请求限流或额度不足'};
     return new Error('API '+response.status+'：'+(common[response.status]||'请求失败')+(detail?'。'+safeError(detail):''));
   }
-  $('api-save').addEventListener('click',()=>{try{endpoint('chat');if(persistConfig()){$('api-state').textContent='设置已保存。'+($('api-remember-key').checked?' Key 已保存在此浏览器。':' Key 仅留在本次页面内存中。');toast('API 设置已保存。');}}catch(e){$('api-state').textContent=errorText(e);}});
+  $('api-save').addEventListener('click',async()=>{
+    const button=$('api-save');button.disabled=true;
+    try{
+      endpoint('chat');headers();
+      if(!$('api-model').value.trim() && !await loadModels())return;
+      if(persistConfig()){
+        $('api-state').textContent='设置已保存。';$('api-settings').open=false;refreshApiSummary();
+        $('chat-question').focus({preventScroll:true});toast('已保存，API 设置已收起。');
+      }
+    }catch(e){$('api-settings').open=true;$('api-state').textContent=errorText(e);}
+    finally{button.disabled=false;}
+  });
+  $('api-key').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('api-save').click();}});
   $('api-remember-key').addEventListener('change',persistConfig);
-  $('api-forget-key').addEventListener('click',()=>{$('api-key').value='';$('api-remember-key').checked=false;persistConfig();$('api-state').textContent='已清除内存及浏览器保存的 Key。';});
-  $('api-load-models').addEventListener('click',async()=>{
+  $('api-forget-key').addEventListener('click',()=>{$('api-key').value='';$('api-remember-key').checked=false;persistConfig();$('api-settings').open=true;refreshApiSummary();$('api-state').textContent='已清除内存及浏览器保存的 Key。';});
+  async function loadModels(){
     const button=$('api-load-models');button.disabled=true;$('api-state').textContent='正在获取模型列表…';
     const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),30000);
     try {
@@ -258,9 +281,11 @@
       $('api-model-list').replaceChildren(...names.map(name=>{const o=document.createElement('option');o.value=name;return o;}));
       if(!$('api-model').value)$('api-model').value=names[0];
       persistConfig();$('api-state').textContent='已连接，获取 '+names.length+' 个模型。点击模型输入框选择或手动填写。';
-    }catch(e){$('api-state').textContent=e.name==='AbortError'?'获取模型超时，可重试或手动填写模型 ID。':errorText(e)+' 若网关未开放 /models，可直接手动填写模型 ID。';}
+      refreshApiSummary();return true;
+    }catch(e){$('api-settings').open=true;$('api-state').textContent=e.name==='AbortError'?'获取模型超时，可重试或手动填写模型 ID。':errorText(e)+' 若网关未开放 /models，可直接手动填写模型 ID。';return false;}
     finally{clearTimeout(timer);button.disabled=false;}
-  });
+  }
+  $('api-load-models').addEventListener('click',loadModels);
   function setQuote(text) { quoted=String(text||'').slice(0,18000);$('quote-box').hidden=!quoted;$('quote-text').textContent=quoted;updatePreview(); }
   $('quote-clear').addEventListener('click',()=>setQuote(''));
   const corpus=[...document.querySelectorAll('main .paragraph-block,main figure')].map(node=>({id:node.id,node,section:node.closest('.paper-section'),text:(node.matches('figure')?[...node.querySelectorAll('figcaption,.figure-notes,.native-table table')].map(el=>el.textContent.trim()).join('\n'):node.innerText).trim()}));

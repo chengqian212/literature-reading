@@ -10,21 +10,21 @@
   </div>
   <section id="chat-pane" class="reader-pane" role="tabpanel" aria-labelledby="chat-tab">
     <details id="api-settings" class="api-settings" open>
-      <summary>API 设置 · Bohrium / OpenAI 兼容接口</summary>
-      <p class="reader-help">填写自己的 Key 和模型 ID。问题、选文、所选论文上下文及最近对话仅在点击发送时交给下方配置的 API。</p>
-      <label for="api-connection">连接方式</label><select id="api-connection"><option value="local">本地连接服务（Bohrium 推荐）</option><option value="direct">浏览器直连（API 须支持跨域）</option></select>
-      <p class="reader-help">Bohrium 的浏览器跨域预检受限。先双击文件夹内的 <code>start-reader.cmd</code>，再从自动打开的本地阅读页提问。<a href="http://127.0.0.1:8765/code-any-shape/" target="_blank" rel="noreferrer">打开本地阅读页 ↗</a></p>
-      <label for="api-base">API Base URL 或完整 Chat Completions 地址</label>
-      <input id="api-base" type="url" autocomplete="off" spellcheck="false" value="https://open.bohrium.com/openapi/model-gateway/v1">
+      <summary><span id="api-summary-text">API 设置</span><span id="api-summary-action" class="api-summary-action">收起</span></summary>
       <label for="api-key">API Key</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="在此填写，不会写入网页或 GitHub">
       <label class="reader-checkbox"><input id="api-remember-key" type="checkbox">将 Key 保存在此浏览器（仅个人设备）</label>
-      <label for="api-auth">鉴权方式</label><select id="api-auth"><option value="bearer">Authorization: Bearer（默认）</option><option value="api-key">api-key 请求头</option><option value="x-api-key">x-api-key 请求头</option><option value="none">不使用鉴权（本地服务）</option></select>
       <label for="api-model">模型 ID</label><div class="reader-input-row"><input id="api-model" type="text" list="api-model-list" autocomplete="off" placeholder="获取模型后选择，或手动填写"><button id="api-load-models" type="button">获取模型</button></div>
       <datalist id="api-model-list"></datalist>
-      <label class="reader-checkbox"><input id="api-stream" type="checkbox" checked>流式回答（边生成边显示）</label>
-      <div class="reader-input-row"><button id="api-save" type="button">保存设置</button><button id="api-forget-key" type="button">清除 Key</button></div>
-      <p id="api-state" class="reader-help" role="status">默认地址已设为你的 Bohrium 网关；请填写模型和 Key。</p>
-      <p class="reader-help">在线页也可连接已启动的本地服务；若浏览器限制本地网络访问，请直接使用上面的本地阅读页。转发过程不保存 Key。</p>
+      <div class="reader-input-row"><button id="api-save" type="button">保存并收起</button><button id="api-forget-key" type="button">清除 Key</button></div>
+      <p id="api-state" class="reader-help" role="status">已预设 Bohrium。填写 Key 后保存，会自动获取模型并收起。</p>
+      <details id="api-advanced" class="api-advanced"><summary>高级设置与连接说明</summary>
+        <label for="api-connection">连接方式</label><select id="api-connection"><option value="local">本地连接服务（Bohrium 推荐）</option><option value="direct">浏览器直连（API 须支持跨域）</option></select>
+        <label for="api-base">API Base URL 或完整 Chat Completions 地址</label><input id="api-base" type="url" autocomplete="off" spellcheck="false" value="https://open.bohrium.com/openapi/model-gateway/v1">
+        <label for="api-auth">鉴权方式</label><select id="api-auth"><option value="bearer">Authorization: Bearer（默认）</option><option value="api-key">api-key 请求头</option><option value="x-api-key">x-api-key 请求头</option><option value="none">不使用鉴权（本地服务）</option></select>
+        <label class="reader-checkbox"><input id="api-stream" type="checkbox" checked>流式回答（边生成边显示）</label>
+        <p class="reader-help">Bohrium 需本地连接服务。先双击 <code>start-reader.cmd</code>，或<a href="http://127.0.0.1:8765/code-any-shape/" target="_blank" rel="noreferrer">打开本地阅读页 ↗</a>。</p>
+        <p class="reader-help">发送时，问题、所选论文内容及最近对话会交给配置的 API。Key 默认仅保留在本次页面内存中。</p>
+      </details>
     </details>
     <div id="chat-log" class="chat-log" role="log" aria-label="问答记录" aria-live="polite" aria-relevant="additions"></div>
     <form id="chat-form" class="chat-form">

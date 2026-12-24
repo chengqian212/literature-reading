@@ -89,10 +89,15 @@ try:
         expect(page.locator('#marks-count')).to_have_text('2')
         page.locator('.mark-card').last.get_by_role('button',name='问 AI',exact=True).click()
         expect(page.locator('#quote-text')).to_contain_text(quote)
+        page.locator('#api-advanced').evaluate('(e)=>e.open=true')
         page.locator('#api-base').fill(mock_base);page.locator('#api-key').fill(DUMMY_KEY)
         page.locator('#api-save').click()
+        expect(page.locator('#api-settings')).not_to_have_attribute('open','')
+        expect(page.locator('#api-summary-text')).to_contain_text('mock-paper-model')
+        expect(page.locator('#api-key')).to_be_hidden()
         stored=page.evaluate('localStorage.getItem("literature-reader:2612.11712v1:api")')
         assert DUMMY_KEY not in stored
+        page.locator('#api-settings > summary').click()
         page.locator('#api-load-models').click()
         expect(page.locator('#api-model')).to_have_value('mock-paper-model')
         page.locator('#chat-question').fill('为什么几何奖励比执行奖励重要？')
@@ -118,6 +123,7 @@ try:
         expect(page.locator('#api-key')).to_have_value('')
         assert page.locator('.chat-message').count()==6
         page.locator('#api-key').fill(DUMMY_KEY)
+        page.locator('#api-advanced').evaluate('(e)=>e.open=true')
         page.locator('#api-stream').uncheck()
         page.locator('#chat-question').fill('非流式也能回答吗？');page.locator('#chat-send').click()
         expect(page.locator('#chat-state')).to_contain_text('回答完成')
