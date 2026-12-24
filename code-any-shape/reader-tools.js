@@ -335,6 +335,7 @@
   $('chat-question').addEventListener('input',()=>{clearTimeout(previewTimer);previewTimer=setTimeout(updatePreview,220);});
   $('chat-context').addEventListener('change',updatePreview);
   function citationText(target,text) {
+    if(window.renderPaperChat){window.renderPaperChat(target,text);return;}
     target.replaceChildren();const pattern=/\[(P\d{3}|figure-\d{1,2}|table-\d{1,2})\]/g;let at=0,match;
     while((match=pattern.exec(text))) {target.append(document.createTextNode(text.slice(at,match.index)));const link=document.createElement('a');link.href='#'+match[1];link.textContent=match[0];link.addEventListener('click',e=>{e.preventDefault();reveal($(match[1]));if(innerWidth<1650)closePanel();});target.append(link);at=pattern.lastIndex;}
     target.append(document.createTextNode(text.slice(at)));
@@ -478,6 +479,7 @@
     controller=new AbortController();let timedOut=false;
     const responseInfo=newResponseInfo(model);updateResponseInfo(responseInfo);
     const timer=setTimeout(()=>{timedOut=true;controller?.abort();},180000);
+    let lastPaint=0;
     try {
       const requestBody={model,messages:[{role:'system',content:system},...previous,{role:'user',content:question}],stream:$('api-stream').checked};
       requestBody[kimiK32(model)?'max_completion_tokens':'max_tokens']=Number($('api-budget').value);
@@ -487,7 +489,7 @@
       if(!response.ok)throw await responseError(response);
       await readAnswer(response,chunk=>{
         const nearBottom=pane.scrollHeight-pane.scrollTop-pane.clientHeight<180;
-        answer.content+=chunk;output.textContent=answer.content;$('chat-state').textContent='正在生成…';
+        answer.content+=chunk;if(Date.now()-lastPaint>70){citationText(output,answer.content);lastPaint=Date.now();}$('chat-state').textContent='正在生成…';
         if(nearBottom)pane.scrollTop=pane.scrollHeight;
       },responseInfo,info=>{if(!answer.content&&(info.reasoningCharacters||info.reasoningTokens))$('chat-state').textContent='模型正在处理，尚未生成最终正文…';});
       if(!answer.content.trim())throw new Error(emptyAnswerMessage(responseInfo));
