@@ -91,7 +91,11 @@ page=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta nam
 (PAPER/'index.html').write_text(page,encoding='utf-8')
 
 home=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Literature Reading · 文献阅读</title><style>{css}</style></head><body class="home"><main><p class="eyebrow">A RESEARCH READING COLLECTION</p><h1>Literature Reading<span>文献阅读</span></h1><p class="subtitle">原文、翻译与解释，在同一处阅读。</p><a class="paper-card" href="cadrille/index.html"><span class="eyebrow">01 / ICLR 2026 / MULTIMODAL CAD</span><h2>cadrille <span>↗</span></h2><p>Multimodal CAD Reconstruction with Reinforcement Learning</p><p class="subtitle">通过强化学习实现多模态 CAD 重建</p><div class="hero-meta"><span>英文 / 中文逐段对照</span><span>11 幅图 · 14 张表</span><span>分节提炼与重点解释</span></div><strong>进入阅读 →</strong></a><footer><a href="{REPO}">GitHub 源码 ↗</a><p>简洁、浅色、专注阅读。</p></footer></main></body></html>'''
-(ROOT/'index.html').write_text(home,encoding='utf-8')
+if not (ROOT/'index.html').exists(): (ROOT/'index.html').write_text(home,encoding='utf-8')
 manifest=dict(title=doc.metadata['title'],arxiv='2505.22914v3',pages=len(doc),source_sha256=hashlib.sha256((PAPER/'source/cadrille.pdf').read_bytes()).hexdigest(),sections=len(SECTIONS)+1,translated_paragraphs=sum(len(s['paragraphs']) for s in SECTIONS),figures=11,tables=14,asset_base=BASE,coverage='All body and appendix prose; all captions and Figure 6 prompts. Bibliography preserved in its original language.',media=MEDIA)
 (PAPER/'source/manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps({k:v for k,v in manifest.items() if k!='media'},ensure_ascii=False,indent=2))
+
+# COLLECTION_READER_HOOK
+import runpy as _reader_runpy
+_reader_runpy.run_path(str(ROOT/"tools/reader_enhancements.py"))["apply_reader"](PAPER)

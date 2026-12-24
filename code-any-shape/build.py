@@ -190,3 +190,7 @@ manifest=json.loads((ROOT/'source/manifest.json').read_text(encoding='utf-8'))
 manifest.update(status='complete',paragraph_count=len(valid),translated_paragraph_count=len(coverage),sections=len(bodies),figures=13,tables=19,equations=5,references=len(refs),media=media_manifest,source_html_url='https://arxiv.org/html/2612.11712v1',source_html_corrections=CORRECTIONS)
 (ROOT/'source/manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps({k:v for k,v in manifest.items() if k not in ['media','requirements']},ensure_ascii=False,indent=2))
+
+# COLLECTION_READER_HOOK: keep the shared assistant on every rebuild.
+import runpy as _reader_runpy
+_reader_runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/reader_enhancements.py'))['apply_reader'](Path(__file__).resolve().parent)

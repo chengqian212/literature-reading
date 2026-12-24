@@ -64,3 +64,7 @@ if 'href="x-3dcomposer/index.html"' not in home:
     card='''<a class="paper-card" href="x-3dcomposer/index.html"><span class="eyebrow">02 / 3D SCENE COMPOSITION / arXiv:2611.32491</span><h2>X-3DComposer <span>↗</span></h2><p>Feed-Forward 3D Scene Composition with Any Assets from Any Views</p><p class="subtitle">从任意视角、使用任意来源资产的前馈式三维场景组合</p><div class="hero-meta"><span>53 段英文解读 / 中文翻译</span><span>11 幅原图 · 9 张数值表</span><span>每段总结 · 图表重点解析</span></div><p class="reading-note">当前为独立撰写的双语解读版；全文原文逐段对照待提供 PDF 后补齐。</p><strong>进入阅读 →</strong></a>'''
     home_path.write_text(home.replace('<footer>',card+'<footer>',1),encoding='utf-8')
 print(json.dumps({k:v for k,v in manifest.items() if k!='assets'},ensure_ascii=False,indent=2))
+
+# COLLECTION_READER_HOOK: keep the shared assistant on every rebuild.
+import runpy as _reader_runpy
+_reader_runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/reader_enhancements.py'))['apply_reader'](Path(__file__).resolve().parent)

@@ -1,0 +1,37 @@
+[
+  {
+    "paper": "cad-coder",
+    "ui": "pass",
+    "paragraphs": 105
+  },
+  {
+    "paper": "cadrille",
+    "ui": "pass",
+    "paragraphs": 88
+  },
+  {
+    "paper": "code-any-shape",
+    "ui": "pass",
+    "paragraphs": 93
+  },
+  {
+    "paper": "fire3d",
+    "ui": "pass",
+    "paragraphs": 81
+  },
+  {
+    "paper": "openecad",
+    "ui": "pass",
+    "paragraphs": 97
+  },
+  {
+    "paper": "x-3dcomposer",
+    "ui": "pass",
+    "paragraphs": 53
+  },
+  {
+    "paper": "zero-to-cad",
+    "ui": "pass",
+    "paragraphs": 77
+  }
+]

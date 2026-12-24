@@ -51,13 +51,15 @@ class ReaderHandler(SimpleHTTPRequestHandler):
         path=urllib.parse.urlsplit(self.path).path
         if path=='/reader-api/health':return self.json_reply(200,{'service':'literature-reader','paper':'2612.11712v1'})
         if path=='/reader-api/models':return self.relay('GET')
-        if path=='/':self.path=PAPER_PATH
+        if path=='/':self.path='/index.html'
         # Publish only the actual static reader and its assets, never the enclosing workspace or dotfiles.
         requested=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path)
         target=(ROOT/requested.lstrip('/')).resolve()
         if not target.is_relative_to(ROOT) or any(part.startswith('.') for part in Path(requested).parts) or target.suffix.lower() in {'.py','.pyw','.cmd','.ps1','.log'}:
             return self.json_reply(403,{'error':{'message':'文件不可访问。'}})
-        if not (requested==PAPER_PATH.rstrip('/') or requested.startswith(PAPER_PATH)):
+        papers={p.name for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith('.') and p.name!='tools' and (p/'index.html').is_file()}
+        first=requested.strip('/').split('/')[0]
+        if not (requested=='/index.html' or first in papers or requested.startswith('/tools/reader-ui/')):
             return self.json_reply(404,{'error':{'message':'请打开 '+PAPER_PATH}})
         if target.is_dir() and not (target/'index.html').is_file():return self.json_reply(403,{'error':{'message':'不提供目录列表。'}})
         return super().do_GET()

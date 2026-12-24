@@ -1,0 +1,50 @@
+<div id="selection-tools" class="selection-tools" role="toolbar" aria-label="选中文字的操作" hidden>
+  <button id="selection-highlight" type="button">黄色标记</button>
+  <button id="selection-ask" type="button">问 AI</button>
+</div>
+<aside id="reader-panel" class="reader-panel" role="dialog" aria-labelledby="reader-panel-title" hidden>
+  <header class="reader-panel-header"><h2 id="reader-panel-title">阅读助手</h2><button id="reader-panel-close" type="button" aria-label="关闭阅读助手">关闭 ×</button></header>
+  <div class="reader-panel-tabs" role="tablist" aria-label="阅读助手功能">
+    <button id="chat-tab" role="tab" aria-selected="true" aria-controls="chat-pane" type="button">AI 问答</button>
+    <button id="marks-tab" role="tab" aria-selected="false" aria-controls="marks-pane" type="button">黄色标记 <span id="marks-count">0</span></button>
+  </div>
+  <section id="chat-pane" class="reader-pane" role="tabpanel" aria-labelledby="chat-tab">
+    <details id="api-settings" class="api-settings" open>
+      <summary><span id="api-summary-text">API 设置</span><span id="api-summary-action" class="api-summary-action">收起</span></summary>
+      <label for="api-key">API Key</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="在此填写，不会写入网页或 GitHub">
+      <label class="reader-checkbox"><input id="api-remember-key" type="checkbox">将 Key 保存在此浏览器（仅个人设备）</label>
+      <label for="api-model">模型 ID</label><div class="reader-input-row"><input id="api-model" type="text" list="api-model-list" autocomplete="off" placeholder="获取模型后选择，或手动填写"><button id="api-load-models" type="button">获取模型</button></div>
+      <datalist id="api-model-list"></datalist>
+      <div class="reader-input-row"><button id="api-save" type="button">保存并收起</button><button id="api-forget-key" type="button">清除 Key</button></div>
+      <p id="api-state" class="reader-help" role="status">已预设 {{PROVIDER}}。填写 Key 后保存，会自动获取模型并收起。</p>
+      <details id="api-advanced" class="api-advanced"><summary>高级设置与连接说明</summary>
+        <label for="api-connection">连接方式</label><select id="api-connection"><option value="local">本地连接服务（{{PROVIDER}} 推荐）</option><option value="direct">浏览器直连（API 须支持跨域）</option></select>
+        <label for="api-base">API Base URL 或完整 Chat Completions 地址</label><input id="api-base" type="url" autocomplete="off" spellcheck="false" value="{{API_BASE}}">
+        <label for="api-auth">鉴权方式</label><select id="api-auth"><option value="bearer">Authorization: Bearer（默认）</option><option value="api-key">api-key 请求头</option><option value="x-api-key">x-api-key 请求头</option><option value="none">不使用鉴权（本地服务）</option></select>
+        <label class="reader-checkbox"><input id="api-stream" type="checkbox" checked>流式回答（边生成边显示）</label>
+        <label for="api-budget">输出预算（含模型推理）</label><select id="api-budget"><option value="4096">4,096 tokens</option><option value="8192" selected>8,192 tokens</option><option value="16384">16,384 tokens（Kimi 推荐）</option><option value="32768">32,768 tokens</option></select>
+        <label for="api-reasoning">推理强度</label><select id="api-reasoning"><option value="auto">自动（Kimi K3.2 使用 low）</option><option value="low">low · 日常问答</option><option value="medium">medium</option><option value="high">high</option><option value="xhigh">xhigh</option><option value="max">max · 最多推理</option></select>
+        <p class="reader-help">如需本地转发，先双击 <code>start-reader.cmd</code>，或<a href="{{LOCAL_URL}}" target="_blank" rel="noreferrer">打开本地阅读页 ↗</a>。</p>
+        <p class="reader-help">发送时，问题、所选论文内容及最近对话会交给配置的 API。Key 默认仅保留在本次页面内存中。</p>
+      </details>
+    </details>
+    <div id="chat-log" class="chat-log" role="log" aria-label="问答记录" aria-live="polite" aria-relevant="additions"></div>
+    <form id="chat-form" class="chat-form">
+      <div id="quote-box" class="quote-box" hidden><div><strong>选中文字</strong><button id="quote-clear" type="button">移除</button></div><blockquote id="quote-text"></blockquote></div>
+      <label for="chat-context">论文上下文</label><select id="chat-context"><option value="related">自动检索相关段落（推荐）</option><option value="section">当前章节</option><option value="quote">仅选中文字</option></select>
+      <label for="chat-question">你的问题</label><textarea id="chat-question" rows="3" placeholder="输入问题，Enter 发送，Shift+Enter 换行。也可选中文字后点“问 AI”。" required></textarea>
+      <details class="context-preview"><summary id="context-label">查看将发送的论文内容</summary><pre id="context-preview"></pre></details>
+      <div class="reader-input-row"><button id="chat-send" type="submit">发送</button><button id="chat-stop" type="button" disabled>停止</button><button id="chat-clear" type="button">清空对话</button></div>
+      <p id="chat-state" class="reader-help" role="status">支持连续追问。对话与标记仅保存在此浏览器，可随时清除。</p>
+      <details id="chat-diagnostics" class="context-preview" hidden><summary>本次响应信息</summary><pre id="chat-diagnostics-text"></pre></details>
+    </form>
+  </section>
+  <section id="marks-pane" class="reader-pane" role="tabpanel" aria-labelledby="marks-tab" hidden>
+    <p class="reader-help">在英文、中文或解读中选中文字，点击浮动的“黄色标记”。标记会自动保存，刷新后恢复。列表可定位、提问或删除。</p>
+    <div class="reader-input-row"><button id="marks-export" type="button">导出标记</button><button id="marks-import" type="button">导入标记</button></div>
+    <input id="marks-file" type="file" accept="application/json,.json" hidden>
+    <p class="reader-help">本地文件与在线网页使用不同的浏览器存储；可用导出、导入迁移标记。</p>
+    <div id="marks-list" class="marks-list"></div>
+  </section>
+</aside>
+<div id="reader-toast" class="reader-toast" role="status" hidden></div>

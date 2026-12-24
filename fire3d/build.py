@@ -126,3 +126,7 @@ if 'href="fire3d/index.html"' not in home:
     card='''<a class="paper-card" href="fire3d/index.html"><span class="eyebrow">FIRE3D / ARXIV v3 / INTERACTIVE SCENE RECONSTRUCTION</span><h2>FIRE3D <span>↗</span></h2><p>Feed-forward Interactive 3D Scene Reconstruction Within A Minute</p><p class="subtitle">一分钟内完成前馈交互式 3D 场景重建</p><div class="hero-meta"><span>80 段英文释义 / 中文对应 / 总结</span><span>24 幅图 · 24 张表</span><span>压缩表示、批量生成与智能体精修解析</span></div><strong>进入阅读 →</strong></a>'''
     home=home.replace('<footer>',card+'<footer>',1)
     landing.write_text(home,encoding='utf-8')
+
+# COLLECTION_READER_HOOK: keep the shared assistant on every rebuild.
+import runpy as _reader_runpy
+_reader_runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/reader_enhancements.py'))['apply_reader'](Path(__file__).resolve().parent)
